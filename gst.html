@@ -238,8 +238,8 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
       <li><strong>Inclusive GST (Removing GST):</strong> This mode is used when the price you see already includes the tax, and you need to find out the original base price. Formula: <em>Base Price = Total Amount / [1 + (GST Rate / 100)]</em>. If an item costs ₹11,800 inclusive of 18% GST, the calculator reverses the math to show the base price is ₹10,000 and the tax paid was ₹1,800.</li>
     </ul>
 
-    <h3>Indian Tax Slabs for 2026</h3>
-    <p>The GST Council regularly reviews and updates the tax slabs. As of 2026, the primary slabs remain structured to tax essential items at lower rates and luxury items at higher rates. The 5% slab covers essential goods like sugar, spices, and tea. The 12% and 18% standard slabs cover the vast majority of goods and services, including computers, electronics, and professional services. The 28% slab is reserved for luxury items, automobiles, and aerated drinks. Additionally, a special 3% rate applies to gold and jewelry. Our calculator features a convenient dropdown menu allowing you to instantly switch between these official slabs without memorizing the rates.</p>
+    <h3>Indian Tax Slabs for <span class="current-year">2026</span></h3>
+    <p>The GST Council regularly reviews and updates the tax slabs. As of <span class="current-year">2026</span>, the primary slabs remain structured to tax essential items at lower rates and luxury items at higher rates. The 5% slab covers essential goods like sugar, spices, and tea. The 12% and 18% standard slabs cover the vast majority of goods and services, including computers, electronics, and professional services. The 28% slab is reserved for luxury items, automobiles, and aerated drinks. Additionally, a special 3% rate applies to gold and jewelry. Our calculator features a convenient dropdown menu allowing you to instantly switch between these official slabs without memorizing the rates.</p>
   </article>
 
   <div class="ad-unit">
@@ -253,7 +253,7 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
   <div class="footer-grid">
     <div>
       <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in Mancherial, Telangana.</p>
+      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
     </div>
     <div>
       <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
@@ -272,7 +272,7 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 MathHub Pro | All Rights Reserved.</p>
+    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
     <div>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms & Conditions</a>
@@ -282,5 +282,6 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     </div>
   </div>
 </footer>
+<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
 </body>
 </html>
