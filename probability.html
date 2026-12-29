@@ -189,6 +189,16 @@
       <svg id="histSvg" viewBox="0 0 380 160" width="380" height="160" aria-label="Actual dice roll distribution histogram"></svg>
       <div id="histMeta" style="font-size:.78rem;color:var(--text-500);margin-top:4px">Total rolls in histogram: 0 (no fabricated data!)</div>
     </div>
+
+    <div class="mh-divider"></div>
+    <div style="margin-bottom:8px">
+      <h2 style="font-size:1.05rem;font-weight:700">Interactive 3D Quantum Die</h2>
+      <p style="font-size:.82rem;color:var(--text-500)">Drag to spin the 3D translucent die. Every simulated roll updates its glowing face live.</p>
+    </div>
+    <div class="mh-3d-stage" style="height:240px">
+      <canvas id="prob3DCanvas" aria-label="Interactive 3D rotating die"></canvas>
+      <span class="mh-3d-hint" id="prob3DHint">Drag to orbit · Last roll: 6</span>
+    </div>
   </section>
 
   <div class="ad-unit">
@@ -379,6 +389,53 @@ MathHub.initToolPage('probability');
   });
   document.getElementById('histReset').addEventListener('click', ()=>{ counts.fill(0); draw(); });
   draw();
+})();
+</script>
+<script>
+(function(){
+  const cvs = document.getElementById('prob3DCanvas');
+  if(!cvs || !window.MHWebGL || !MHWebGL.createLine3DScene) return;
+  const VERTS = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+  const EDGES = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  const PIPS = {
+    1: [[0,0]],
+    2: [[-.45,-.45],[.45,.45]],
+    3: [[-.45,-.45],[0,0],[.45,.45]],
+    4: [[-.45,-.45],[.45,-.45],[-.45,.45],[.45,.45]],
+    5: [[-.45,-.45],[.45,-.45],[0,0],[-.45,.45],[.45,.45]],
+    6: [[-.45,-.5],[.45,-.5],[-.45,0],[.45,0],[-.45,.5],[.45,.5]]
+  };
+  MHWebGL.createLine3DScene(cvs, (ctx, w, h, proj) => {
+    ctx.clearRect(0, 0, w, h);
+    const faceVal = Math.max(1, Math.min(6, parseInt((document.getElementById('dieFace')||{textContent:'6'}).textContent, 10) || 6));
+    const hint = document.getElementById('prob3DHint');
+    if(hint) hint.textContent = 'Drag to orbit · Last roll: ' + faceVal;
+    const sc = 0.72;
+    const pts = VERTS.map(v => proj(v[0]*sc, v[1]*sc, v[2]*sc, w, h));
+    // Soft translucent front face highlight
+    ctx.fillStyle = 'rgba(99,102,241,0.16)';
+    ctx.beginPath(); ctx.moveTo(pts[4][0],pts[4][1]); ctx.lineTo(pts[5][0],pts[5][1]); ctx.lineTo(pts[6][0],pts[6][1]); ctx.lineTo(pts[7][0],pts[7][1]); ctx.closePath(); ctx.fill();
+    // Crisp wireframe edges
+    ctx.strokeStyle = 'rgba(129,140,248,0.88)'; ctx.lineWidth = 2.4;
+    EDGES.forEach(([i,j]) => {
+      ctx.beginPath(); ctx.moveTo(pts[i][0],pts[i][1]); ctx.lineTo(pts[j][0],pts[j][1]); ctx.stroke();
+    });
+    // Glowing pips on front face (+Z) reflecting actual rolled face
+    (PIPS[faceVal] || PIPS[6]).forEach(([px, py]) => {
+      const p = proj(px*sc, py*sc, sc + 0.01, w, h);
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(p[0], p[1], 7.5 * p[3], 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.5; ctx.stroke();
+    });
+    // Orbiting glow dust ring around die
+    const t = performance.now() * 0.0012;
+    for(let i=0;i<14;i++){
+      const a = t + i * (Math.PI*2/14);
+      const p = proj(Math.cos(a)*1.38, Math.sin(a*2)*0.22, Math.sin(a)*1.38, w, h);
+      ctx.fillStyle = i%2===0 ? 'rgba(34,211,238,0.6)' : 'rgba(167,139,250,0.55)';
+      ctx.beginPath(); ctx.arc(p[0], p[1], 2.5, 0, Math.PI*2); ctx.fill();
+    }
+  });
 })();
 </script>
 </body>

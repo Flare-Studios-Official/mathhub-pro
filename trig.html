@@ -188,6 +188,16 @@
         <span style="color:#4f46e5">● Current Angle θ</span>
       </div>
     </div>
+
+    <div class="mh-divider"></div>
+    <div style="margin-bottom:8px">
+      <h2 style="font-size:1.05rem;font-weight:700">Interactive 3D Unit Circle &amp; Helix Wave</h2>
+      <p style="font-size:.82rem;color:var(--text-500)">Drag to orbit in 3D space and see how circular rotation generates a 3D sinusoidal wave helix.</p>
+    </div>
+    <div class="mh-3d-stage" style="height:280px">
+      <canvas id="trig3DCanvas" aria-label="Interactive 3D unit circle and helix"></canvas>
+      <span class="mh-3d-hint"><i class="fas fa-arrows-up-down-left-right"></i> Drag to orbit 3D</span>
+    </div>
   </section>
 
   <div class="ad-unit">
@@ -434,6 +444,74 @@ cosec=${document.getElementById('resCsc').textContent}, sec=${document.getElemen
   [rng, inp, unit].forEach(el => el.addEventListener(el.tagName==='SELECT'?'change':'input', drawWave));
   document.querySelectorAll('[data-ang]').forEach(b => b.addEventListener('click', () => setTimeout(drawWave, 10)));
   drawWave();
+})();
+</script>
+<script>
+(function(){
+  const cvs = document.getElementById('trig3DCanvas');
+  if(!cvs || !window.MHWebGL || !MHWebGL.createLine3DScene) return;
+  const inp = document.getElementById('angleInput');
+  const unit = document.getElementById('angleUnit');
+  MHWebGL.createLine3DScene(cvs, (ctx, w, h, proj) => {
+    ctx.clearRect(0, 0, w, h);
+    const deg = unit.value === 'deg' ? (parseFloat(inp.value)||0) : ((parseFloat(inp.value)||0)*180/Math.PI);
+    const th = deg * Math.PI / 180;
+    const S = 0.68;
+    const z0 = -0.95;
+    const pj = (x,y,z) => proj(x*S, y*S, z*S, w, h);
+    // Draw axes
+    const drawSeg = (a, b, col, lw, dash) => {
+      const p1 = pj(a[0],a[1],a[2]), p2 = pj(b[0],b[1],b[2]);
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw;
+      if(dash) ctx.setLineDash(dash);
+      ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p2[0],p2[1]); ctx.stroke(); ctx.restore();
+    };
+    drawSeg([-1.25,0,z0],[1.25,0,z0],'rgba(148,163,184,0.35)',1.5);
+    drawSeg([0,-1.25,z0],[0,1.25,z0],'rgba(148,163,184,0.35)',1.5);
+    drawSeg([0,0,z0],[0,0,1.45],'rgba(148,163,184,0.28)',1.2,[4,4]);
+    // Unit circle at z = z0
+    ctx.beginPath();
+    for(let i=0;i<=72;i++){
+      const a = (i/72)*Math.PI*2;
+      const p = pj(Math.cos(a), Math.sin(a), z0);
+      i===0 ? ctx.moveTo(p[0],p[1]) : ctx.lineTo(p[0],p[1]);
+    }
+    ctx.strokeStyle = 'rgba(103,232,249,0.58)'; ctx.lineWidth = 2; ctx.stroke();
+    // 3D Helix trail from z0 to +1.35
+    ctx.beginPath();
+    for(let i=0;i<=96;i++){
+      const u = i/96;
+      const a = th - u*Math.PI*3;
+      const z = z0 + u*2.3;
+      const p = pj(Math.cos(a), Math.sin(a), z);
+      i===0 ? ctx.moveTo(p[0],p[1]) : ctx.lineTo(p[0],p[1]);
+    }
+    ctx.strokeStyle = 'rgba(167,139,250,0.88)'; ctx.lineWidth = 2.4; ctx.stroke();
+    // Shadow sine projection on x = -1.25 plane
+    ctx.beginPath();
+    for(let i=0;i<=64;i++){
+      const u = i/64, a = th - u*Math.PI*3;
+      const p = pj(-1.25, Math.sin(a), z0 + u*2.3);
+      i===0 ? ctx.moveTo(p[0],p[1]) : ctx.lineTo(p[0],p[1]);
+    }
+    ctx.strokeStyle = 'rgba(52,211,153,0.75)'; ctx.lineWidth = 1.8; ctx.stroke();
+    // Shadow cosine projection on y = -1.25 plane
+    ctx.beginPath();
+    for(let i=0;i<=64;i++){
+      const u = i/64, a = th - u*Math.PI*3;
+      const p = pj(Math.cos(a), -1.25, z0 + u*2.3);
+      i===0 ? ctx.moveTo(p[0],p[1]) : ctx.lineTo(p[0],p[1]);
+    }
+    ctx.strokeStyle = 'rgba(34,211,238,0.72)'; ctx.lineWidth = 1.8; ctx.stroke();
+    // Current rotating phasor
+    const cx = Math.cos(th), cy = Math.sin(th);
+    drawSeg([0,0,z0],[cx,cy,z0],'#f8fafc',3);
+    drawSeg([0,0,z0],[cx,0,z0],'#22d3ee',2.8);
+    drawSeg([cx,0,z0],[cx,cy,z0],'#34d399',2.8);
+    const tip = pj(cx,cy,z0);
+    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(tip[0],tip[1],6,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  });
 })();
 </script>
 </body>

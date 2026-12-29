@@ -153,6 +153,16 @@
       <div class="mh-grid-4" id="spdAllUnits"></div>
     </div>
 
+    <div class="mh-divider"></div>
+    <div style="margin-bottom:8px">
+      <h2 style="font-size:1.05rem;font-weight:700">3D Velocity Perspective Tunnel</h2>
+      <p style="font-size:.82rem;color:var(--text-500)">Motion streaks &amp; horizon flow scale dynamically with your live calculated speed.</p>
+    </div>
+    <div class="mh-3d-stage" style="height:240px">
+      <canvas id="spd3DCanvas" aria-label="Interactive 3D speed velocity tunnel"></canvas>
+      <span class="mh-3d-hint" id="spd3DHint">Live speed: 60 km/h</span>
+    </div>
+
   </section>
 
   <div class="ad-unit">
@@ -360,6 +370,55 @@ MathHub.initToolPage('speed');
   setupInputs();
 })();
 
+</script>
+<script>
+(function(){
+  const cvs = document.getElementById('spd3DCanvas');
+  if(!cvs || !window.MHWebGL || !MHWebGL.createLine3DScene) return;
+  const particles = Array.from({length: 48}, (_, i) => ({
+    x: (Math.sin(i * 12.7) * 1.4),
+    y: (Math.cos(i * 9.3) * 0.85),
+    z: (i / 48) * 3.0
+  }));
+  let lastT = performance.now();
+  MHWebGL.createLine3DScene(cvs, (ctx, w, h, _proj, _now) => {
+    const now = performance.now();
+    const dt = Math.min(0.05, (now - lastT) * 0.001);
+    lastT = now;
+    const raw = (document.getElementById('spdResMain')||{textContent:'60'}).textContent;
+    const num = Math.max(5, Math.min(1200, parseFloat(raw) || 60));
+    const hint = document.getElementById('spd3DHint');
+    if(hint) hint.textContent = 'Live flow · ' + raw;
+    const isPaused = document.getElementById('spdRunner').classList.contains('paused');
+    const speedFactor = isPaused ? 0 : (0.55 + Math.log10(num + 1) * 1.6);
+
+    ctx.clearRect(0, 0, w, h);
+    const cx = w * 0.5, cy = h * 0.52;
+    // Perspective grid horizon lines
+    ctx.strokeStyle = 'rgba(52,211,153,0.18)'; ctx.lineWidth = 1.2;
+    for(let i=-4; i<=4; i++){
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + i * w * 0.19, h); ctx.stroke();
+    }
+    // Luminous motion streaks flowing past camera
+    particles.forEach((p, idx) => {
+      p.z -= dt * speedFactor;
+      if(p.z <= 0.12) p.z = 3.0;
+      const z2 = Math.min(3.2, p.z + 0.18 + speedFactor * 0.09);
+      const s1 = 1.1 / p.z, s2 = 1.1 / z2;
+      const x1 = cx + p.x * s1 * w * 0.25, y1 = cy + p.y * s1 * h * 0.28;
+      const x2 = cx + p.x * s2 * w * 0.25, y2 = cy + p.y * s2 * h * 0.28;
+      const alpha = Math.max(0.1, Math.min(0.95, 1 - p.z / 3.1));
+      ctx.strokeStyle = idx % 3 === 0 ? `rgba(34,211,238,${alpha.toFixed(2)})` : `rgba(52,211,153,${alpha.toFixed(2)})`;
+      ctx.lineWidth = 1.2 + alpha * 2.4;
+      ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x1, y1); ctx.stroke();
+    });
+    // Glowing vanishing core
+    const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, w * 0.14);
+    g.addColorStop(0, 'rgba(52,211,153,0.45)');
+    g.addColorStop(1, 'rgba(6,182,212,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, w * 0.14, 0, Math.PI*2); ctx.fill();
+  });
+})();
 </script>
 </body>
 </html>

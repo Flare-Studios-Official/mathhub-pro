@@ -1,7 +1,8 @@
 /* =====================================================================
-   MathHub Pro — Shared Interactive Platform JS (v2)
-   Theme toggle, WebGL aurora auto-init, 3D tilt, favorites, recent tools,
-   real streak & achievements, copy/toast, random tool, auto-year
+   MathHub Pro — Shared Interactive Platform JS (v3)
+   Theme toggle, domain-specific WebGL 2 tool hero stages, live-filled
+   slider progress tracks, scroll reveals, 3D tilt, favorites, recent
+   tools, real streak & achievements, copy/toast, random tool, auto-year
    ===================================================================== */
 (function () {
   'use strict';
@@ -19,15 +20,15 @@
     { id: 'bmi', name: 'BMI Calculator', href: 'bmi.html', icon: 'fas fa-heartbeat', cat: 'calculators', catLabel: 'Calculators', badge: '', desc: 'Interactive BMI scale with WHO & Indian standards visualization.', related: ['age', 'percentage', 'unit', 'speed'] },
     { id: 'percentage', name: 'Percentage Calculator', href: 'percentage.html', icon: 'fas fa-percent', cat: 'calculators', catLabel: 'Calculators', badge: '', desc: 'Animated percentage rings, change bars & reverse discount lab.', related: ['gst', 'compound', 'probability', 'age'] },
     { id: 'unit', name: 'Unit Converter', href: 'unit.html', icon: 'fas fa-ruler-combined', cat: 'calculators', catLabel: 'Calculators', badge: '', desc: 'Convert length, weight, temp, area, speed & data visually.', related: ['speed', 'physics', 'bmi', 'percentage'] },
-    { id: 'trig', name: 'Trigonometry', href: 'trig.html', icon: 'fas fa-drafting-compass', cat: 'mathematics', catLabel: 'Mathematics', badge: 'Live Lab', desc: 'Animated unit circle synchronized with live sine & cosine waves.', related: ['graphs', 'calculus', 'quadratic', 'cheat'] },
+    { id: 'trig', name: 'Trigonometry', href: 'trig.html', icon: 'fas fa-drafting-compass', cat: 'mathematics', catLabel: 'Mathematics', badge: '3D Lab', desc: '3D rotating unit circle synchronized with live sine & cosine waves.', related: ['graphs', 'calculus', 'quadratic', 'cheat'] },
     { id: 'calculus', name: 'Calculus Hub', href: 'calculus.html', icon: 'fas fa-infinity', cat: 'mathematics', catLabel: 'Mathematics', badge: '3D Lab', desc: 'Movable tangent line, Riemann sums & interactive 3D surface lab.', related: ['graphs', 'trig', 'quadratic', 'solver'] },
-    { id: 'matrix', name: 'Matrix Engine', href: 'matrix.html', icon: 'fas fa-border-all', cat: 'mathematics', catLabel: 'Mathematics', badge: 'Visual', desc: 'Matrix ops, det, inverse & live 2D basis-vector transformations.', related: ['quadratic', 'calculus', 'binary', 'solver'] },
+    { id: 'matrix', name: 'Matrix Engine', href: 'matrix.html', icon: 'fas fa-border-all', cat: 'mathematics', catLabel: 'Mathematics', badge: '3D Lab', desc: 'Matrix ops, det, inverse & live 2D/3D basis-vector transformations.', related: ['quadratic', 'calculus', 'binary', 'solver'] },
     { id: 'probability', name: 'Probability Calculator', href: 'probability.html', icon: 'fas fa-dice', cat: 'mathematics', catLabel: 'Mathematics', badge: 'Sim', desc: 'Event odds plus live coin, dice & distribution histogram simulator.', related: ['percentage', 'graphs', 'cheat', 'matrix'] },
     { id: 'quadratic', name: 'Quadratic Solver', href: 'quadratic.html', icon: 'fas fa-square-root-variable', cat: 'mathematics', catLabel: 'Mathematics', badge: '3D Lab', desc: 'Roots, discriminant, live parabola & WebGL 3D paraboloid view.', related: ['graphs', 'calculus', 'solver', 'cheat'] },
     { id: 'physics', name: "Ohm's Law", href: 'physics.html', icon: 'fas fa-bolt', cat: 'science', catLabel: 'Science', badge: 'Lab', desc: 'Interactive Voltage, Current, Resistance, Power & circuit simulator.', related: ['speed', 'unit', 'binary', 'cheat'] },
     { id: 'binary', name: 'Binary Logic', href: 'binary.html', icon: 'fas fa-microchip', cat: 'science', catLabel: 'Science', badge: 'Gates', desc: '8-bit LED toggles, animated logic gate schematic & truth tables.', related: ['base', 'physics', 'matrix', 'unit'] },
     { id: 'base', name: 'Base Switcher', href: 'base.html', icon: 'fas fa-code', cat: 'science', catLabel: 'Science', badge: '', desc: 'Live Decimal, Binary, Octal, Hex, place-value & hex color preview.', related: ['binary', 'unit', 'physics', 'speed'] },
-    { id: 'speed', name: 'Speed Calculator', href: 'speed.html', icon: 'fas fa-tachometer-alt', cat: 'science', catLabel: 'Science', badge: 'Motion', desc: 'Kinematics with animated comparison race track & unit conversions.', related: ['unit', 'physics', 'graphs', 'percentage'] },
+    { id: 'speed', name: 'Speed Calculator', href: 'speed.html', icon: 'fas fa-tachometer-alt', cat: 'science', catLabel: 'Science', badge: '3D Track', desc: 'Kinematics with animated 3D velocity track & unit conversions.', related: ['unit', 'physics', 'graphs', 'percentage'] },
     { id: 'compound', name: 'Compound Interest', href: 'compound.html', icon: 'fas fa-chart-line', cat: 'finance', catLabel: 'Finance', badge: 'SIP', desc: 'Compare Lump Sum, Simple Interest & SIP growth interactively.', related: ['gst', 'percentage', 'graphs', 'age'] },
     { id: 'cheat', name: 'Formula Cheat Sheet', href: 'cheat.html', icon: 'fas fa-file-alt', cat: 'study', catLabel: 'Study resources', badge: '', desc: 'Searchable Class 8–12 formulas with copy & saved favourites.', related: ['pyq', 'ncert', 'quadratic', 'trig'] },
     { id: 'pyq', name: 'Previous Year Papers', href: 'pyq.html', icon: 'fas fa-archive', cat: 'study', catLabel: 'Study resources', badge: 'CBSE', desc: 'Filterable CBSE Class 10 & 12 archives with progress tracking.', related: ['ncert', 'cheat', 'timetable', 'solver'] },
@@ -45,7 +46,7 @@
     try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (_e) { return false; }
   }
 
-  /* --- Theme Toggle (Warm Alabaster Light ↔ Midnight Study Dark) --- */
+  /* --- Theme Toggle --- */
   function getTheme() {
     try { return localStorage.getItem(STORAGE_THEME) || 'light'; } catch (_e) { return 'light'; }
   }
@@ -60,13 +61,33 @@
       if (ico) ico.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
     });
   }
-  // Apply immediately to minimize flash
   applyTheme(getTheme());
 
   function toggleTheme() {
     var next = getTheme() === 'dark' ? 'light' : 'dark';
     applyTheme(next);
     toast(next === 'dark' ? 'Midnight Study Mode enabled' : 'Light Reading Mode enabled');
+  }
+
+  /* --- Live-Filled Gradient Track for All .mh-slider Range Inputs --- */
+  function updateSliderFill(el) {
+    var min = parseFloat(el.min); if (isNaN(min)) min = 0;
+    var max = parseFloat(el.max); if (isNaN(max)) max = 100;
+    var val = parseFloat(el.value); if (isNaN(val)) val = min;
+    var pct = max > min ? Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100)) : 0;
+    el.style.setProperty('--pct', pct.toFixed(2) + '%');
+  }
+  function initSliders() {
+    document.querySelectorAll('.mh-slider, input[type="range"]').forEach(function (el) {
+      if (el.classList.contains('mh-slider')) {
+        updateSliderFill(el);
+        if (!el._mhFillBound) {
+          el._mhFillBound = true;
+          el.addEventListener('input', function () { updateSliderFill(el); });
+          el.addEventListener('change', function () { updateSliderFill(el); });
+        }
+      }
+    });
   }
 
   /* --- Dates & Streak --- */
@@ -196,7 +217,7 @@
     el.classList.remove('mh-pop'); void el.offsetWidth; el.classList.add('mh-pop');
   }
 
-  /* --- Subtle 3D Perspective Card Tilt (desktop hover only) --- */
+  /* --- Subtle 3D Perspective Card Tilt (desktop fine pointer only) --- */
   function initTiltCards() {
     var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -208,7 +229,7 @@
         var r = card.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
         var py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = 'perspective(750px) rotateY(' + (px * 6).toFixed(2) + 'deg) rotateX(' + (-py * 6).toFixed(2) + 'deg) translateY(-3px)';
+        card.style.transform = 'perspective(760px) rotateY(' + (px * 6.5).toFixed(2) + 'deg) rotateX(' + (-py * 6.5).toFixed(2) + 'deg) translateY(-4px)';
       });
       card.addEventListener('pointerleave', function () {
         card.style.transform = '';
@@ -216,14 +237,30 @@
     });
   }
 
-  /* --- Inject Theme Toggle Button & Aurora Canvas into Tool Pages --- */
+  /* --- Smooth Scroll Reveal Observer --- */
+  function initReveals() {
+    var items = document.querySelectorAll('.mh-reveal');
+    if (!items.length || !('IntersectionObserver' in window)) return;
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) return;
+    document.documentElement.classList.add('mh-reveal-ready');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in-view'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* --- Init Tool Page (Theme + Domain-Specific WebGL Hero + Sliders + Related) --- */
   function initToolPage(toolId) {
     syncYear();
+    initSliders();
     var tool = BY_ID[toolId];
     if (!tool) return;
     recordVisit(toolId);
 
-    // Add Night Study toggle button into nav actions if not already present
+    // Theme toggle button in nav
     var actions = document.querySelector('.mh-nav-actions');
     if (actions && !actions.querySelector('[data-theme-toggle]')) {
       var tBtn = document.createElement('button');
@@ -236,14 +273,20 @@
     }
     applyTheme(getTheme());
 
-    // Add lightweight WebGL Aurora shader canvas to .mh-tool-hero
+    // Domain-specific WebGL 2 shader hero stage
     var hero = document.querySelector('.mh-tool-hero');
     if (hero && window.MHWebGL && !hero.querySelector('.mh-aurora-canvas')) {
       var c = document.createElement('canvas');
       c.className = 'mh-aurora-canvas';
       c.setAttribute('aria-hidden', 'true');
       hero.insertBefore(c, hero.firstChild);
-      try { window.MHWebGL.createAuroraBanner(c, tool.cat); } catch (_e) {}
+      try {
+        if (window.MHWebGL.createToolStageCanvas) {
+          window.MHWebGL.createToolStageCanvas(c, toolId, tool.cat);
+        } else {
+          window.MHWebGL.createAuroraBanner(c, tool.cat);
+        }
+      } catch (_e) {}
     }
 
     // Wire Favorite
@@ -275,6 +318,9 @@
       }).join('');
     }
     initTiltCards();
+    initReveals();
+    // Re-run slider fills slightly after page inline script sets initial values
+    setTimeout(initSliders, 120);
   }
 
   window.MathHub = {
@@ -286,18 +332,19 @@
     getAchievements: getAchievements, resetAllLocalData: resetAllLocalData,
     copyText: copyText, toast: toast, openRandomTool: openRandomTool,
     syncYear: syncYear, initToolPage: initToolPage, initTiltCards: initTiltCards,
-    popEl: popEl, escapeHtml: escapeHtml
+    initSliders: initSliders, updateSliderFill: updateSliderFill,
+    initReveals: initReveals, popEl: popEl, escapeHtml: escapeHtml
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      syncYear();
-      applyTheme(getTheme());
-      document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
-        b.addEventListener('click', toggleTheme);
-      });
+  function boot() {
+    syncYear();
+    applyTheme(getTheme());
+    initSliders();
+    initReveals();
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      if (!b._mhThemeBound) { b._mhThemeBound = true; b.addEventListener('click', toggleTheme); }
     });
-  } else {
-    syncYear(); applyTheme(getTheme());
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
