@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-mathematics">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -41,219 +44,111 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--green:#059669;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+.graph-canvas-wrap{position:relative;width:100%;height:340px;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;touch-action:none}
+#mathCanvas{width:100%;height:100%;display:block;cursor:grab}
+#mathCanvas:active{cursor:grabbing}
+.coord-pill{position:absolute;right:10px;top:10px;background:rgba(15,23,42,.82);color:#fff;padding:4px 10px;border-radius:999px;font-size:.74rem;font-family:ui-monospace,monospace;pointer-events:none}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* TOOL UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:900px;position:relative;z-index:10;}
-
-.input-flex{display:flex;gap:1rem;margin-bottom:1.5rem;align-items:flex-end;flex-wrap:wrap;}
-.input-group{flex:1;min-width:250px;}
-.input-group label{display:block;font-weight:600;margin-bottom:0.5rem;color:var(--gray-700);font-size:0.95rem;}
-.input-wrap{display:flex;align-items:center;border:2px solid var(--gray-300);border-radius:8px;overflow:hidden;transition:.2s;}
-.input-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-light);}
-.func-lbl{background:var(--gray-100);padding:1.1rem 1.2rem;font-weight:700;color:var(--blue-dark);border-right:1px solid var(--gray-300);font-family:'JetBrains Mono',monospace;}
-.input-wrap input{flex:1;padding:1.1rem;border:none;font-size:1.1rem;font-family:'JetBrains Mono',monospace;}
-.input-wrap input:focus{outline:none;}
-
-.btn-plot{background:var(--blue);color:var(--white);border:none;padding:1.1rem 2rem;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:.2s;height:100%;}
-.btn-plot:hover{background:var(--blue-dark);}
-
-.graph-wrapper{background:var(--white);border:1px solid var(--gray-200);border-radius:12px;padding:1rem;margin-top:2rem;box-shadow:var(--shadow-sm);position:relative;height:450px;}
-
-.presets{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
-.preset-btn{background:var(--gray-50);border:1px solid var(--gray-300);color:var(--gray-700);padding:0.4rem 0.8rem;border-radius:50px;font-size:0.85rem;cursor:pointer;font-family:'JetBrains Mono',monospace;}
-.preset-btn:hover{background:var(--gray-200);color:var(--gray-900);}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .input-flex{flex-direction:column; align-items:stretch;} .graph-wrapper{height:350px;}}
 </style>
 </head>
-<body>
+<body class="theme-mathematics">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="graphs.html">Graph Plotter</a>
-      <a href="calculus.html">Calculus Engine</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Interactive Graph Plotter</h1>
-  <p>Visualize equations, functions, and coordinate geometry instantly.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>f(x)</span><span>sin</span><span>y</span><span>x</span><span>↗</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Mathematics</span>
+      <span>/</span>
+      <span>Interactive Graph Plotter</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-chart-area"></i></span> Interactive Graph Plotter</h1>
+    <p>Plot two algebraic or trig functions at once with drag-to-pan, zoom, grid controls, and live coordinates.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="presets">
-      <span style="font-size:0.85rem; font-weight:600; color:var(--gray-500); padding:0.4rem 0;">Try these:</span>
-      <button class="preset-btn" onclick="setPreset('x^2')">x² (Parabola)</button>
-      <button class="preset-btn" onclick="setPreset('sin(x)')">sin(x) (Wave)</button>
-      <button class="preset-btn" onclick="setPreset('2*x + 3')">2x + 3 (Line)</button>
-      <button class="preset-btn" onclick="setPreset('x^3 - 4*x')">x³ - 4x (Curve)</button>
-    </div>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Interactive Graph Plotter interactive workspace">
 
-    <div class="input-flex">
-      <div class="input-group">
-        <label for="funcInput">Enter Function of x</label>
-        <div class="input-wrap">
-          <div class="func-lbl">f(x) =</div>
-          <input type="text" id="funcInput" placeholder="e.g., x^2 + 2*x - 5">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="mh-grid-2" style="gap:10px">
+        <div class="mh-field">
+          <label class="mh-label" for="funcInput" style="color:#1d4ed8">Function f₁(x) — Blue</label>
+          <input type="text" id="funcInput" class="mh-input" value="x^2 - 4" placeholder="e.g. x^2 - 4, sin(x)*3">
+        </div>
+        <div class="mh-field">
+          <label class="mh-label" for="funcInput2" style="color:#059669">Function f₂(x) — Green (Optional)</label>
+          <input type="text" id="funcInput2" class="mh-input" value="2*x + 1" placeholder="e.g. 2*x + 1, cos(x)*3">
         </div>
       </div>
-      <button class="btn-plot" onclick="plotGraph()"><i class="fas fa-chart-line"></i> Plot Graph</button>
+
+      <div class="mh-chips" aria-label="Example equations">
+        <button type="button" class="mh-chip" data-gp="x^2 - 4,2*x + 1">Parabola + Line</button>
+        <button type="button" class="mh-chip" data-gp="sin(x),cos(x)">sin(x) &amp; cos(x)</button>
+        <button type="button" class="mh-chip" data-gp="x^3 - 3*x,">Cubic Curve</button>
+        <button type="button" class="mh-chip" data-gp="abs(x),sqrt(abs(x))">|x| &amp; √|x|</button>
+        <button type="button" class="mh-chip" data-gp="exp(x/3),log(abs(x)+0.1)">Exp &amp; Log</button>
+      </div>
+
+      <div class="mh-btn-row">
+        <button type="button" class="mh-btn mh-btn-primary mh-btn-sm" id="plotBtn"><i class="fas fa-chart-line"></i> Plot</button>
+        <button type="button" class="mh-btn mh-btn-ghost mh-btn-sm" id="zoomInBtn"><i class="fas fa-magnifying-glass-plus"></i> Zoom In</button>
+        <button type="button" class="mh-btn mh-btn-ghost mh-btn-sm" id="zoomOutBtn"><i class="fas fa-magnifying-glass-minus"></i> Zoom Out</button>
+        <button type="button" class="mh-btn mh-btn-ghost mh-btn-sm" id="gridToggleBtn"><i class="fas fa-border-all"></i> Grid: On</button>
+        <button type="button" class="mh-btn mh-btn-ghost mh-btn-sm" id="resetViewBtn"><i class="fas fa-rotate-left"></i> Reset View</button>
+        <button type="button" class="mh-btn mh-btn-ghost mh-btn-sm" id="clearGraphBtn"><i class="fas fa-trash"></i> Clear</button>
+      </div>
+
+      <div id="graphErr" class="mh-alert mh-alert-err" style="display:none"><i class="fas fa-circle-exclamation"></i><span id="graphErrTxt"></span></div>
+
+      <div class="graph-canvas-wrap">
+        <canvas id="mathCanvas" aria-label="Interactive coordinate graph plotter"></canvas>
+        <div class="coord-pill" id="coordReadout">Drag to pan · Hover for (x, y)</div>
+      </div>
     </div>
 
-    <div class="graph-wrapper">
-      <canvas id="mathChart"></canvas>
-    </div>
-  </div>
-
-  <script>
-    let myChart = null;
-
-    function setPreset(func) {
-      document.getElementById('funcInput').value = func;
-      plotGraph();
-    }
-
-    function plotGraph() {
-      const inputStr = document.getElementById('funcInput').value.trim();
-      if (!inputStr) { alert("Please enter a function to plot."); return; }
-
-      // Sanitize and format the mathematical string for JavaScript evaluation
-      let mathExpr = inputStr
-        .replace(/\^/g, '**')
-        .replace(/sin/g, 'Math.sin')
-        .replace(/cos/g, 'Math.cos')
-        .replace(/tan/g, 'Math.tan')
-        .replace(/sqrt/g, 'Math.sqrt')
-        .replace(/log/g, 'Math.log')
-        .replace(/pi/g, 'Math.PI')
-        .replace(/e/g, 'Math.E');
-
-      // Add implicit multiplication (e.g., 2x to 2*x) - Basic implementation
-      mathExpr = mathExpr.replace(/(\d)([a-zA-Z\(])/g, '$1*$2');
-
-      const xValues = [];
-      const yValues = [];
-
-      try {
-        const func = new Function('x', `return ${mathExpr};`);
-        
-        // Generate points from -10 to 10
-        for (let x = -10; x <= 10; x += 0.2) {
-          const y = func(x);
-          // Filter out infinite/NaN values from asymptotes (like tan(x) at pi/2)
-          if(Math.abs(y) < 1000) {
-            xValues.push(x.toFixed(1));
-            yValues.push(y);
-          } else {
-            xValues.push(x.toFixed(1));
-            yValues.push(null);
-          }
-        }
-
-        renderChart(xValues, yValues, `f(x) = ${inputStr}`);
-
-      } catch (e) {
-        alert("Invalid mathematical expression. Please check your syntax (use * for multiplication).");
-      }
-    }
-
-    function renderChart(xData, yData, label) {
-      const ctx = document.getElementById('mathChart').getContext('2d');
-      
-      if (myChart) {
-        myChart.destroy();
-      }
-
-      myChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: xData,
-          datasets: [{
-            label: label,
-            data: yData,
-            borderColor: '#1d4ed8',
-            backgroundColor: 'rgba(29, 78, 216, 0.1)',
-            borderWidth: 2,
-            pointRadius: 0,
-            pointHoverRadius: 5,
-            fill: true,
-            tension: 0.4
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              position: 'top',
-              labels: { font: { family: "'Inter', sans-serif", size: 14 } }
-            }
-          },
-          scales: {
-            x: {
-              grid: { color: (ctx) => ctx.tick.value === 0 ? '#1f2937' : '#e5e7eb', lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1 },
-              ticks: { maxTicksLimit: 11 }
-            },
-            y: {
-              grid: { color: (ctx) => ctx.tick.value === 0 ? '#1f2937' : '#e5e7eb', lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1 }
-            }
-          }
-        }
-      });
-    }
-
-    // Plot default graph on load
-    window.onload = () => setPreset('x^2');
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Bringing Equations to Life: The MathHub Pro Graph Plotter</h2>
     <p>Mathematics is frequently taught as a rigid system of numbers, letters, and abstract algebraic rules. This abstract approach can make it incredibly difficult for students to truly grasp what an equation represents in the physical world. René Descartes revolutionized this in the 17th century by developing the Cartesian coordinate system—a method that permanently bridged the gap between algebra and geometry. The MathHub Pro Graph Plotter is built on this very foundation, providing a dynamic, digital canvas that transforms flat, numerical equations into beautiful, highly interactive visual curves.</p>
     
@@ -274,46 +169,221 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>Using the MathHub Pro Graphing Calculator is designed to be as frictionless as possible. Simply type your function in terms of 'x' into the input field. Use standard computing notation: use the caret symbol (^) for exponents (e.g., x^2 for x squared), and an asterisk (*) for multiplication (e.g., 2*x). For trigonometric functions, simply type sin(x), cos(x), or tan(x). Once you hit the "Plot Graph" button, our JavaScript engine evaluates the function across hundreds of data points instantly, rendering a smooth, scalable curve directly in your browser. The chart is fully responsive, meaning it will render perfectly whether you are studying on a laptop at home or quickly reviewing on your smartphone during a commute.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="graphs.html">Graph Plotter</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="timetable.html">Study Timer</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="cheat.html">Cheat Sheets</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('graphs');
+
+(function(){
+  const canvas = document.getElementById('mathCanvas');
+  const ctx = canvas.getContext('2d');
+  const f1El = document.getElementById('funcInput'), f2El = document.getElementById('funcInput2');
+  const errEl = document.getElementById('graphErr');
+  let cx = 0, cy = 0, scale = 38, showGrid = true, dragging = false, lastX = 0, lastY = 0;
+
+  function compileExpr(raw) {
+    const clean = raw.trim();
+    if (!clean) return null;
+    if (/[^0-9a-zA-Z_+\-*/^().,\s]/.test(clean)) throw new Error('Unsupported characters in expression.');
+    const js = clean
+      .replace(/\^/g, '**')
+      .replace(/\b(sin|cos|tan|asin|acos|atan|sqrt|abs|log|exp|floor|ceil|pow)\b/gi, (m) => 'Math.' + m.toLowerCase())
+      .replace(/\bpi\b/gi, 'Math.PI')
+      .replace(/\be\b/g, 'Math.E')
+      .replace(/(\d)(x|Math\.|\()/gi, '$1*$2')
+      .replace(/(\))(x|\d|Math\.|\()/gi, '$1*$2');
+    const fn = new Function('x', '"use strict"; return (' + js + ');');
+    fn(1); // smoke test
+    return fn;
+  }
+
+  function resizeAndDraw() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.max(300, Math.round(rect.width * dpr));
+    canvas.height = Math.max(240, Math.round(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(rect.width, rect.height);
+  }
+
+  function toScreenX(x, W) { return W/2 + (x - cx) * scale; }
+  function toScreenY(y, H) { return H/2 - (y - cy) * scale; }
+  function toMathX(sx, W) { return cx + (sx - W/2) / scale; }
+  function toMathY(sy, H) { return cy - (sy - H/2) / scale; }
+
+  function plotCurve(fn, color, W, H) {
+    if (!fn) return;
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = 'round';
+    let penDown = false;
+    const steps = Math.max(320, Math.round(W * 1.5));
+    for (let i = 0; i <= steps; i++) {
+      const sx = (i / steps) * W;
+      const x = toMathX(sx, W);
+      let y;
+      try { y = fn(x); } catch (_e) { y = NaN; }
+      if (typeof y !== 'number' || !Number.isFinite(y) || Math.abs(y - cy) > (H/scale)*4) {
+        penDown = false;
+        continue;
+      }
+      const sy = toScreenY(y, H);
+      if (!penDown) { ctx.moveTo(sx, sy); penDown = true; } else { ctx.lineTo(sx, sy); }
+    }
+    ctx.stroke();
+  }
+
+  function draw(W, H) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    // Choose readable grid step
+    const step = scale > 65 ? 0.5 : (scale > 22 ? 1 : (scale > 10 ? 2 : 5));
+    const minX = Math.floor(toMathX(0, W) / step) * step;
+    const maxX = Math.ceil(toMathX(W, W) / step) * step;
+    const minY = Math.floor(toMathY(H, H) / step) * step;
+    const maxY = Math.ceil(toMathY(0, H) / step) * step;
+
+    if (showGrid) {
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+      for (let x = minX; x <= maxX; x += step) {
+        const sx = toScreenX(x, W);
+        ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, H); ctx.stroke();
+      }
+      for (let y = minY; y <= maxY; y += step) {
+        const sy = toScreenY(y, H);
+        ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(W, sy); ctx.stroke();
+      }
+    }
+
+    // Axes
+    const axX = toScreenX(0, W), axY = toScreenY(0, H);
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(0, axY); ctx.lineTo(W, axY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(axX, 0); ctx.lineTo(axX, H); ctx.stroke();
+
+    // Tick numbers
+    ctx.fillStyle = '#64748b'; ctx.font = '10px Inter, sans-serif';
+    for (let x = minX; x <= maxX; x += step) {
+      if (Math.abs(x) < 1e-6) continue;
+      ctx.fillText(Number(x.toFixed(1)), toScreenX(x, W) + 2, Math.min(H - 6, Math.max(12, axY + 12)));
+    }
+    for (let y = minY; y <= maxY; y += step) {
+      if (Math.abs(y) < 1e-6) continue;
+      ctx.fillText(Number(y.toFixed(1)), Math.min(W - 24, Math.max(4, axX + 4)), toScreenY(y, H) - 3);
+    }
+
+    try {
+      errEl.style.display = 'none';
+      const fn1 = compileExpr(f1El.value);
+      const fn2 = compileExpr(f2El.value);
+      plotCurve(fn1, '#1d4ed8', W, H);
+      plotCurve(fn2, '#059669', W, H);
+    } catch (err) {
+      errEl.style.display = 'flex';
+      document.getElementById('graphErrTxt').textContent = 'Check equation syntax: ' + err.message;
+    }
+  }
+
+  canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerup', () => dragging = false);
+  canvas.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = toMathX(e.clientX - rect.left, rect.width);
+    const my = toMathY(e.clientY - rect.top, rect.height);
+    document.getElementById('coordReadout').textContent = `x: ${mx.toFixed(2)}, y: ${my.toFixed(2)}`;
+    if (!dragging) return;
+    cx -= (e.clientX - lastX) / scale;
+    cy += (e.clientY - lastY) / scale;
+    lastX = e.clientX; lastY = e.clientY;
+    draw(rect.width, rect.height);
+  });
+
+  document.getElementById('plotBtn').addEventListener('click', resizeAndDraw);
+  f1El.addEventListener('input', resizeAndDraw);
+  f2El.addEventListener('input', resizeAndDraw);
+  document.getElementById('zoomInBtn').addEventListener('click', () => { scale = Math.min(180, scale * 1.3); resizeAndDraw(); });
+  document.getElementById('zoomOutBtn').addEventListener('click', () => { scale = Math.max(5, scale / 1.3); resizeAndDraw(); });
+  document.getElementById('gridToggleBtn').addEventListener('click', (e) => {
+    showGrid = !showGrid;
+    e.currentTarget.innerHTML = `<i class="fas fa-border-all"></i> Grid: ${showGrid?'On':'Off'}`;
+    resizeAndDraw();
+  });
+  document.getElementById('resetViewBtn').addEventListener('click', () => { cx = 0; cy = 0; scale = 38; resizeAndDraw(); });
+  document.getElementById('clearGraphBtn').addEventListener('click', () => { f1El.value = ''; f2El.value = ''; resizeAndDraw(); });
+  document.querySelectorAll('[data-gp]').forEach(btn => btn.addEventListener('click', () => {
+    const [a, b] = btn.dataset.gp.split(',');
+    f1El.value = a; f2El.value = b || ''; resizeAndDraw();
+  }));
+  window.addEventListener('resize', resizeAndDraw);
+  window.plotGraph = resizeAndDraw;
+  resizeAndDraw();
+})();
+
+</script>
 </body>
 </html>

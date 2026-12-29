@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-mathematics">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -42,192 +45,120 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
-
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* TOOL UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:800px;position:relative;z-index:10;}
-.equation-display{font-size:1.8rem;font-weight:700;color:var(--gray-900);text-align:center;margin-bottom:2rem;font-family:'Poppins',sans-serif;}
-.equation-display span{color:var(--blue);}
-
-.input-flex{display:flex;justify-content:center;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;}
-.input-wrap{display:flex;align-items:center;gap:0.5rem;}
-.input-wrap input{width:80px;padding:0.8rem;border:2px solid var(--gray-300);border-radius:8px;font-size:1.2rem;text-align:center;font-family:'Inter',sans-serif;font-weight:600;}
-.input-wrap input:focus{outline:none;border-color:var(--blue);}
-.input-wrap span{font-size:1.2rem;font-weight:600;color:var(--gray-700);}
-
-.btn-calc{background:var(--blue);color:var(--white);border:none;padding:1.2rem;border-radius:12px;font-size:1.1rem;font-weight:700;cursor:pointer;margin-top:1rem;width:100%;transition:.2s;}
-.btn-calc:hover{background:var(--blue-dark);}
-
-/* RESULT UI */
-.result-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:2rem;margin-top:2rem;display:none;}
-.result-box.active{display:block;}
-.res-line{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--gray-200);}
-.res-line:last-child{border-bottom:none;}
-.res-lbl{font-weight:600;color:var(--gray-600);font-size:0.95rem;text-transform:uppercase;letter-spacing:1px;}
-.res-val{font-size:1.4rem;font-weight:800;color:var(--blue-dark);font-family:'Poppins',sans-serif;}
-.res-nature{display:inline-block;padding:0.3rem 0.8rem;background:var(--blue-light);color:var(--blue-dark);border-radius:50px;font-size:0.85rem;font-weight:700;margin-top:0.5rem;}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .res-line{flex-direction:column; align-items:flex-start; gap:0.5rem;}}
 </style>
 </head>
-<body>
+<body class="theme-mathematics">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="quadratic.html">Quadratic Solver</a>
-      <a href="ncert.html">NCERT Hub</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Quadratic Equation Solver</h1>
-  <p>Find exact roots, discriminants, and the nature of parabolic equations instantly.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>x²</span><span>Δ</span><span>±</span><span>√</span><span>0</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Mathematics</span>
+      <span>/</span>
+      <span>Quadratic Equation Solver</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-square-root-variable"></i></span> Quadratic Equation Solver</h1>
+    <p>Explore ax² + bx + c = 0 with live sliders, step-by-step discriminant analysis, and an interactive parabola graph.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="equation-display">
-      <span>a</span>x² + <span>b</span>x + <span>c</span> = 0
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Quadratic Equation Solver interactive workspace">
+
+    <div style="text-align:center;margin-bottom:14px;padding:12px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--cat-border)">
+      <div class="mh-stat-lbl">Live Equation</div>
+      <div id="eqPreview" style="font-family:Poppins,sans-serif;font-size:clamp(1.25rem,3.5vw,1.7rem);font-weight:800;color:var(--accent-dark)">1x² − 5x + 6 = 0</div>
     </div>
 
-    <div class="input-flex">
-      <div class="input-wrap">
-        <input type="number" id="valA" placeholder="a">
-        <span>x² + </span>
+    <div class="mh-grid-2">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="valA">Coefficient a (x²)</label><span class="mh-value-badge" id="badgeA">1</span></div>
+          <input type="range" id="rngA" class="mh-slider" min="-10" max="10" step="0.5" value="1">
+          <input type="number" id="valA" class="mh-input" step="any" value="1">
+        </div>
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="valB">Coefficient b (x)</label><span class="mh-value-badge" id="badgeB">-5</span></div>
+          <input type="range" id="rngB" class="mh-slider" min="-15" max="15" step="0.5" value="-5">
+          <input type="number" id="valB" class="mh-input" step="any" value="-5">
+        </div>
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="valC">Constant c</label><span class="mh-value-badge" id="badgeC">6</span></div>
+          <input type="range" id="rngC" class="mh-slider" min="-15" max="15" step="0.5" value="6">
+          <input type="number" id="valC" class="mh-input" step="any" value="6">
+        </div>
+        <div class="mh-chips">
+          <button type="button" class="mh-chip" data-q="1,-5,6">2 Real Roots</button>
+          <button type="button" class="mh-chip" data-q="1,-4,4">1 Repeated Root</button>
+          <button type="button" class="mh-chip" data-q="1,2,5">Complex Roots</button>
+          <button type="button" class="mh-chip" data-q="-1,2,3">Downward Curve</button>
+        </div>
+        <div class="mh-result-panel">
+          <div class="mh-stat-lbl">Roots &amp; Discriminant</div>
+          <div class="mh-big-num" style="font-size:clamp(1.2rem,3.2vw,1.65rem)" id="qRoots">x₁ = 3, x₂ = 2</div>
+          <div class="mh-grid-2" style="margin-top:10px;gap:8px">
+            <div class="mh-stat-tile"><div class="mh-stat-lbl">Discriminant Δ</div><div class="mh-stat-val" id="qDisc">1</div></div>
+            <div class="mh-stat-tile"><div class="mh-stat-lbl">Vertex (h, k)</div><div class="mh-stat-val" id="qVertex">(2.5, -0.25)</div></div>
+          </div>
+          <p id="qNature" style="font-size:.83rem;color:var(--text-600);margin-top:8px"></p>
+        </div>
+        <div class="mh-step-list" id="qSteps"></div>
       </div>
-      <div class="input-wrap">
-        <input type="number" id="valB" placeholder="b">
-        <span>x + </span>
-      </div>
-      <div class="input-wrap">
-        <input type="number" id="valC" placeholder="c">
-        <span> = 0</span>
+
+      <div class="mh-visual-box">
+        <div class="mh-stat-lbl" style="margin-bottom:8px">Live Parabola Graph</div>
+        <svg id="quadSvg" viewBox="0 0 320 280" width="320" height="280" aria-label="Parabola graph of quadratic equation"></svg>
+        <div style="display:flex;gap:14px;margin-top:8px;font-size:.75rem;font-weight:600;color:var(--text-600)">
+          <span style="color:#1d4ed8">— y = ax² + bx + c</span>
+          <span style="color:#dc2626">● Roots</span>
+          <span style="color:#059669">● Vertex</span>
+        </div>
       </div>
     </div>
 
-    <button class="btn-calc" onclick="solveQuadratic()">Solve Equation</button>
+  </section>
 
-    <div class="result-box" id="resultBox">
-      <div class="res-line">
-        <div class="res-lbl">Discriminant (Δ)</div>
-        <div class="res-val" id="resDelta">0</div>
-      </div>
-      <div class="res-line">
-        <div class="res-lbl">Nature of Roots</div>
-        <div class="res-nature" id="resNature">Real and Distinct</div>
-      </div>
-      <div class="res-line">
-        <div class="res-lbl">Root 1 (x₁)</div>
-        <div class="res-val" id="resRoot1">0</div>
-      </div>
-      <div class="res-line">
-        <div class="res-lbl">Root 2 (x₂)</div>
-        <div class="res-val" id="resRoot2">0</div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function solveQuadratic() {
-      const a = parseFloat(document.getElementById('valA').value);
-      const b = parseFloat(document.getElementById('valB').value);
-      const c = parseFloat(document.getElementById('valC').value);
-
-      if (isNaN(a) || isNaN(b) || isNaN(c)) {
-        alert("Please enter values for coefficients a, b, and c.");
-        return;
-      }
-
-      if (a === 0) {
-        alert("Coefficient 'a' cannot be zero in a quadratic equation (it would be a linear equation).");
-        return;
-      }
-
-      // Calculate Discriminant: b^2 - 4ac
-      const discriminant = (b * b) - (4 * a * c);
-      document.getElementById('resDelta').innerText = discriminant.toFixed(4).replace(/\.0000$/, '');
-
-      let r1, r2, nature;
-
-      if (discriminant > 0) {
-        nature = "Real & Distinct";
-        r1 = (-b + Math.sqrt(discriminant)) / (2 * a);
-        r2 = (-b - Math.sqrt(discriminant)) / (2 * a);
-        document.getElementById('resRoot1').innerText = r1.toFixed(4).replace(/\.0000$/, '');
-        document.getElementById('resRoot2').innerText = r2.toFixed(4).replace(/\.0000$/, '');
-      } else if (discriminant === 0) {
-        nature = "Real & Equal (Repeated)";
-        r1 = -b / (2 * a);
-        document.getElementById('resRoot1').innerText = r1.toFixed(4).replace(/\.0000$/, '');
-        document.getElementById('resRoot2').innerText = r1.toFixed(4).replace(/\.0000$/, '');
-      } else {
-        nature = "Complex / Imaginary";
-        const realPart = (-b / (2 * a)).toFixed(4).replace(/\.0000$/, '');
-        const imagPart = (Math.sqrt(-discriminant) / (2 * a)).toFixed(4).replace(/\.0000$/, '');
-        document.getElementById('resRoot1').innerText = `${realPart} + ${imagPart}i`;
-        document.getElementById('resRoot2').innerText = `${realPart} - ${imagPart}i`;
-      }
-
-      document.getElementById('resNature').innerText = nature;
-      
-      // Determine color of nature badge
-      const natEl = document.getElementById('resNature');
-      if(discriminant > 0) { natEl.style.background = 'var(--green-light)'; natEl.style.color = 'var(--green)'; }
-      else if(discriminant === 0) { natEl.style.background = 'var(--blue-light)'; natEl.style.color = 'var(--blue-dark)'; }
-      else { natEl.style.background = 'var(--red-light)'; natEl.style.color = 'var(--red)'; }
-
-      document.getElementById('resultBox').classList.add('active');
-    }
-  </script>
-
-  <!-- TOP AD UNIT -->
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <!-- SEO CONTENT (>500 WORDS) -->
-  <article class="seo-content">
+<article class="seo-content">
     <h2>The Complete Guide to Solving Quadratic Equations</h2>
     <p>In algebra, a quadratic equation is any polynomial equation of the second degree. This means that the highest exponent of the variable (usually x) is a square (x²). Visually, when plotted on a graph, a quadratic equation forms a sweeping U-shaped curve known as a parabola. This mathematical shape governs a massive amount of physical science, from calculating the trajectory of a thrown cricket ball to designing satellite dishes. The MathHub Pro Quadratic Equation Solver allows you to bypass the tedious manual arithmetic, instantly providing you with the exact roots, the discriminant, and the fundamental nature of the parabola you are analyzing.</p>
     
@@ -254,47 +185,159 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>Furthermore, solving quadratic expressions quickly and accurately is a non-negotiable skill for engineering entrance exams like the JEE Main. In physics, the kinematic equations governing projectile motion are inherently quadratic. A student who cannot confidently find the roots of a polynomial will struggle deeply in both mechanics and advanced algebra. The MathHub Pro Quadratic Solver is designed to be the perfect companion tool, helping students verify their manual factorization and formulaic calculations instantly, ensuring absolute accuracy and confidence in their mathematical studies.</p>
   </article>
 
-  <!-- BOTTOM AD UNIT -->
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="quadratic.html">Quadratic Solver</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="matrix.html">Matrix Engine</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('quadratic');
+
+(function(){
+  const aEl = document.getElementById('valA'), bEl = document.getElementById('valB'), cEl = document.getElementById('valC');
+  const aR = document.getElementById('rngA'), bR = document.getElementById('rngB'), cR = document.getElementById('rngC');
+
+  function solve() {
+    const a = parseFloat(aEl.value), b = parseFloat(bEl.value), c = parseFloat(cEl.value);
+    document.getElementById('badgeA').textContent = a;
+    document.getElementById('badgeB').textContent = b;
+    document.getElementById('badgeC').textContent = c;
+    const bs = b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`;
+    const cs = c >= 0 ? `+ ${c}` : `− ${Math.abs(c)}`;
+    document.getElementById('eqPreview').textContent = `${a}x² ${bs}x ${cs} = 0`;
+
+    if (!a || isNaN(a)) {
+      document.getElementById('qRoots').textContent = 'a must not be 0';
+      document.getElementById('qNature').textContent = 'When a = 0, the equation is linear, not quadratic.';
+      return;
+    }
+
+    const D = b*b - 4*a*c;
+    const vx = -b / (2*a);
+    const vy = a*vx*vx + b*vx + c;
+    document.getElementById('qDisc').textContent = Number(D.toFixed(4));
+    document.getElementById('qVertex').textContent = `(${Number(vx.toFixed(2))}, ${Number(vy.toFixed(2))})`;
+
+    let realRoots = [];
+    if (D > 0) {
+      const r1 = (-b + Math.sqrt(D)) / (2*a), r2 = (-b - Math.sqrt(D)) / (2*a);
+      realRoots = [r1, r2];
+      document.getElementById('qRoots').textContent = `x₁ = ${r1.toFixed(3)}, x₂ = ${r2.toFixed(3)}`;
+      document.getElementById('qNature').textContent = 'Δ > 0 → Two distinct real roots (crosses x-axis twice).';
+    } else if (Math.abs(D) < 1e-10) {
+      realRoots = [vx];
+      document.getElementById('qRoots').textContent = `x = ${vx.toFixed(3)} (double root)`;
+      document.getElementById('qNature').textContent = 'Δ = 0 → One repeated real root (vertex touches x-axis).';
+    } else {
+      const re = -b / (2*a), im = Math.sqrt(-D) / (2*a);
+      document.getElementById('qRoots').textContent = `${re.toFixed(2)} ± ${Math.abs(im).toFixed(2)}i`;
+      document.getElementById('qNature').textContent = 'Δ < 0 → Two complex conjugate roots (no real x-intercepts).';
+    }
+
+    document.getElementById('qSteps').innerHTML = [
+      `Compute discriminant: Δ = (${b})² − 4(${a})(${c}) = ${Number(D.toFixed(4))}`,
+      `Apply formula: x = [−(${b}) ± √(${Number(D.toFixed(3))})] ÷ (2×${a})`,
+      `Axis of symmetry: x = −b/(2a) = ${vx.toFixed(3)} (${a > 0 ? 'opens upward, min' : 'opens downward, max'})`
+    ].map((s,i) => `<div class="mh-step-item"><span class="mh-step-num">${i+1}</span><span>${MathHub.escapeHtml(s)}</span></div>`).join('');
+
+    // Draw SVG Parabola centered around vertex
+    const svg = document.getElementById('quadSvg'), W = 320, H = 280;
+    const spanX = Math.max(5, ...realRoots.map(r => Math.abs(r - vx) + 2));
+    const minX = vx - spanX, maxX = vx + spanX;
+    const xs = Array.from({length:81}, (_,i) => minX + (maxX-minX)*i/80);
+    const ys = xs.map(x => a*x*x + b*x + c);
+    let minY = Math.min(-3, vy, ...ys), maxY = Math.max(3, vy, ...ys);
+    if (maxY - minY > 80) { minY = Math.min(vy - 10, -5); maxY = Math.max(vy + 10, 5); }
+    const pad = (maxY - minY) * 0.12 || 1; minY -= pad; maxY += pad;
+    const mx = x => ((x - minX)/(maxX - minX)) * (W - 24) + 12;
+    const my = y => H - 14 - ((y - minY)/(maxY - minY)) * (H - 28);
+    const pathD = xs.map((x,i) => `${i===0?'M':'L'}${mx(x).toFixed(1)},${Math.max(-15,Math.min(H+15,my(ys[i]))).toFixed(1)}`).join(' ');
+    const xAxisY = Math.min(H-14, Math.max(14, my(0)));
+    const yAxisX = Math.min(W-12, Math.max(12, mx(0)));
+    const rootDots = realRoots.map(r => `<circle cx="${mx(r).toFixed(1)}" cy="${my(0).toFixed(1)}" r="5" fill="#dc2626" stroke="#fff" stroke-width="2"/>`).join('');
+    svg.innerHTML = `<rect width="${W}" height="${H}" rx="12" fill="#f8fafc"/>` +
+      `<line x1="12" y1="${xAxisY.toFixed(1)}" x2="${W-12}" y2="${xAxisY.toFixed(1)}" stroke="#cbd5e1" stroke-width="1.4"/>` +
+      `<line x1="${yAxisX.toFixed(1)}" y1="14" x2="${yAxisX.toFixed(1)}" y2="${H-14}" stroke="#cbd5e1" stroke-width="1.4"/>` +
+      `<path d="${pathD}" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>` +
+      `<circle cx="${mx(vx).toFixed(1)}" cy="${my(vy).toFixed(1)}" r="5" fill="#059669" stroke="#fff" stroke-width="2"/>` +
+      rootDots;
+  }
+
+  [[aEl,aR],[bEl,bR],[cEl,cR]].forEach(([n,r]) => {
+    r.addEventListener('input', () => { n.value = r.value; solve(); });
+    n.addEventListener('input', () => { r.value = n.value; solve(); });
+  });
+  document.querySelectorAll('[data-q]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [a,b,c] = btn.dataset.q.split(',');
+      aEl.value = aR.value = a; bEl.value = bR.value = b; cEl.value = cR.value = c; solve();
+    });
+  });
+
+  window.solveQuadratic = solve;
+  solve();
+})();
+
+</script>
 </body>
 </html>

@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-calculators">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -39,190 +42,126 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+.swap-btn{
+  width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border-strong);
+  background:var(--surface);color:var(--accent);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .28s ease,background .16s ease,color .16s ease;
+  margin:auto;
+}
+.swap-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.unit-row{display:grid;grid-template-columns:1fr;gap:12px;align-items:end}
+@media(min-width:680px){.unit-row{grid-template-columns:1fr auto 1fr}}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:750px;position:relative;z-index:10;}
-
-/* UI STYLES */
-.calc-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;}
-.type-selector{display:flex;gap:1rem;margin-bottom:1.5rem;border-bottom:2px solid var(--gray-200);padding-bottom:1rem;}
-.type-btn{background:none;border:none;font-size:1rem;font-weight:600;color:var(--gray-500);cursor:pointer;padding:0.5rem 1rem;border-radius:8px;transition:0.2s;}
-.type-btn.active{background:var(--blue-light);color:var(--blue);}
-.type-btn:hover:not(.active){background:var(--gray-100);}
-.input-row{display:flex;align-items:center;gap:1rem;}
-.input-group{flex:1;}
-.input-group label{display:block;font-weight:600;margin-bottom:0.5rem;color:var(--gray-700);font-size:0.9rem;}
-.input-group input, .input-group select{width:100%;padding:0.8rem;border:1.5px solid var(--gray-300);border-radius:8px;font-size:1rem;font-family:'Inter',sans-serif;}
-.input-group input:focus, .input-group select:focus{outline:none;border-color:var(--blue);}
-.icon-swap{font-size:1.2rem;color:var(--gray-400);padding-top:1.5rem;}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:2.5rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.8;margin-bottom:1rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .input-row{flex-direction:column;} .icon-swap{padding-top:0; transform:rotate(90deg);}}
 </style>
 </head>
-<body>
+<body class="theme-calculators">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="unit.html">Unit Converter</a>
-      <a href="gst.html">GST Calculator</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Universal Unit Converter</h1>
-  <p>Convert metrics in length, weight, and temperature instantly.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>km</span><span>kg</span><span>°C</span><span>ft</span><span>GB</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Calculators</span>
+      <span>/</span>
+      <span>Universal Unit Converter</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-ruler-combined"></i></span> Universal Unit Converter</h1>
+    <p>Instant conversion across Length, Weight, Temperature, Area, Speed, and Data — with one-tap swap and presets.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="type-selector">
-      <button class="type-btn active" onclick="switchCategory('length', this)">Length</button>
-      <button class="type-btn" onclick="switchCategory('weight', this)">Weight</button>
-      <button class="type-btn" onclick="switchCategory('temp', this)">Temperature</button>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Universal Unit Converter interactive workspace">
+
+    <div class="mh-tabs" role="tablist" aria-label="Unit Category">
+      <button type="button" class="mh-tab active" data-ucat="length"><i class="fas fa-ruler"></i> Length</button>
+      <button type="button" class="mh-tab" data-ucat="weight"><i class="fas fa-weight-hanging"></i> Weight</button>
+      <button type="button" class="mh-tab" data-ucat="temp"><i class="fas fa-temperature-half"></i> Temp</button>
+      <button type="button" class="mh-tab" data-ucat="area"><i class="fas fa-vector-square"></i> Area</button>
+      <button type="button" class="mh-tab" data-ucat="speed"><i class="fas fa-gauge-high"></i> Speed</button>
+      <button type="button" class="mh-tab" data-ucat="data"><i class="fas fa-database"></i> Data</button>
     </div>
 
-    <div class="calc-grid">
-      <div class="input-row">
-        <div class="input-group">
-          <label for="inputValue">From Amount</label>
-          <input type="number" id="inputValue" value="1" oninput="convert()">
-        </div>
-        <div class="input-group">
-          <label for="fromUnit">From Unit</label>
-          <select id="fromUnit" onchange="convert()"></select>
-        </div>
+    <div class="unit-row">
+      <div class="mh-field">
+        <label class="mh-label" for="inputValue">From</label>
+        <input type="number" id="inputValue" class="mh-input" value="1" step="any" inputmode="decimal">
+        <select id="fromUnit" class="mh-select" aria-label="From unit"></select>
       </div>
-      
-      <div class="icon-swap" style="text-align:center;"><i class="fas fa-exchange-alt"></i></div>
 
-      <div class="input-row">
-        <div class="input-group">
-          <label for="outputValue">To Amount</label>
-          <input type="text" id="outputValue" readonly style="background:var(--gray-50); font-weight:700; color:var(--blue-dark);">
-        </div>
-        <div class="input-group">
-          <label for="toUnit">To Unit</label>
-          <select id="toUnit" onchange="convert()"></select>
-        </div>
+      <button type="button" class="swap-btn" id="swapUnitsBtn" aria-label="Swap units" title="Swap units">
+        <i class="fas fa-right-left"></i>
+      </button>
+
+      <div class="mh-field">
+        <label class="mh-label" for="outputValue">To</label>
+        <input type="text" id="outputValue" class="mh-input" readonly style="background:var(--accent-soft);color:var(--accent-dark);font-weight:700">
+        <select id="toUnit" class="mh-select" aria-label="To unit"></select>
       </div>
     </div>
-  </div>
 
-  <script>
-    const units = {
-      length: {
-        Meter: 1, Kilometer: 1000, Centimeter: 0.01, Millimeter: 0.001, Mile: 1609.34, Yard: 0.9144, Foot: 0.3048, Inch: 0.0254
-      },
-      weight: {
-        Kilogram: 1, Gram: 0.001, Milligram: 0.000001, MetricTon: 1000, Pound: 0.453592, Ounce: 0.0283495
-      },
-      temp: {
-        Celsius: 'C', Fahrenheit: 'F', Kelvin: 'K'
-      }
-    };
+    <div class="mh-formula-box" id="unitFormula" style="margin-top:14px"></div>
 
-    let currentCategory = 'length';
+    <div style="margin-top:14px">
+      <div class="mh-label" style="margin-bottom:6px">Common Conversions</div>
+      <div class="mh-chips">
+        <button type="button" class="mh-chip" data-up="length,1,Mile,Kilometer">1 Mile → km</button>
+        <button type="button" class="mh-chip" data-up="length,6,Foot,Centimeter">6 ft → cm</button>
+        <button type="button" class="mh-chip" data-up="weight,1,Pound,Kilogram">1 lb → kg</button>
+        <button type="button" class="mh-chip" data-up="temp,100,Celsius,Fahrenheit">100°C → °F</button>
+        <button type="button" class="mh-chip" data-up="area,1,Acre,SqFoot">1 Acre → sq ft</button>
+        <button type="button" class="mh-chip" data-up="data,1,GB,MB">1 GB → MB</button>
+      </div>
+    </div>
 
-    function populateSelects() {
-      const from = document.getElementById('fromUnit');
-      const to = document.getElementById('toUnit');
-      from.innerHTML = ''; to.innerHTML = '';
-      
-      for (const unit in units[currentCategory]) {
-        from.add(new Option(unit, unit));
-        to.add(new Option(unit, unit));
-      }
-      if(currentCategory === 'length') to.selectedIndex = 1;
-      else if(currentCategory === 'weight') to.selectedIndex = 1;
-      else to.selectedIndex = 1;
-      
-      convert();
-    }
+    <div class="mh-btn-row" style="margin-top:14px">
+      <button type="button" class="mh-btn mh-btn-primary" id="copyUnitBtn"><i class="fas fa-copy"></i> Copy Result</button>
+      <button type="button" class="mh-btn mh-btn-ghost" id="resetUnitBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+    </div>
 
-    function switchCategory(category, btn) {
-      currentCategory = category;
-      document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      populateSelects();
-    }
-
-    function convert() {
-      const val = parseFloat(document.getElementById('inputValue').value);
-      if (isNaN(val)) {
-        document.getElementById('outputValue').value = '';
-        return;
-      }
-      
-      const fromU = document.getElementById('fromUnit').value;
-      const toU = document.getElementById('toUnit').value;
-      let result = 0;
-
-      if (currentCategory === 'temp') {
-        let celsius = 0;
-        if (fromU === 'Celsius') celsius = val;
-        else if (fromU === 'Fahrenheit') celsius = (val - 32) * 5/9;
-        else if (fromU === 'Kelvin') celsius = val - 273.15;
-
-        if (toU === 'Celsius') result = celsius;
-        else if (toU === 'Fahrenheit') result = (celsius * 9/5) + 32;
-        else if (toU === 'Kelvin') result = celsius + 273.15;
-      } else {
-        const baseVal = val * units[currentCategory][fromU];
-        result = baseVal / units[currentCategory][toU];
-      }
-
-      document.getElementById('outputValue').value = Number.isInteger(result) ? result : parseFloat(result.toFixed(6));
-    }
-
-    // Initialize
-    populateSelects();
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>The MathHub Pro Unit Converter: Accuracy You Can Trust</h2>
     <p>Measurement is the foundation of science, mathematics, and everyday trade. Whether you are tackling Class 8 mensuration problems involving calculating the area of a field in hectares and meters, or solving complex Class 10 physics equations that demand strict adherence to SI units, accurate conversion is an unavoidable necessity. The MathHub Pro Unit Converter offers a fast, precise, and completely free online solution to switch between metric and imperial systems seamlessly.</p>
     
@@ -241,46 +180,151 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>The MathHub Pro Unit Converter is designed with a mobile-first philosophy. We understand that whether you're working on an assignment at a school desk or working on a practical field calculation out in town, you need tools that load instantly without heavy computational lag. Our interface features quick-swap tabs for Length, Weight, and Temperature, allowing you to fluidly shift between contexts without reloading the page. Just type in your number, select your units, and the result updates in real-time as you type.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="unit.html">Unit Converter</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="gst.html">GST Calculator</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('unit');
+
+(function(){
+  const UNITS = {
+    length: { Meter:1, Kilometer:1000, Centimeter:0.01, Millimeter:0.001, Mile:1609.344, Yard:0.9144, Foot:0.3048, Inch:0.0254 },
+    weight: { Kilogram:1, Gram:0.001, Milligram:0.000001, MetricTon:1000, Pound:0.45359237, Ounce:0.0283495 },
+    temp: { Celsius:'C', Fahrenheit:'F', Kelvin:'K' },
+    area: { SqMeter:1, SqKilometer:1e6, SqFoot:0.092903, SqYard:0.836127, Acre:4046.8564, Hectare:10000 },
+    speed: { 'm/s':1, 'km/h':0.27777778, mph:0.44704, knot:0.514444 },
+    data: { Byte:1, KB:1024, MB:1048576, GB:1073741824, TB:1099511627776 }
+  };
+  let cat = 'length', spin = 0;
+  const inEl = document.getElementById('inputValue'), outEl = document.getElementById('outputValue');
+  const fromEl = document.getElementById('fromUnit'), toEl = document.getElementById('toUnit');
+
+  function populate(fSel, tSel) {
+    fromEl.innerHTML = ''; toEl.innerHTML = '';
+    const keys = Object.keys(UNITS[cat]);
+    keys.forEach(k => { fromEl.add(new Option(k, k)); toEl.add(new Option(k, k)); });
+    fromEl.value = fSel && keys.includes(fSel) ? fSel : keys[0];
+    toEl.value = tSel && keys.includes(tSel) ? tSel : keys[Math.min(1, keys.length - 1)];
+    convert();
+  }
+
+  function convert() {
+    const v = parseFloat(inEl.value);
+    if (isNaN(v)) { outEl.value = ''; document.getElementById('unitFormula').textContent = 'Enter a numeric value to convert.'; return; }
+    const f = fromEl.value, t = toEl.value;
+    let r = 0;
+    if (cat === 'temp') {
+      let c = f === 'Celsius' ? v : (f === 'Fahrenheit' ? (v - 32) * 5/9 : v - 273.15);
+      r = t === 'Celsius' ? c : (t === 'Fahrenheit' ? (c * 9/5) + 32 : c + 273.15);
+      document.getElementById('unitFormula').textContent = `${v} ${f} = ${Number(r.toFixed(6))} ${t}`;
+    } else {
+      r = v * UNITS[cat][f] / UNITS[cat][t];
+      const oneFactor = UNITS[cat][f] / UNITS[cat][t];
+      document.getElementById('unitFormula').textContent = `1 ${f} = ${Number(oneFactor.toPrecision(6))} ${t}   |   ${v} ${f} = ${Number(r.toPrecision(7))} ${t}`;
+    }
+    outEl.value = Number(r.toPrecision(8)).toString();
+  }
+
+  document.querySelectorAll('[data-ucat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cat = btn.dataset.ucat;
+      document.querySelectorAll('[data-ucat]').forEach(b => b.classList.toggle('active', b === btn));
+      populate();
+    });
+  });
+
+  document.getElementById('swapUnitsBtn').addEventListener('click', () => {
+    spin += 180;
+    document.getElementById('swapUnitsBtn').style.transform = `rotate(${spin}deg)`;
+    const tmp = fromEl.value; fromEl.value = toEl.value; toEl.value = tmp;
+    convert();
+  });
+
+  document.querySelectorAll('[data-up]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [c, v, f, t] = btn.dataset.up.split(',');
+      cat = c; inEl.value = v;
+      document.querySelectorAll('[data-ucat]').forEach(b => b.classList.toggle('active', b.dataset.ucat === c));
+      populate(f, t);
+    });
+  });
+
+  [inEl, fromEl, toEl].forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', convert));
+  document.getElementById('copyUnitBtn').addEventListener('click', () => {
+    MathHub.copyText(`${inEl.value} ${fromEl.value} = ${outEl.value} ${toEl.value}`, 'Conversion copied!');
+  });
+  document.getElementById('resetUnitBtn').addEventListener('click', () => {
+    cat = 'length'; inEl.value = '1';
+    document.querySelectorAll('[data-ucat]').forEach(b => b.classList.toggle('active', b.dataset.ucat === 'length'));
+    populate('Meter', 'Kilometer');
+  });
+
+  window.convert = convert;
+  populate('Meter', 'Kilometer');
+})();
+
+</script>
 </body>
 </html>

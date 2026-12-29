@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-study">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -40,227 +43,111 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--green:#059669;--green-light:#d1fae5;--orange:#d97706;--orange-light:#fef3c7;--purple:#7c3aed;--purple-light:#ede9fe;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+.book-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:640px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.book-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:14px;display:flex;flex-direction:column;gap:10px;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.book-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-sm)}
+.book-top{display:flex;align-items:center;gap:12px}
+.book-cover{width:46px;height:46px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+.chapter-list{margin-top:6px;padding:8px 10px;background:var(--surface-alt);border-radius:8px;font-size:.79rem;color:var(--text-600);display:flex;flex-direction:column;gap:3px}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* NCERT MATRIX INTERFACE */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;position:relative;z-index:10;}
-.ncert-filter { display:flex; gap:1.25rem; margin-bottom:2.5rem; flex-wrap:wrap; background:var(--gray-50); padding:1.75rem; border-radius:12px; border:1px solid var(--gray-200); }
-.filter-group { flex:1; min-width:220px; }
-.filter-group label { display:block; font-weight:700; font-size:0.9rem; margin-bottom:0.5rem; color:var(--gray-700); text-transform:uppercase; letter-spacing:0.5px;}
-.filter-group select { width:100%; padding:0.85rem 1rem; border:2px solid var(--gray-300); border-radius:8px; font-size:1rem; font-family:'Inter',sans-serif; font-weight:600; color:var(--gray-800); background:var(--white); cursor:pointer; transition:0.2s;}
-.filter-group select:focus { outline:none; border-color:var(--blue); }
-
-.book-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.5rem; }
-.book-card { border:1px solid var(--gray-200); border-radius:12px; overflow:hidden; transition:0.3s; background:var(--white); display:flex; flex-direction:column; }
-.book-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-md); border-color:var(--blue-light); }
-.book-cover { height:130px; display:flex; align-items:center; justify-content:center; color:var(--white); font-size:3.5rem; position:relative; }
-.book-info { padding:1.5rem; flex-grow:1; display:flex; flex-direction:column; }
-.book-class { font-size:0.75rem; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.25rem; display:block; }
-.book-title { font-size:1.15rem; font-weight:700; color:var(--gray-900); margin-bottom:1.25rem; font-family:'Poppins', sans-serif; line-height:1.4; flex-grow:1; }
-
-.action-buttons-flex { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; }
-.action-btn { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; padding:0.7rem; border-radius:8px; font-weight:700; font-size:0.85rem; transition:0.2s; text-align:center; }
-.btn-textbook { background:var(--blue-light); color:var(--blue-dark); border:1px solid rgba(29,78,216,0.1); }
-.btn-textbook:hover { background:var(--blue); color:var(--white); }
-.btn-solution { background:var(--green-light); color:var(--green); border:1px solid rgba(5,150,105,0.1); }
-.btn-solution:hover { background:var(--green); color:var(--white); }
-
-/* PORTAL GATEWAY LINK */
-.portal-gateway { display:block; text-align:center; margin-top:2.5rem; padding:1.25rem; background:var(--gray-100); border:1px solid var(--gray-200); border-radius:12px; font-weight:600; color:var(--gray-700); text-decoration:none; transition:0.2s; }
-.portal-gateway:hover { background:var(--blue-dark); color:var(--white); border-color:var(--blue-dark); }
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-@media(max-width:768px){.nav-links{display:none;} .action-buttons-flex{grid-template-columns:1fr;}}
 </style>
 </head>
-<body>
+<body class="theme-study">
 
-<!-- NAVIGATION -->
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="ncert.html">NCERT Hub</a>
-      <a href="gst.html">GST Calculator</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section class="inner-hero">
-  <h1>NCERT Books &amp; Solutions Portal</h1>
-  <p>Instant direct access to digital textbooks and solutions for Class 1 to 12.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>NCERT</span><span>VI</span><span>X</span><span>XII</span><span>📚</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Study resources</span>
+      <span>/</span>
+      <span>NCERT Books & Solutions Hub</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-book-open"></i></span> NCERT Books & Solutions Hub</h1>
+    <p>Browse Classes 1–12 textbooks, search chapters across classes, and jump directly to official NCERT PDFs.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <!-- MATRIX HUB SELECTOR BLOCK -->
-  <div class="tool-container">
-    <div class="ncert-filter">
-      <div class="filter-group">
-        <label for="classSelector">Select Class</label>
-        <select id="classSelector" onchange="renderBooks()">
-          <option value="12">Class 12</option>
-          <option value="11">Class 11</option>
-          <option value="10" selected>Class 10</option>
-          <option value="9">Class 9</option>
-          <option value="8">Class 8</option>
-          <option value="7">Class 7</option>
-          <option value="6">Class 6</option>
-          <option value="5">Class 5</option>
-          <option value="4">Class 4</option>
-          <option value="3">Class 3</option>
-          <option value="2">Class 2</option>
-          <option value="1">Class 1</option>
-        </select>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="NCERT Books & Solutions Hub interactive workspace">
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="mh-field">
+        <span class="mh-label">Select Class</span>
+        <div class="mh-chips" id="classChips"></div>
       </div>
-      <div class="filter-group">
-        <label for="subjectSelector">Select Subject Track</label>
-        <select id="subjectSelector" onchange="renderBooks()">
-          <option value="all">All Subjects</option>
-          <option value="maths">Mathematics</option>
-          <option value="science">Science / Physics / Chemistry</option>
-          <option value="humanities">Social Science / Humanities</option>
-        </select>
+
+      <div class="mh-grid-2" style="gap:10px;align-items:end">
+        <div class="mh-field">
+          <span class="mh-label">Subject Track</span>
+          <div class="mh-chips" id="trackChips">
+            <button type="button" class="mh-chip active" data-track="all">All</button>
+            <button type="button" class="mh-chip" data-track="maths">Mathematics</button>
+            <button type="button" class="mh-chip" data-track="science">Science</button>
+            <button type="button" class="mh-chip" data-track="humanities">Humanities</button>
+          </div>
+        </div>
+        <div class="mh-field">
+          <label class="mh-label" for="ncertSearch">Search books or chapters</label>
+          <input type="search" id="ncertSearch" class="mh-input" placeholder="e.g. Calculus, Optics, Trigonometry...">
+        </div>
       </div>
+
+      <div class="mh-label-row">
+        <span id="ncertCount" style="font-size:.82rem;font-weight:600;color:var(--text-500)">Showing books</span>
+        <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener" style="font-size:.82rem;font-weight:600;color:var(--accent-dark)">Official NCERT Portal ↗</a>
+      </div>
+
+      <div class="book-grid" id="bookGrid"></div>
     </div>
 
-    <!-- DYNAMICALLY INJECTED BOOKS GRID -->
-    <div class="book-grid" id="bookGrid">
-      <!-- Injected by JavaScript structural configurations -->
-    </div>
+  </section>
 
-    <!-- DIRECT ACCESSIBILITY HUB GATEWAYS -->
-    <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener" class="portal-gateway">
-      <i class="fas fa-external-link-alt" style="margin-right:0.5rem;"></i> Open Official NCERT Textbook Portal (Full Zip Archives &amp; Booklet Chapters)
-    </a>
-  </div>
-
-  <!-- STRUCTURAL DATA ARCHIVE LOGIC SCRIPT -->
-  <script>
-    // Robust local data matrix to structurally serve Classes 1 through 12 dynamically
-    const bookDatabase = {
-      "12": [
-        { title: "Mathematics (Part I)", track: "maths", icon: "fa-square-root-variable", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" },
-        { title: "Mathematics (Part II)", track: "maths", icon: "fa-calculator", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" },
-        { title: "Physics (Part I)", track: "science", icon: "fa-atom", color: "linear-gradient(45deg, var(--purple), #6d28d9)" },
-        { title: "Chemistry (Part I)", track: "science", icon: "fa-flask", color: "linear-gradient(45deg, var(--green), #047857)" }
-      ],
-      "11": [
-        { title: "Mathematics", track: "maths", icon: "fa-square-root-variable", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" },
-        { title: "Physics (Part I)", track: "science", icon: "fa-atom", color: "linear-gradient(45deg, var(--purple), #6d28d9)" },
-        { title: "Chemistry (Part I)", track: "science", icon: "fa-flask", color: "linear-gradient(45deg, var(--green), #047857)" }
-      ],
-      "10": [
-        { title: "Mathematics", track: "maths", icon: "fa-calculator", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" },
-        { title: "Science", track: "science", icon: "fa-flask", color: "linear-gradient(45deg, var(--green), #047857)" },
-        { title: "India & Contemporary World II", track: "humanities", icon: "fa-globe-asia", color: "linear-gradient(45deg, var(--orange), #b45309)" },
-        { title: "Understanding Economic Development", track: "humanities", icon: "fa-chart-pie", color: "linear-gradient(45deg, var(--orange), #b45309)" }
-      ],
-      "9": [
-        { title: "Mathematics", track: "maths", icon: "fa-calculator", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" },
-        { title: "Science", track: "science", icon: "fa-flask", color: "linear-gradient(45deg, var(--green), #047857)" },
-        { title: "Contemporary India I", track: "humanities", icon: "fa-globe-asia", color: "linear-gradient(45deg, var(--orange), #b45309)" }
-      ],
-      "8": [
-        { title: "Mathematics", track: "maths", icon: "fa-calculator", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" },
-        { title: "Science", track: "science", icon: "fa-flask", color: "linear-gradient(45deg, var(--green), #047857)" },
-        { title: "Our Pasts III (History)", track: "humanities", icon: "fa-book-bookmark", color: "linear-gradient(45deg, var(--orange), #b45309)" }
-      ],
-      "7": [
-        { title: "Mathematics", track: "maths", icon: "fa-calculator", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" },
-        { title: "Science", track: "science", icon: "fa-vial", color: "linear-gradient(45deg, var(--green), #047857)" }
-      ],
-      "6": [
-        { title: "Mathematics", track: "maths", icon: "fa-calculator", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" },
-        { title: "Science", track: "science", icon: "fa-microscope", color: "linear-gradient(45deg, var(--green), #047857)" }
-      ],
-      "5": [{ title: "Math Magic", track: "maths", icon: "fa-shapes", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" }],
-      "4": [{ title: "Math Magic", track: "maths", icon: "fa-shapes", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" }],
-      "3": [{ title: "Math Magic", track: "maths", icon: "fa-shapes", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" }],
-      "2": [{ title: "Joyful Mathematics", track: "maths", icon: "fa-child", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" }],
-      "1": [{ title: "Joyful Mathematics", track: "maths", icon: "fa-child", color: "linear-gradient(45deg, var(--blue-dark), var(--blue))" }]
-    };
-
-    function renderBooks() {
-      const selectedClass = document.getElementById('classSelector').value;
-      const selectedTrack = document.getElementById('subjectSelector').value;
-      const grid = document.getElementById('bookGrid');
-      
-      grid.innerHTML = '';
-      const bookList = bookDatabase[selectedClass] || [];
-
-      // Filter and render nodes matching track allocations
-      bookList.forEach(book => {
-        if(selectedTrack === 'all' || book.track === selectedTrack) {
-          const card = document.createElement('div');
-          card.className = 'book-card';
-          card.innerHTML = `
-            <div class="book-cover" style="background: ${book.color}"><i class="fas ${book.icon}"></i></div>
-            <div class="book-info">
-              <span class="book-class">Class ${selectedClass}</span>
-              <h3 class="book-title">${book.title}</h3>
-              <div class="action-buttons-flex">
-                <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener" class="action-btn btn-textbook"><i class="fas fa-book"></i> Textbook</a>
-                <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener" class="action-btn btn-solution"><i class="fas fa-check-double"></i> Solutions</a>
-              </div>
-            </div>
-          `;
-          grid.appendChild(card);
-        }
-      });
-
-      if(grid.innerHTML === '') {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:3rem; color:var(--gray-500); font-weight:600;">No textbooks match the filtered subject track for this class. Select "All Subjects" above.</div>`;
-      }
-    }
-
-    // Initial configuration render stack invocation
-    renderBooks();
-  </script>
-
-  <!-- TOP AD UNIT -->
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <!-- SEO CONTENT -->
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Complete NCERT Database: Essential Textbooks &amp; Solutions for CBSE Success</h2>
     <p>The National Council of Educational Research and Training (NCERT) serves as the absolute baseline foundation for academic excellence in India. From Class 1 through Class 12, the curriculum established by NCERT is intentionally structured to build deep, conceptual understanding across mathematics, science, and humanities tracks. Whether you are a young primary school student exploring early spatial math geometry concepts, or a rigorous secondary student in Class 12 preparing for crucial board assessments or engineering entrance exams like the JEE Main, mastering the NCERT textbook matrix is an non-negotiable requirement. The MathHub Pro NCERT Hub coordinates a clean framework providing direct, high-speed accessibility pathways to official digital files for all books and comprehensive chapter-wise solutions.</p>
     
@@ -280,48 +167,187 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>During competitive exam seasons, national servers often experience immense traffic spikes, causing slow download speeds or temporary connectivity drops. MathHub Pro provides an elegant solution by routing clear, logical pathways to official storage locations (`ncert.nic.in`), allowing for instant page loading and rapid PDF retrieval on any device type. Whether you are revising a chapter from your phone on a school bus or diving into an intense study session on a desktop at home, high-quality, government-authorized academic materials remain available completely free of charge, helping you achieve true academic potential anywhere.</p>
   </article>
 
-  <!-- BOTTOM AD UNIT -->
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="gst.html">GST Calculator</a></li>
-        <li><a href="unit.html">Unit Converter</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('ncert');
+
+(function(){
+  const DB = {
+    "12": [
+      { title:"Mathematics (Part I)", track:"maths", icon:"fa-square-root-variable", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Relations & Functions","Inverse Trigonometry","Matrices","Determinants","Continuity & Differentiability","Applications of Derivatives"] },
+      { title:"Mathematics (Part II)", track:"maths", icon:"fa-calculator", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Integrals","Applications of Integrals","Differential Equations","Vector Algebra","3D Geometry","Probability"] },
+      { title:"Physics (Part I)", track:"science", icon:"fa-atom", color:"linear-gradient(135deg,#3730a3,#4f46e5)", chapters:["Electric Charges & Fields","Electrostatic Potential","Current Electricity","Moving Charges & Magnetism","Electromagnetic Induction","AC Circuits"] },
+      { title:"Chemistry (Part I)", track:"science", icon:"fa-flask", color:"linear-gradient(135deg,#047857,#059669)", chapters:["Solutions","Electrochemistry","Chemical Kinetics","d & f Block Elements","Coordination Compounds"] }
+    ],
+    "11": [
+      { title:"Mathematics", track:"maths", icon:"fa-square-root-variable", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Sets & Functions","Trigonometric Functions","Complex Numbers","Binomial Theorem","Straight Lines","Limits & Derivatives"] },
+      { title:"Physics (Part I)", track:"science", icon:"fa-atom", color:"linear-gradient(135deg,#3730a3,#4f46e5)", chapters:["Units & Measurements","Motion in a Straight Line","Laws of Motion","Work, Energy & Power","Gravitation"] },
+      { title:"Chemistry (Part I)", track:"science", icon:"fa-flask", color:"linear-gradient(135deg,#047857,#059669)", chapters:["Structure of Atom","Periodic Classification","Chemical Bonding","Thermodynamics","Equilibrium"] }
+    ],
+    "10": [
+      { title:"Mathematics", track:"maths", icon:"fa-calculator", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Real Numbers","Polynomials","Quadratic Equations","Arithmetic Progressions","Triangles","Trigonometry","Statistics & Probability"] },
+      { title:"Science", track:"science", icon:"fa-flask", color:"linear-gradient(135deg,#047857,#059669)", chapters:["Chemical Reactions","Acids, Bases & Salts","Life Processes","Light — Reflection & Refraction","Electricity","Magnetic Effects"] },
+      { title:"India & Contemporary World II", track:"humanities", icon:"fa-globe-asia", color:"linear-gradient(135deg,#b45309,#d97706)", chapters:["Nationalism in Europe","Nationalism in India","Global World","Print Culture"] },
+      { title:"Understanding Economic Development", track:"humanities", icon:"fa-chart-pie", color:"linear-gradient(135deg,#b45309,#d97706)", chapters:["Development","Sectors of Economy","Money & Credit","Globalisation"] }
+    ],
+    "9": [
+      { title:"Mathematics", track:"maths", icon:"fa-calculator", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Number Systems","Polynomials","Coordinate Geometry","Linear Equations","Triangles","Circles","Surface Areas & Volumes"] },
+      { title:"Science", track:"science", icon:"fa-flask", color:"linear-gradient(135deg,#047857,#059669)", chapters:["Matter in Our Surroundings","Atoms & Molecules","Motion","Force & Laws of Motion","Gravitation","Work & Energy"] },
+      { title:"Contemporary India I", track:"humanities", icon:"fa-globe-asia", color:"linear-gradient(135deg,#b45309,#d97706)", chapters:["India — Size & Location","Physical Features","Drainage","Climate","Population"] }
+    ],
+    "8": [
+      { title:"Mathematics", track:"maths", icon:"fa-calculator", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Rational Numbers","Linear Equations","Quadrilaterals","Squares & Cubes","Comparing Quantities","Algebraic Expressions"] },
+      { title:"Science", track:"science", icon:"fa-flask", color:"linear-gradient(135deg,#047857,#059669)", chapters:["Crop Production","Microorganisms","Force & Pressure","Friction","Sound","Light"] },
+      { title:"Our Pasts III (History)", track:"humanities", icon:"fa-book-bookmark", color:"linear-gradient(135deg,#b45309,#d97706)", chapters:["From Trade to Territory","Revolt of 1857","Women, Caste & Reform","National Movement"] }
+    ],
+    "7": [
+      { title:"Mathematics", track:"maths", icon:"fa-calculator", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Integers","Fractions & Decimals","Simple Equations","Lines & Angles","Triangles","Perimeter & Area"] },
+      { title:"Science", track:"science", icon:"fa-vial", color:"linear-gradient(135deg,#047857,#059669)", chapters:["Nutrition in Plants","Heat","Acids & Bases","Motion & Time","Electric Current","Light"] }
+    ],
+    "6": [
+      { title:"Mathematics", track:"maths", icon:"fa-calculator", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Patterns in Math","Lines & Angles","Number Play","Prime Time","Fractions","Perimeter & Area"] },
+      { title:"Science", track:"science", icon:"fa-microscope", color:"linear-gradient(135deg,#047857,#059669)", chapters:["Diversity in Living World","Magnets","Measurement & Motion","Temperature","States of Water"] }
+    ],
+    "5": [{ title:"Math Magic", track:"maths", icon:"fa-shapes", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Shapes & Angles","Parts & Wholes","Area & Boundary","Smart Charts"] }],
+    "4": [{ title:"Math Magic", track:"maths", icon:"fa-shapes", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Building with Bricks","Long & Short","Halves & Quarters","Tables & Shares"] }],
+    "3": [{ title:"Math Magic", track:"maths", icon:"fa-shapes", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Where to Look From","Fun with Numbers","Give & Take","Time Goes On"] }],
+    "2": [{ title:"Joyful Mathematics", track:"maths", icon:"fa-child", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Counting in Groups","Shapes Around Us","Fun with Addition","My Funday"] }],
+    "1": [{ title:"Joyful Mathematics", track:"maths", icon:"fa-child", color:"linear-gradient(135deg,#1e3a8a,#2563eb)", chapters:["Finding the Furry Cat","Numbers 1 to 20","Shapes","Patterns"] }]
+  };
+
+  let selClass = '10', selTrack = 'all';
+  const classChips = document.getElementById('classChips');
+  const searchEl = document.getElementById('ncertSearch');
+
+  ['12','11','10','9','8','7','6','5','4','3','2','1'].forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mh-chip' + (c === selClass ? ' active' : '');
+    b.textContent = 'Class ' + c;
+    b.addEventListener('click', () => {
+      selClass = c;
+      classChips.querySelectorAll('.mh-chip').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    });
+    classChips.appendChild(b);
+  });
+
+  function render() {
+    const q = searchEl.value.trim().toLowerCase();
+    const grid = document.getElementById('bookGrid');
+    const pool = q
+      ? Object.entries(DB).flatMap(([cls, list]) => list.map(b => ({...b, cls})))
+      : (DB[selClass] || []).map(b => ({...b, cls: selClass}));
+
+    const filtered = pool.filter(b => {
+      const tOk = selTrack === 'all' || b.track === selTrack;
+      const qOk = !q || b.title.toLowerCase().includes(q) || ('class ' + b.cls).includes(q) || b.chapters.some(ch => ch.toLowerCase().includes(q));
+      return tOk && qOk;
+    });
+
+    document.getElementById('ncertCount').textContent = q
+      ? `Found ${filtered.length} book(s) across all classes`
+      : `Class ${selClass} · ${filtered.length} book(s)`;
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--text-500);border:1px dashed var(--border-strong);border-radius:12px">No NCERT books matched your filter. Try clearing search or selecting All subjects.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(b => `
+      <div class="book-card">
+        <div class="book-top">
+          <div class="book-cover" style="background:${b.color}"><i class="fas ${b.icon}"></i></div>
+          <div style="min-width:0;flex:1">
+            <div class="mh-stat-lbl" style="margin:0">Class ${b.cls} · ${b.track}</div>
+            <h3 style="font-size:.98rem;line-height:1.25">${MathHub.escapeHtml(b.title)}</h3>
+          </div>
+        </div>
+        <details>
+          <summary style="cursor:pointer;font-size:.8rem;font-weight:600;color:var(--accent-dark)">Preview Key Chapters (${b.chapters.length})</summary>
+          <div class="chapter-list">${b.chapters.map((ch,i) => `<div>${i+1}. ${MathHub.escapeHtml(ch)}</div>`).join('')}</div>
+        </details>
+        <div class="mh-btn-row">
+          <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener" class="mh-btn mh-btn-primary mh-btn-sm" style="flex:1"><i class="fas fa-book"></i> Textbook PDF</a>
+          <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener" class="mh-btn mh-btn-soft mh-btn-sm" style="flex:1"><i class="fas fa-check-double"></i> Solutions</a>
+        </div>
+      </div>`).join('');
+  }
+
+  document.querySelectorAll('[data-track]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selTrack = btn.dataset.track;
+      document.querySelectorAll('[data-track]').forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    });
+  });
+  searchEl.addEventListener('input', render);
+  render();
+})();
+
+</script>
 </body>
 </html>

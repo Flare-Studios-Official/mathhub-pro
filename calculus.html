@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-mathematics">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -39,171 +42,125 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
-
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* TOOL UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:800px;position:relative;z-index:10;}
-.calc-mode{display:flex;gap:1rem;margin-bottom:1.5rem;border-bottom:2px solid var(--gray-200);padding-bottom:1rem;}
-.mode-btn{background:none;border:none;font-size:1.1rem;font-weight:600;color:var(--gray-500);cursor:pointer;padding:0.5rem 1rem;border-radius:8px;transition:0.2s;}
-.mode-btn.active{background:var(--blue-light);color:var(--blue);}
-.input-group label{display:block;font-weight:600;margin-bottom:0.5rem;color:var(--gray-700);}
-.input-group input{width:100%;padding:1.2rem;border:2px solid var(--gray-300);border-radius:12px;font-size:1.2rem;font-family:'Inter',sans-serif;}
-.input-group input:focus{outline:none;border-color:var(--blue);}
-.btn-calc{background:var(--blue);color:var(--white);border:none;padding:1rem 2rem;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;margin-top:1.5rem;width:100%;transition:.2s;}
-.btn-calc:hover{background:var(--blue-dark);}
-
-/* RESULT UI */
-.result-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:2rem;margin-top:2rem;display:none;text-align:center;}
-.result-box.active{display:block;}
-.result-title{font-size:0.9rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;}
-.result-math{font-size:1.8rem;font-weight:800;color:var(--blue-dark);font-family:'Poppins',sans-serif;}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;}}
 </style>
 </head>
-<body>
+<body class="theme-mathematics">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="calculus.html">Calculus Engine</a>
-      <a href="ncert.html">NCERT Hub</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Calculus Engine</h1>
-  <p>Compute derivatives of polynomial functions instantly.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>∫</span><span>d/dx</span><span>lim</span><span>Δ</span><span>∞</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Mathematics</span>
+      <span>/</span>
+      <span>Calculus Hub</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-infinity"></i></span> Calculus Hub</h1>
+    <p>Differentiate and integrate polynomials with animated step-by-step power rules and live curve plotting.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="calc-mode">
-      <button class="mode-btn active">Derivative (d/dx)</button>
-      <button class="mode-btn" onclick="alert('Integration engine is handled via our AI Solver tool. Please switch to the AI Math Solver for integrals.')">Integral (∫)</button>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Calculus Hub interactive workspace">
+
+    <div class="mh-tabs" role="tablist" aria-label="Calculus operation">
+      <button type="button" class="mh-tab active" data-cmode="diff"><i class="fas fa-arrow-trend-up"></i> Derivative f'(x)</button>
+      <button type="button" class="mh-tab" data-cmode="int"><i class="fas fa-infinity"></i> Integral ∫f(x)dx</button>
     </div>
 
-    <div class="input-group">
-      <label>Enter Polynomial Function f(x)</label>
-      <input type="text" id="funcInput" placeholder="e.g., 3x^2 + 5x - 7">
-      <small style="color:var(--gray-500); display:block; margin-top:0.5rem;">Note: Supports standard polynomials using standard notation (e.g., 4x^3 - 2x + 1).</small>
+    <div class="mh-grid-2">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="mh-field">
+          <label class="mh-label" for="funcInput">Polynomial Function f(x)</label>
+          <input type="text" id="funcInput" class="mh-input" value="3x^2 - 5x + 2" placeholder="e.g. 3x^3 - 2x^2 + 5x - 7">
+          <div class="mh-chips">
+            <button type="button" class="mh-chip" data-fex="3x^2 - 5x + 2">3x² − 5x + 2</button>
+            <button type="button" class="mh-chip" data-fex="x^3 - 3x">x³ − 3x</button>
+            <button type="button" class="mh-chip" data-fex="4x^3 + 2x^2 - 6x + 1">4x³+2x²−6x+1</button>
+            <button type="button" class="mh-chip" data-fex="5x^4 - 10x^2">5x⁴ − 10x²</button>
+          </div>
+        </div>
+
+        <div class="mh-field">
+          <div class="mh-label-row">
+            <label class="mh-label" for="evalX">Evaluate at x =</label>
+            <span class="mh-value-badge" id="evalXBadge">x = 2</span>
+          </div>
+          <input type="range" id="evalX" class="mh-slider" min="-5" max="5" step="0.5" value="2">
+        </div>
+
+        <div class="mh-result-panel">
+          <div class="mh-stat-lbl" id="calcResLabel">Derivative f'(x)</div>
+          <div class="mh-big-num" style="font-size:clamp(1.3rem,3.5vw,1.8rem)" id="calcRes">6x - 5</div>
+          <div class="mh-grid-2" style="margin-top:12px;gap:8px">
+            <div class="mh-stat-tile"><div class="mh-stat-lbl">f(x) value</div><div class="mh-stat-val" id="evalOrig">4</div></div>
+            <div class="mh-stat-tile"><div class="mh-stat-lbl" id="evalOutLbl">Slope f'(x)</div><div class="mh-stat-val" id="evalOut">7</div></div>
+          </div>
+        </div>
+
+        <div class="mh-btn-row">
+          <button type="button" class="mh-btn mh-btn-primary" id="copyCalcBtn"><i class="fas fa-copy"></i> Copy Result</button>
+          <button type="button" class="mh-btn mh-btn-ghost" id="resetCalcBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+        </div>
+
+        <div>
+          <div class="mh-label" style="margin-bottom:4px">Step-by-Step Power Rule</div>
+          <div class="mh-step-list" id="calcSteps"></div>
+        </div>
+      </div>
+
+      <div class="mh-visual-box">
+        <div class="mh-stat-lbl" style="margin-bottom:8px">Live Curve Comparison</div>
+        <svg id="calcSvg" viewBox="0 0 320 260" width="320" height="260" aria-label="Graph of function and its derivative or integral"></svg>
+        <div style="display:flex;gap:14px;margin-top:8px;font-size:.76rem;font-weight:600">
+          <span style="color:#1d4ed8">— f(x)</span>
+          <span style="color:#059669" id="calcLegend2">— f'(x)</span>
+        </div>
+      </div>
     </div>
 
-    <button class="btn-calc" onclick="calculateDerivative()">Find Derivative</button>
-
-    <div class="result-box" id="resultBox">
-      <div class="result-title">f'(x) =</div>
-      <div class="result-math" id="resultMath"></div>
-    </div>
-  </div>
-
-  <script>
-    // A simplified regex-based polynomial differentiator for demonstration
-    function calculateDerivative() {
-      const input = document.getElementById('funcInput').value.replace(/\s+/g, '').toLowerCase();
-      if(!input) { alert("Please enter a function."); return; }
-
-      try {
-        // Match terms like: 3x^2, -x^3, 5x, -7, x
-        const termRegex = /([+-]?\d*\.?\d*)(x?)(?:\^(\d+))?/g;
-        let resultTerms = [];
-        let match;
-        
-        while ((match = termRegex.exec(input)) !== null) {
-          if (match[0] === '') continue; // Prevent infinite loop on empty match
-          
-          let coefStr = match[1];
-          let hasX = match[2] === 'x';
-          let expStr = match[3];
-
-          // Parse Coefficient
-          let coef = 1;
-          if (coefStr === '-' || coefStr === '+-') coef = -1;
-          else if (coefStr === '+' || coefStr === '') coef = 1;
-          else coef = parseFloat(coefStr);
-
-          // Parse Exponent
-          let exp = 0;
-          if (hasX) {
-            if (expStr) exp = parseInt(expStr);
-            else exp = 1;
-          }
-
-          // Differentiate (Power Rule)
-          if (exp > 0) {
-            let newCoef = coef * exp;
-            let newExp = exp - 1;
-            
-            let termStr = "";
-            if (newCoef > 0 && resultTerms.length > 0) termStr += "+";
-            
-            if (newExp === 0) {
-              termStr += newCoef;
-            } else if (newExp === 1) {
-              termStr += (newCoef === 1 ? "" : (newCoef === -1 ? "-" : newCoef)) + "x";
-            } else {
-              termStr += (newCoef === 1 ? "" : (newCoef === -1 ? "-" : newCoef)) + "x^" + newExp;
-            }
-            resultTerms.push(termStr);
-          }
-        }
-
-        const finalResult = resultTerms.join(" ").replace(/\+ \+/g, "+").trim();
-        document.getElementById('resultMath').innerText = finalResult || "0";
-        document.getElementById('resultBox').classList.add('active');
-        
-      } catch(e) {
-        document.getElementById('resultMath').innerText = "Error parsing function. Please check your format.";
-        document.getElementById('resultBox').classList.add('active');
-      }
-    }
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Demystifying the Mathematics of Change: The Ultimate Calculus Hub</h2>
     <p>Calculus is widely considered one of the most profound and powerful achievements in the history of mathematics. Developed independently in the 17th century by Sir Isaac Newton and Gottfried Wilhelm Leibniz, calculus provides the mathematical framework for understanding continuous change. Where standard algebra allows us to calculate the slope of a straight line, calculus allows us to calculate the exact slope of a curve at any infinitesimally small point. The MathHub Pro Calculus Hub is designed to help students demystify these advanced concepts by providing an instant, accurate engine for differential and integral mathematics.</p>
     
@@ -225,46 +182,205 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>Furthermore, for students preparing for highly competitive engineering entrance exams like the JEE Main and JEE Advanced, calculus bridges the gap between pure mathematics and physics. Nearly every advanced physics problem involving kinematics, electromagnetism, or fluid dynamics requires the application of calculus to reach a solution. The MathHub Pro Calculus Hub provides students across India a free, reliable, and instantaneous way to practice these vital mathematical principles, ensuring they are fully prepared for academic excellence.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="calculus.html">Calculus Engine</a></li>
-        <li><a href="matrix.html">Matrix Engine</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('calculus');
+
+(function(){
+  let cmode = 'diff';
+  const fIn = document.getElementById('funcInput'), xR = document.getElementById('evalX');
+
+  function parsePoly(str) {
+    const clean = str.replace(/\s+/g, '').replace(/−/g, '-').toLowerCase().replace(/(?!^)-/g, '+-');
+    const parts = clean.split('+').filter(Boolean);
+    const terms = [];
+    for (const p of parts) {
+      const m = p.match(/^([+-]?\d*\.?\d*)x(?:\^(-?\d+))?$/);
+      if (m) {
+        let c = (m[1] === '' || m[1] === '+') ? 1 : (m[1] === '-' ? -1 : parseFloat(m[1]));
+        let e = m[2] !== undefined ? parseInt(m[2], 10) : 1;
+        if (!isNaN(c) && !isNaN(e) && e >= 0 && e <= 10) terms.push({ c, e });
+      } else if (/^[+-]?\d*\.?\d+$/.test(p)) {
+        terms.push({ c: parseFloat(p), e: 0 });
+      }
+    }
+    return terms;
+  }
+
+  function fmtTerm(c, e, isFirst) {
+    const sign = c < 0 ? (isFirst ? '-' : ' - ') : (isFirst ? '' : ' + ');
+    const ac = Number(Math.abs(c).toFixed(3));
+    if (e === 0) return sign + ac;
+    const cStr = ac === 1 ? '' : String(ac);
+    return sign + cStr + (e === 1 ? 'x' : 'x^' + e);
+  }
+
+  function evalPoly(terms, x) {
+    return terms.reduce((s, t) => s + t.c * Math.pow(x, t.e), 0);
+  }
+
+  function update() {
+    const terms = parsePoly(fIn.value);
+    const xVal = parseFloat(xR.value);
+    document.getElementById('evalXBadge').textContent = 'x = ' + xVal;
+    const stepsEl = document.getElementById('calcSteps');
+
+    if (!terms.length) {
+      document.getElementById('calcRes').textContent = 'Enter polynomial (e.g. 3x^2 - 5x + 2)';
+      stepsEl.innerHTML = '';
+      return;
+    }
+
+    let outTerms = [], steps = [];
+    if (cmode === 'diff') {
+      document.getElementById('calcResLabel').textContent = "Derivative f'(x)";
+      document.getElementById('evalOutLbl').textContent = "Slope f'(x)";
+      document.getElementById('calcLegend2').textContent = "— f'(x)";
+      terms.forEach(t => {
+        if (t.e === 0) {
+          steps.push(`d/dx(${t.c}) = 0 (constant rule)`);
+        } else {
+          const nc = t.c * t.e, ne = t.e - 1;
+          outTerms.push({ c: nc, e: ne });
+          steps.push(`d/dx(${fmtTerm(t.c, t.e, true)}) = ${t.c}·${t.e}x^${ne} = ${fmtTerm(nc, ne, true)}`);
+        }
+      });
+    } else {
+      document.getElementById('calcResLabel').textContent = "Indefinite Integral ∫f(x)dx";
+      document.getElementById('evalOutLbl').textContent = "Area F(x) − F(0)";
+      document.getElementById('calcLegend2').textContent = "— ∫f(x)dx";
+      terms.forEach(t => {
+        const ne = t.e + 1, nc = t.c / ne;
+        outTerms.push({ c: nc, e: ne });
+        steps.push(`∫(${fmtTerm(t.c, t.e, true)})dx = (${t.c}/${ne})x^${ne} = ${fmtTerm(nc, ne, true)}`);
+      });
+    }
+
+    const resStr = outTerms.length
+      ? outTerms.map((t, i) => fmtTerm(t.c, t.e, i === 0)).join('') + (cmode === 'int' ? ' + C' : '')
+      : '0';
+    document.getElementById('calcRes').textContent = resStr;
+    document.getElementById('evalOrig').textContent = Number(evalPoly(terms, xVal).toFixed(3));
+    document.getElementById('evalOut').textContent = Number(evalPoly(outTerms, xVal).toFixed(3));
+
+    stepsEl.innerHTML = steps.map((s, i) => `<div class="mh-step-item"><span class="mh-step-num">${i+1}</span><span>${MathHub.escapeHtml(s)}</span></div>`).join('');
+
+    // Draw SVG graph
+    const svg = document.getElementById('calcSvg');
+    const W = 320, H = 260, xs = [];
+    for (let i = 0; i <= 80; i++) xs.push(-5 + i * 0.125);
+    const y1s = xs.map(x => evalPoly(terms, x));
+    const y2s = xs.map(x => evalPoly(outTerms, x));
+    const allY = y1s.concat(y2s).filter(v => Number.isFinite(v) && Math.abs(v) < 500);
+    let minY = Math.min(-5, ...allY), maxY = Math.max(5, ...allY);
+    if (maxY - minY > 120) { minY = -40; maxY = 40; }
+    const pad = (maxY - minY) * 0.1 || 1; minY -= pad; maxY += pad;
+    const mx = x => ((x + 5) / 10) * (W - 24) + 12;
+    const my = y => H - 14 - ((y - minY) / (maxY - minY)) * (H - 28);
+    const pathFor = ys => ys.map((y, i) => {
+      const cy = Math.max(-20, Math.min(H + 20, my(y)));
+      return (i === 0 ? 'M' : 'L') + mx(xs[i]).toFixed(1) + ',' + cy.toFixed(1);
+    }).join(' ');
+    const zeroY = Math.min(H - 14, Math.max(14, my(0)));
+    const dotX = mx(xVal), dotY1 = my(evalPoly(terms, xVal)), dotY2 = my(evalPoly(outTerms, xVal));
+    svg.innerHTML = `<rect width="${W}" height="${H}" rx="12" fill="#f8fafc"/>` +
+      `<line x1="12" y1="${zeroY.toFixed(1)}" x2="${W-12}" y2="${zeroY.toFixed(1)}" stroke="#cbd5e1" stroke-width="1.3"/>` +
+      `<line x1="${mx(0).toFixed(1)}" y1="14" x2="${mx(0).toFixed(1)}" y2="${H-14}" stroke="#cbd5e1" stroke-width="1.3"/>` +
+      `<line x1="${dotX.toFixed(1)}" y1="14" x2="${dotX.toFixed(1)}" y2="${H-14}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/>` +
+      `<path d="${pathFor(y1s)}" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>` +
+      `<path d="${pathFor(y2s)}" fill="none" stroke="#059669" stroke-width="2.3" stroke-dasharray="6 3" stroke-linejoin="round"/>` +
+      (dotY1 > 0 && dotY1 < H ? `<circle cx="${dotX.toFixed(1)}" cy="${dotY1.toFixed(1)}" r="5" fill="#1d4ed8" stroke="#fff" stroke-width="2"/>` : '') +
+      (dotY2 > 0 && dotY2 < H ? `<circle cx="${dotX.toFixed(1)}" cy="${dotY2.toFixed(1)}" r="5" fill="#059669" stroke="#fff" stroke-width="2"/>` : '');
+  }
+
+  document.querySelectorAll('[data-cmode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cmode = btn.dataset.cmode;
+      document.querySelectorAll('[data-cmode]').forEach(b => b.classList.toggle('active', b === btn));
+      update();
+    });
+  });
+  document.querySelectorAll('[data-fex]').forEach(btn => {
+    btn.addEventListener('click', () => { fIn.value = btn.dataset.fex; update(); });
+  });
+  fIn.addEventListener('input', update);
+  xR.addEventListener('input', update);
+  document.getElementById('copyCalcBtn').addEventListener('click', () => {
+    MathHub.copyText(`f(x) = ${fIn.value}
+${document.getElementById('calcResLabel').textContent} = ${document.getElementById('calcRes').textContent}`, 'Calculus result copied!');
+  });
+  document.getElementById('resetCalcBtn').addEventListener('click', () => {
+    fIn.value = '3x^2 - 5x + 2'; xR.value = 2; update();
+  });
+
+  window.calculateDerivative = update;
+  update();
+})();
+
+</script>
 </body>
 </html>

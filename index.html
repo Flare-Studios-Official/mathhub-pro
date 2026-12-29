@@ -901,6 +901,197 @@ footer{
   }
   .reveal-ready .reveal{opacity:1;transform:none}
 }
+
+/* ===== INTERACTIVE UPGRADE STYLES ===== */
+@keyframes heroGradientShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.hero{
+  background:
+    radial-gradient(640px 260px at 85% -15%, rgba(96,165,250,.38), transparent 65%),
+    radial-gradient(500px 220px at 12% 115%, rgba(56,189,248,.22), transparent 65%),
+    linear-gradient(125deg, #0f2a6b 0%, #1e3a8a 42%, #1d4ed8 72%, #0e7490 100%);
+  background-size:180% 180%;
+  animation:heroGradientShift 16s ease infinite;
+}
+#heroCanvas{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;
+}
+.hero-floats{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-floats span{
+  position:absolute;color:rgba(255,255,255,.11);font-family:'Poppins',serif;
+  font-weight:700;user-select:none;animation:floatSym 12s ease-in-out infinite;
+}
+.hero-floats span:nth-child(1){left:4%;top:16%;font-size:2rem;animation-delay:0s}
+.hero-floats span:nth-child(2){right:6%;top:14%;font-size:2.3rem;animation-delay:-2s}
+.hero-floats span:nth-child(3){left:12%;bottom:14%;font-size:1.7rem;animation-delay:-5s}
+.hero-floats span:nth-child(4){right:12%;bottom:18%;font-size:1.9rem;animation-delay:-7s}
+.hero-floats span:nth-child(5){left:28%;top:10%;font-size:1.3rem;animation-delay:-3s}
+.hero-floats span:nth-child(6){right:27%;top:12%;font-size:1.4rem;animation-delay:-9s}
+@keyframes floatSym{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  50%{transform:translate3d(0,-14px,0) rotate(8deg)}
+}
+.hero-actions-row{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:.72rem;
+}
+.hero-action-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  height:32px;padding:0 12px;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  color:#fff;font-size:.76rem;font-weight:600;cursor:pointer;
+  transition:background .16s ease,transform .14s ease;
+}
+.hero-action-pill:hover{background:rgba(255,255,255,.28);transform:translateY(-1px)}
+.hero-action-pill:active{transform:scale(.96)}
+
+/* Card Favorite Button */
+.card-head-right{display:flex;align-items:center;gap:5px}
+.card-fav-btn{
+  width:26px;height:26px;border-radius:50%;border:1px solid var(--border);
+  background:rgba(255,255,255,.92);color:var(--text-400);
+  display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;
+  cursor:pointer;transition:all .16s ease;
+}
+.card-fav-btn:hover{border-color:#fda4af;color:#e11d48;background:#fff1f2}
+.card-fav-btn.is-fav{border-color:#fecdd3;color:#e11d48;background:#fff1f2}
+
+/* Recent tools strip */
+.recent-strip{
+  display:none;align-items:center;gap:8px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:8px 12px;margin-bottom:10px;
+}
+.recent-strip.visible{display:flex}
+.recent-lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-500);display:inline-flex;align-items:center;gap:5px}
+.recent-items{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.recent-link{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;
+  background:var(--blue-soft);color:var(--blue-dark);font-size:.75rem;font-weight:600;
+  transition:background .15s ease,color .15s ease;
+}
+.recent-link:hover{background:var(--blue);color:#fff}
+.recent-clear{
+  border:none;background:none;color:var(--text-400);font-size:.73rem;font-weight:600;
+  cursor:pointer;padding:3px 6px;border-radius:6px;
+}
+.recent-clear:hover{color:#dc2626;background:#fef2f2}
+
+/* ===== INTERACTIVE PLAYGROUND HUB ===== */
+.play-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;box-shadow:var(--shadow-sm);padding:18px 15px;
+}
+@media(min-width:640px){.play-card{padding:24px 26px}}
+.play-tabs{
+  display:flex;gap:6px;overflow-x:auto;padding:5px;background:var(--bg);
+  border-radius:12px;border:1px solid var(--border);margin-bottom:16px;scrollbar-width:none;
+}
+.play-tabs::-webkit-scrollbar{display:none}
+.play-tab{
+  flex:1 0 auto;min-height:38px;padding:0 13px;border:none;border-radius:9px;
+  background:transparent;color:var(--text-600);font-size:.82rem;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  white-space:nowrap;transition:all .16s ease;
+}
+.play-tab:hover{color:var(--blue);background:rgba(255,255,255,.7)}
+.play-tab.active{background:var(--blue);color:#fff;box-shadow:0 4px 10px -2px rgba(29,78,216,.35)}
+.play-pane{display:none;animation:fadeInPane .24s ease}
+.play-pane.active{display:block}
+@keyframes fadeInPane{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.quiz-opts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media(min-width:540px){.quiz-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.quiz-opt{
+  text-align:left;padding:11px 14px;border-radius:11px;
+  border:1.5px solid var(--border-strong);background:var(--surface);
+  color:var(--text-800);font-size:.89rem;font-weight:600;cursor:pointer;
+  transition:border-color .15s ease,background .15s ease,transform .12s ease;
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft);color:var(--blue-dark)}
+.quiz-opt.correct{border-color:#059669;background:#ecfdf5;color:#065f46}
+.quiz-opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+.quiz-opt:disabled{cursor:default}
+
+/* Quick Calculator */
+.qcalc-wrap{max-width:360px;margin:0 auto}
+.qcalc-screen{
+  background:#0f172a;color:#f8fafc;border-radius:14px;padding:14px 16px;
+  text-align:right;margin-bottom:10px;
+}
+.qcalc-expr{font-size:.8rem;color:#94a3b8;min-height:18px;font-family:ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qcalc-val{font-family:Poppins,sans-serif;font-size:1.85rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qcalc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.qcalc-key{
+  height:46px;border-radius:11px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text-900);font-size:1rem;font-weight:700;
+  cursor:pointer;transition:background .12s ease,transform .08s ease;
+}
+.qcalc-key:hover{background:var(--blue-soft)}
+.qcalc-key:active{transform:scale(.95)}
+.qcalc-key.op{background:var(--blue-light);color:var(--blue-dark);border-color:#bfdbfe}
+.qcalc-key.eq{background:var(--blue);color:#fff;border-color:var(--blue)}
+.qcalc-key.eq:hover{background:var(--blue-dark)}
+.qcalc-key.fn{background:#f1f5f9;color:var(--text-600);font-size:.86rem}
+
+/* Progress strip */
+.progress-strip{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;
+}
+@media(min-width:680px){.progress-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.prog-tile{
+  background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;
+  padding:11px 13px;text-align:center;
+}
+.prog-num{font-family:Poppins,sans-serif;font-size:1.3rem;font-weight:800;color:var(--blue-dark);font-variant-numeric:tabular-nums}
+.prog-lbl{font-size:.73rem;font-weight:600;color:var(--text-500)}
+
+/* Category Explorer Grid */
+.cat-explore-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;
+}
+@media(min-width:768px){.cat-explore-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
+.cat-explore-card{
+  border:1px solid var(--border);border-radius:14px;padding:14px 12px;text-align:center;
+  background:linear-gradient(180deg,#fff 0%,var(--cat-tint) 100%);
+  cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.cat-explore-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--cat-border)}
+.cat-explore-ico{
+  width:40px;height:40px;border-radius:12px;margin:0 auto 8px;color:#fff;
+  background:linear-gradient(135deg,var(--cat-accent),var(--cat-accent-2));
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.cat-explore-card h3{font-size:.86rem;font-weight:700;margin-bottom:2px}
+.cat-explore-card span{font-size:.72rem;color:var(--text-500);font-weight:600}
+
+/* Fun fact card */
+.fact-box{
+  background:linear-gradient(135deg,#eff6ff 0%,#f0fdf4 100%);
+  border:1px solid #bfdbfe;border-radius:16px;padding:20px;text-align:center;
+}
+.fact-tag{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:#dbeafe;color:#1e40af;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.fact-text{font-size:1rem;line-height:1.65;color:var(--text-900);max-width:600px;margin:0 auto;font-weight:500}
+
+/* Toast (for index.html using mh-interactive.js) */
+.mh-toast{
+  position:fixed;left:50%;bottom:20px;z-index:3500;
+  transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#0f172a;color:#fff;padding:9px 16px;border-radius:999px;
+  font-size:.82rem;font-weight:600;box-shadow:0 12px 28px rgba(15,23,42,.35);
+  display:inline-flex;align-items:center;gap:7px;transition:opacity .22s ease,transform .22s ease;
+}
+.mh-toast.show{opacity:1;transform:translate(-50%,0)}
+.mh-toast i{color:#34d399}
+
+@media (prefers-reduced-motion: reduce){
+  .hero{animation:none !important}
+  .hero-floats span{animation:none !important}
+  #heroCanvas{display:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -1002,6 +1193,10 @@ footer{
 
   <!-- ======================== SECTION B: COMPACT HERO ======================== -->
   <section class="hero" aria-labelledby="hero-title">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-floats" aria-hidden="true">
+      <span>∑</span><span>π</span><span>∫</span><span>√</span><span>Δ</span><span>∞</span>
+    </div>
     <div class="hero-inner">
       <h1 id="hero-title">Math made easier.</h1>
       <p class="hero-sub">Calculate, learn and solve — everything you need in one place.</p>
@@ -1010,13 +1205,18 @@ footer{
         <input type="search" id="toolSearch" placeholder="Find a tool, calculator or study resource..." aria-label="Find a tool, calculator or study resource" autocomplete="off">
         <button type="button" class="search-clear" id="clearSearchBtn" aria-label="Clear search"><i class="fas fa-times" aria-hidden="true"></i></button>
       </div>
+      <div class="hero-actions-row">
+        <a href="#playground" class="hero-action-pill"><i class="fas fa-bolt" aria-hidden="true"></i> Daily Challenge</a>
+        <button type="button" class="hero-action-pill" id="heroQuickCalcBtn"><i class="fas fa-calculator" aria-hidden="true"></i> Quick Calc</button>
+        <button type="button" class="hero-action-pill" id="heroRandomBtn"><i class="fas fa-shuffle" aria-hidden="true"></i> Random Tool</button>
+      </div>
       <div class="hero-quick" aria-label="Quick links">
-        <span>Quick access:</span>
+        <span>Popular:</span>
         <a href="solver.html">AI Solver</a>
         <a href="ncert.html">NCERT Hub</a>
         <a href="gst.html">GST</a>
+        <a href="graphs.html">Graphs</a>
         <a href="pyq.html">PYQ Papers</a>
-        <a href="calculus.html">Calculus</a>
       </div>
     </div>
   </section>
@@ -1032,6 +1232,7 @@ footer{
         <button type="button" class="cat-chip" data-cat="science" aria-pressed="false"><i class="fas fa-flask" aria-hidden="true"></i><span>Science</span><span class="cat-count">4</span></button>
         <button type="button" class="cat-chip" data-cat="finance" aria-pressed="false"><i class="fas fa-indian-rupee-sign" aria-hidden="true"></i><span>Finance</span><span class="cat-count">2</span></button>
         <button type="button" class="cat-chip" data-cat="study" aria-pressed="false"><i class="fas fa-book-open" aria-hidden="true"></i><span>Study resources</span><span class="cat-count">4</span></button>
+        <button type="button" class="cat-chip" data-cat="saved" aria-pressed="false"><i class="fas fa-heart" aria-hidden="true"></i><span>Saved</span><span class="cat-count" id="savedChipCount">0</span></button>
         </div>
         <div class="directory-meta">
           <h2 id="tools-heading" class="directory-heading">All Tools</h2>
@@ -1039,15 +1240,26 @@ footer{
         </div>
       </div>
 
+      <div class="recent-strip" id="recentStrip" aria-label="Recently used tools">
+        <span class="recent-lbl"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Recent</span>
+        <div class="recent-items" id="recentItems"></div>
+        <button type="button" class="recent-clear" id="clearRecentBtn">Clear</button>
+      </div>
+
       <div class="tools-grid" id="toolsGrid">
-      <a href="solver.html" class="tool-card cat-mathematics" data-category="mathematics" data-search="ai math solver type or upload a math problem for instant step-by-step solutions. mathematics ai ai math solver photo image scanner step by step algebra calculus cbse jee tutor" aria-label="Open AI Math Solver — Mathematics">
+      <a href="solver.html" data-tool-id="solver" class="tool-card cat-mathematics" data-category="mathematics" data-search="ai math solver type or upload a math problem for instant step-by-step solutions. mathematics ai ai math solver photo image scanner step by step algebra calculus cbse jee tutor" aria-label="Open AI Math Solver — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-robot"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="solver" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">AI Math Solver</h3>
@@ -1061,14 +1273,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="ncert.html" class="tool-card cat-study" data-category="study" data-search="ncert hub direct access to ncert textbooks and solutions for the 2026 syllabus. study resources class 1–12 ncert hub books pdf solutions cbse class 1 6 10 12 textbooks exemplar 2026" aria-label="Open NCERT Hub — Study resources">
+      <a href="ncert.html" data-tool-id="ncert" class="tool-card cat-study" data-category="study" data-search="ncert hub direct access to ncert textbooks and solutions for the 2026 syllabus. study resources class 1–12 ncert hub books pdf solutions cbse class 1 6 10 12 textbooks exemplar 2026" aria-label="Open NCERT Hub — Study resources">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-book-open"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="ncert" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">NCERT Hub</h3>
@@ -1082,14 +1299,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="gst.html" class="tool-card cat-finance" data-category="finance" data-search="gst calculator inclusive &amp; exclusive gst with cgst, sgst, and igst breakdowns. finance 2026 slabs gst calculator india cgst sgst igst tax slab 3 5 12 18 28 invoice business commerce" aria-label="Open GST Calculator — Finance">
+      <a href="gst.html" data-tool-id="gst" class="tool-card cat-finance" data-category="finance" data-search="gst calculator inclusive &amp; exclusive gst with cgst, sgst, and igst breakdowns. finance 2026 slabs gst calculator india cgst sgst igst tax slab 3 5 12 18 28 invoice business commerce" aria-label="Open GST Calculator — Finance">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-receipt"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="gst" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">GST Calculator</h3>
@@ -1103,14 +1325,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="age.html" class="tool-card cat-calculators" data-category="calculators" data-search="age calculator exact age in years, months, and days from any date of birth. calculators  age calculator date of birth dob years months days upsc ssc eligibility birthday" aria-label="Open Age Calculator — Calculators">
+      <a href="age.html" data-tool-id="age" class="tool-card cat-calculators" data-category="calculators" data-search="age calculator exact age in years, months, and days from any date of birth. calculators  age calculator date of birth dob years months days upsc ssc eligibility birthday" aria-label="Open Age Calculator — Calculators">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-calendar-check"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="age" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Age Calculator</h3>
@@ -1124,14 +1351,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="bmi.html" class="tool-card cat-calculators" data-category="calculators" data-search="bmi calculator check body mass index and healthy weight range for indian standards. calculators  bmi calculator body mass index weight height health fitness who icmr india" aria-label="Open BMI Calculator — Calculators">
+      <a href="bmi.html" data-tool-id="bmi" class="tool-card cat-calculators" data-category="calculators" data-search="bmi calculator check body mass index and healthy weight range for indian standards. calculators  bmi calculator body mass index weight height health fitness who icmr india" aria-label="Open BMI Calculator — Calculators">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-heartbeat"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="bmi" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">BMI Calculator</h3>
@@ -1145,14 +1377,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="percentage.html" class="tool-card cat-calculators" data-category="calculators" data-search="percentage calculator find x% of y, percentage changes, exam marks, and discounts. calculators  percentage calculator marks score discount increase decrease profit loss finance math" aria-label="Open Percentage Calculator — Calculators">
+      <a href="percentage.html" data-tool-id="percentage" class="tool-card cat-calculators" data-category="calculators" data-search="percentage calculator find x% of y, percentage changes, exam marks, and discounts. calculators  percentage calculator marks score discount increase decrease profit loss finance math" aria-label="Open Percentage Calculator — Calculators">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-percent"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="percentage" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Percentage Calculator</h3>
@@ -1166,14 +1403,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="unit.html" class="tool-card cat-calculators" data-category="calculators" data-search="unit converter convert length, weight, and temperature units accurately. calculators  unit converter length weight mass temperature si metric imperial celsius fahrenheit kelvin" aria-label="Open Unit Converter — Calculators">
+      <a href="unit.html" data-tool-id="unit" class="tool-card cat-calculators" data-category="calculators" data-search="unit converter convert length, weight, and temperature units accurately. calculators  unit converter length weight mass temperature si metric imperial celsius fahrenheit kelvin" aria-label="Open Unit Converter — Calculators">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-ruler-combined"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="unit" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Unit Converter</h3>
@@ -1187,14 +1429,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="trig.html" class="tool-card cat-mathematics" data-category="mathematics" data-search="trigonometry compute sin, cos, tan, cosec, sec, and cot in degrees or radians. mathematics  trigonometry calculator sin cos tan cosec sec cot angles degrees radians cbse jee" aria-label="Open Trigonometry — Mathematics">
+      <a href="trig.html" data-tool-id="trig" class="tool-card cat-mathematics" data-category="mathematics" data-search="trigonometry compute sin, cos, tan, cosec, sec, and cot in degrees or radians. mathematics  trigonometry calculator sin cos tan cosec sec cot angles degrees radians cbse jee" aria-label="Open Trigonometry — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-drafting-compass"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="trig" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Trigonometry</h3>
@@ -1208,14 +1455,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="calculus.html" class="tool-card cat-mathematics" data-category="mathematics" data-search="calculus hub compute derivatives of polynomial functions and calculus results. mathematics  calculus hub derivative integral differentiation limits polynomial cbse class 12 jee" aria-label="Open Calculus Hub — Mathematics">
+      <a href="calculus.html" data-tool-id="calculus" class="tool-card cat-mathematics" data-category="mathematics" data-search="calculus hub compute derivatives of polynomial functions and calculus results. mathematics  calculus hub derivative integral differentiation limits polynomial cbse class 12 jee" aria-label="Open Calculus Hub — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-infinity"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="calculus" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Calculus Hub</h3>
@@ -1229,14 +1481,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="matrix.html" class="tool-card cat-mathematics" data-category="mathematics" data-search="matrix engine calculate matrix determinants, transposes, and inverses. mathematics  matrix engine determinant transpose inverse linear algebra cbse class 12 jee" aria-label="Open Matrix Engine — Mathematics">
+      <a href="matrix.html" data-tool-id="matrix" class="tool-card cat-mathematics" data-category="mathematics" data-search="matrix engine calculate matrix determinants, transposes, and inverses. mathematics  matrix engine determinant transpose inverse linear algebra cbse class 12 jee" aria-label="Open Matrix Engine — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-border-all"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="matrix" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Matrix Engine</h3>
@@ -1250,14 +1507,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="probability.html" class="tool-card cat-mathematics" data-category="mathematics" data-search="probability calculator find single and complementary event likelihoods and percentages. mathematics  probability calculator statistics chance events complementary odds bayes cbse" aria-label="Open Probability Calculator — Mathematics">
+      <a href="probability.html" data-tool-id="probability" class="tool-card cat-mathematics" data-category="mathematics" data-search="probability calculator find single and complementary event likelihoods and percentages. mathematics  probability calculator statistics chance events complementary odds bayes cbse" aria-label="Open Probability Calculator — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-dice"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="probability" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Probability Calculator</h3>
@@ -1271,14 +1533,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="quadratic.html" class="tool-card cat-mathematics" data-category="mathematics" data-search="quadratic solver find real &amp; complex roots, discriminant, and nature of equations. mathematics  quadratic equation solver roots discriminant algebra parabola ax2 bx c cbse class 10" aria-label="Open Quadratic Solver — Mathematics">
+      <a href="quadratic.html" data-tool-id="quadratic" class="tool-card cat-mathematics" data-category="mathematics" data-search="quadratic solver find real &amp; complex roots, discriminant, and nature of equations. mathematics  quadratic equation solver roots discriminant algebra parabola ax2 bx c cbse class 10" aria-label="Open Quadratic Solver — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-square-root-variable"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="quadratic" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Quadratic Solver</h3>
@@ -1292,14 +1559,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="physics.html" class="tool-card cat-science" data-category="science" data-search="ohm's law calculate voltage (v), current (i), resistance (r), and power (p). science  ohms law physics calculator voltage current resistance power watts electricity circuit" aria-label="Open Ohm's Law — Science">
+      <a href="physics.html" data-tool-id="physics" class="tool-card cat-science" data-category="science" data-search="ohm's law calculate voltage (v), current (i), resistance (r), and power (p). science  ohms law physics calculator voltage current resistance power watts electricity circuit" aria-label="Open Ohm's Law — Science">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-bolt"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="physics" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Ohm's Law</h3>
@@ -1313,14 +1585,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="binary.html" class="tool-card cat-science" data-category="science" data-search="binary logic binary arithmetic and boolean logic gates (and, or, xor). science  binary logic calculator boolean and or xor arithmetic bits computer science cbse cs" aria-label="Open Binary Logic — Science">
+      <a href="binary.html" data-tool-id="binary" class="tool-card cat-science" data-category="science" data-search="binary logic binary arithmetic and boolean logic gates (and, or, xor). science  binary logic calculator boolean and or xor arithmetic bits computer science cbse cs" aria-label="Open Binary Logic — Science">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-microchip"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="binary" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Binary Logic</h3>
@@ -1334,14 +1611,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="base.html" class="tool-card cat-science" data-category="science" data-search="base switcher convert values across binary, decimal, octal, and hexadecimal. science  base switcher converter binary decimal octal hexadecimal radix number system cs" aria-label="Open Base Switcher — Science">
+      <a href="base.html" data-tool-id="base" class="tool-card cat-science" data-category="science" data-search="base switcher convert values across binary, decimal, octal, and hexadecimal. science  base switcher converter binary decimal octal hexadecimal radix number system cs" aria-label="Open Base Switcher — Science">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-code"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="base" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Base Switcher</h3>
@@ -1355,14 +1637,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="speed.html" class="tool-card cat-science" data-category="science" data-search="speed calculator solve speed, distance, or time with automatic unit conversion. science  speed distance time calculator kinematics physics km h m s miles travel aptitude" aria-label="Open Speed Calculator — Science">
+      <a href="speed.html" data-tool-id="speed" class="tool-card cat-science" data-category="science" data-search="speed calculator solve speed, distance, or time with automatic unit conversion. science  speed distance time calculator kinematics physics km h m s miles travel aptitude" aria-label="Open Speed Calculator — Science">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-tachometer-alt"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="speed" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Speed Calculator</h3>
@@ -1376,14 +1663,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="compound.html" class="tool-card cat-finance" data-category="finance" data-search="compound interest project exponential growth with custom compounding frequency. finance  compound interest calculator finance investment fd sip growth annual monthly quarterly daily" aria-label="Open Compound Interest — Finance">
+      <a href="compound.html" data-tool-id="compound" class="tool-card cat-finance" data-category="finance" data-search="compound interest project exponential growth with custom compounding frequency. finance  compound interest calculator finance investment fd sip growth annual monthly quarterly daily" aria-label="Open Compound Interest — Finance">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-chart-line"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="compound" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Compound Interest</h3>
@@ -1397,14 +1689,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="cheat.html" class="tool-card cat-study" data-category="study" data-search="formula cheat sheet quick revision formulas for cbse class 8 to 12 exams. study resources  formula cheat sheet quick revision algebra trigonometry calculus mensuration cbse class 8 10 12" aria-label="Open Formula Cheat Sheet — Study resources">
+      <a href="cheat.html" data-tool-id="cheat" class="tool-card cat-study" data-category="study" data-search="formula cheat sheet quick revision formulas for cbse class 8 to 12 exams. study resources  formula cheat sheet quick revision algebra trigonometry calculus mensuration cbse class 8 10 12" aria-label="Open Formula Cheat Sheet — Study resources">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-file-alt"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="cheat" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Formula Cheat Sheet</h3>
@@ -1418,14 +1715,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="pyq.html" class="tool-card cat-study" data-category="study" data-search="previous year papers official cbse board question papers for class 10 &amp; class 12. study resources cbse previous year question papers pyq cbse board class 10 12 sample papers exam prep" aria-label="Open Previous Year Papers — Study resources">
+      <a href="pyq.html" data-tool-id="pyq" class="tool-card cat-study" data-category="study" data-search="previous year papers official cbse board question papers for class 10 &amp; class 12. study resources cbse previous year question papers pyq cbse board class 10 12 sample papers exam prep" aria-label="Open Previous Year Papers — Study resources">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-archive"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="pyq" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Previous Year Papers</h3>
@@ -1439,14 +1741,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="graphs.html" class="tool-card cat-mathematics" data-category="mathematics" data-search="graph plotter plot algebraic and trigonometric functions visually. mathematics  graph plotter coordinate geometry functions linear quadratic sine cosine visualize" aria-label="Open Graph Plotter — Mathematics">
+      <a href="graphs.html" data-tool-id="graphs" class="tool-card cat-mathematics" data-category="mathematics" data-search="graph plotter plot algebraic and trigonometric functions visually. mathematics  graph plotter coordinate geometry functions linear quadratic sine cosine visualize" aria-label="Open Graph Plotter — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-chart-area"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="graphs" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Graph Plotter</h3>
@@ -1460,14 +1767,19 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="timetable.html" class="tool-card cat-study" data-category="study" data-search="study timer stay focused with pomodoro study sessions and break tracking. study resources pomodoro study timer pomodoro timetable focus productivity break tracker exam prep cbse jee" aria-label="Open Study Timer — Study resources">
+      <a href="timetable.html" data-tool-id="timetable" class="tool-card cat-study" data-category="study" data-search="study timer stay focused with pomodoro study sessions and break tracking. study resources pomodoro study timer pomodoro timetable focus productivity break tracker exam prep cbse jee" aria-label="Open Study Timer — Study resources">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-clock"></i>
           </div>
-          <span class="tool-open-indicator" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
+          <div class="card-head-right">
+            <button type="button" class="card-fav-btn" data-fav-id="timetable" aria-label="Save tool to favorites" aria-pressed="false" title="Save to Favorites">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+            <span class="tool-open-indicator" aria-hidden="true">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+          </div>
         </div>
         <div class="tool-card-body">
           <h3 class="tool-card-title">Study Timer</h3>
@@ -1496,6 +1808,142 @@ footer{
       <div class="ad-unit">
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
         <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== INTERACTIVE PLAYGROUND HUB ======================== -->
+  <section id="playground" class="section-block" aria-labelledby="play-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Interactive Hub</span>
+        <h2 id="play-heading">Play, Practice &amp; Explore Right Here</h2>
+        <p>Solve today's math challenge, crunch quick numbers, take a 3-question quiz, or discover a surprising math fact.</p>
+      </div>
+
+      <div class="play-card">
+        <div class="play-tabs" role="tablist" aria-label="Interactive learning tools">
+          <button type="button" class="play-tab active" data-play="challenge"><i class="fas fa-trophy" aria-hidden="true"></i> Daily Challenge</button>
+          <button type="button" class="play-tab" data-play="calc"><i class="fas fa-calculator" aria-hidden="true"></i> Quick Calculator</button>
+          <button type="button" class="play-tab" data-play="quiz"><i class="fas fa-bolt" aria-hidden="true"></i> 3-Question Quiz</button>
+          <button type="button" class="play-tab" data-play="facts"><i class="fas fa-lightbulb" aria-hidden="true"></i> Fun Facts</button>
+        </div>
+
+        <!-- Daily Challenge -->
+        <div class="play-pane active" id="pane-challenge">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <span class="section-kicker" style="margin:0" id="dcMeta">Today's Challenge</span>
+            <button type="button" class="btn-subtle" id="dcNextBtn"><i class="fas fa-shuffle" aria-hidden="true"></i> Practice Another</button>
+          </div>
+          <h3 id="dcQuestion" style="font-size:1.1rem;line-height:1.45;color:var(--text-900)"></h3>
+          <div class="quiz-opts" id="dcOptions"></div>
+          <div id="dcFeedback" style="display:none;margin-top:12px;padding:12px 14px;border-radius:11px;font-size:.88rem;line-height:1.55"></div>
+        </div>
+
+        <!-- Quick Calculator -->
+        <div class="play-pane" id="pane-calc">
+          <div class="qcalc-wrap">
+            <div class="qcalc-screen">
+              <div class="qcalc-expr" id="qcExpr">&nbsp;</div>
+              <div class="qcalc-val" id="qcVal">0</div>
+            </div>
+            <div class="qcalc-keys" id="qcKeys">
+              <button type="button" class="qcalc-key fn" data-k="C">AC</button>
+              <button type="button" class="qcalc-key fn" data-k="BS">⌫</button>
+              <button type="button" class="qcalc-key fn" data-k="SQ">x²</button>
+              <button type="button" class="qcalc-key fn" data-k="SQRT">√x</button>
+              <button type="button" class="qcalc-key fn" data-k="(">(</button>
+              <button type="button" class="qcalc-key fn" data-k=")">)</button>
+              <button type="button" class="qcalc-key op" data-k="%">%</button>
+              <button type="button" class="qcalc-key op" data-k="/">÷</button>
+              <button type="button" class="qcalc-key" data-k="7">7</button>
+              <button type="button" class="qcalc-key" data-k="8">8</button>
+              <button type="button" class="qcalc-key" data-k="9">9</button>
+              <button type="button" class="qcalc-key op" data-k="*">×</button>
+              <button type="button" class="qcalc-key" data-k="4">4</button>
+              <button type="button" class="qcalc-key" data-k="5">5</button>
+              <button type="button" class="qcalc-key" data-k="6">6</button>
+              <button type="button" class="qcalc-key op" data-k="-">−</button>
+              <button type="button" class="qcalc-key" data-k="1">1</button>
+              <button type="button" class="qcalc-key" data-k="2">2</button>
+              <button type="button" class="qcalc-key" data-k="3">3</button>
+              <button type="button" class="qcalc-key op" data-k="+">+</button>
+              <button type="button" class="qcalc-key" data-k="0" style="grid-column:span 2">0</button>
+              <button type="button" class="qcalc-key" data-k=".">.</button>
+              <button type="button" class="qcalc-key eq" data-k="=">=</button>
+            </div>
+            <div style="text-align:center;margin-top:8px">
+              <button type="button" class="btn-subtle" id="qcCopyBtn"><i class="fas fa-copy" aria-hidden="true"></i> Copy Result</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Question Quiz -->
+        <div class="play-pane" id="pane-quiz">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+            <span id="qzProgress" style="font-size:.8rem;font-weight:700;color:var(--blue-dark)">Question 1 of 3</span>
+            <span id="qzScoreBadge" class="section-kicker" style="margin:0">Score: 0</span>
+          </div>
+          <div id="qzBody">
+            <h3 id="qzQuestion" style="font-size:1.08rem;line-height:1.45"></h3>
+            <div class="quiz-opts" id="qzOptions"></div>
+            <div id="qzFeedback" style="display:none;margin-top:12px;padding:12px 14px;border-radius:11px;font-size:.87rem"></div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button type="button" class="btn-subtle" id="qzNextBtn" style="display:none;background:var(--blue);color:#fff;border-color:var(--blue)">Next Question →</button>
+              <button type="button" class="btn-subtle" id="qzRestartBtn"><i class="fas fa-rotate-left" aria-hidden="true"></i> New Quiz</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fun Facts -->
+        <div class="play-pane" id="pane-facts">
+          <div class="fact-box">
+            <span class="fact-tag" id="factTag">Number Theory</span>
+            <p class="fact-text" id="factText"></p>
+            <div style="display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap">
+              <button type="button" class="btn-subtle" id="factPrevBtn">← Prev</button>
+              <button type="button" class="btn-subtle" id="factRandBtn"><i class="fas fa-shuffle" aria-hidden="true"></i> Random</button>
+              <button type="button" class="btn-subtle" id="factNextBtn">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honest Local Progress Strip -->
+        <div class="progress-strip" aria-label="Your local browser learning progress">
+          <div class="prog-tile"><div class="prog-num" id="progExplored">0 / 21</div><div class="prog-lbl">Tools Explored</div></div>
+          <div class="prog-tile"><div class="prog-num" id="progSaved">0</div><div class="prog-lbl">Saved Favorites</div></div>
+          <div class="prog-tile"><div class="prog-num" id="progChallenges">0</div><div class="prog-lbl">Challenges Solved</div></div>
+          <div class="prog-tile"><div class="prog-num" id="progStreak">0 days</div><div class="prog-lbl">Active Streak</div></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:8px">
+          <span style="font-size:.73rem;color:var(--text-500)"><i class="fas fa-lock" aria-hidden="true"></i> Stored privately in this browser only — no account required.</span>
+          <button type="button" class="recent-clear" id="resetProgressBtn">Reset local data</button>
+        </div>
+      </div>
+
+      <!-- Explore by Category -->
+      <div class="cat-explore-grid" aria-label="Explore tools by category">
+        <button type="button" class="cat-explore-card cat-mathematics" data-jump-cat="mathematics">
+          <div class="cat-explore-ico"><i class="fas fa-square-root-variable" aria-hidden="true"></i></div>
+          <h3>Mathematics</h3><span>7 interactive tools</span>
+        </button>
+        <button type="button" class="cat-explore-card cat-calculators" data-jump-cat="calculators">
+          <div class="cat-explore-ico"><i class="fas fa-calculator" aria-hidden="true"></i></div>
+          <h3>Calculators</h3><span>4 everyday tools</span>
+        </button>
+        <button type="button" class="cat-explore-card cat-science" data-jump-cat="science">
+          <div class="cat-explore-ico"><i class="fas fa-flask" aria-hidden="true"></i></div>
+          <h3>Science</h3><span>4 physics &amp; CS tools</span>
+        </button>
+        <button type="button" class="cat-explore-card cat-finance" data-jump-cat="finance">
+          <div class="cat-explore-ico"><i class="fas fa-indian-rupee-sign" aria-hidden="true"></i></div>
+          <h3>Finance</h3><span>2 GST &amp; growth tools</span>
+        </button>
+        <button type="button" class="cat-explore-card cat-study" data-jump-cat="study">
+          <div class="cat-explore-ico"><i class="fas fa-book-open" aria-hidden="true"></i></div>
+          <h3>Study Resources</h3><span>4 CBSE exam tools</span>
+        </button>
       </div>
     </div>
   </section>
@@ -2822,7 +3270,7 @@ footer{
     toolCards.forEach(function(card){
       var cat = card.getAttribute('data-category') || '';
       var haystack = card.getAttribute('data-search') || '';
-      var catMatch = (activeCategory === 'all') || (cat === activeCategory);
+      var catMatch = (activeCategory === 'all') || (activeCategory === 'saved' ? (window.MathHub && MathHub.isFavorite(card.getAttribute('data-tool-id'))) : (cat === activeCategory));
       var queryMatch = terms.length === 0 || terms.every(function(term){
         return haystack.indexOf(term) !== -1;
       });
@@ -3028,5 +3476,388 @@ window.logout = () => {
 </script>
 
 <script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* --- 1. Lightweight Animated Hero Particle Constellation --- */
+  try {
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canvas = document.getElementById('heroCanvas');
+    if (canvas && !reduceMotion && canvas.getContext) {
+      var ctx = canvas.getContext('2d');
+      var w = 0, h = 0, active = true, raf = null;
+      var nodes = Array.from({length: 18}, function() {
+        return {
+          x: Math.random(), y: Math.random(),
+          vx: (Math.random() - 0.5) * 0.0005,
+          vy: (Math.random() - 0.5) * 0.0005,
+          r: 1.6 + Math.random() * 1.8
+        };
+      });
+      function sizeHero() {
+        var rect = canvas.parentElement.getBoundingClientRect();
+        w = canvas.width = Math.max(300, Math.round(rect.width));
+        h = canvas.height = Math.max(150, Math.round(rect.height));
+      }
+      function tick() {
+        if (!active) return;
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > 1) n.vx *= -1;
+          if (n.y < 0 || n.y > 1) n.vy *= -1;
+          ctx.fillStyle = 'rgba(255,255,255,0.5)';
+          ctx.beginPath(); ctx.arc(n.x * w, n.y * h, n.r, 0, Math.PI * 2); ctx.fill();
+          for (var j = i + 1; j < nodes.length; j++) {
+            var m = nodes[j];
+            var dx = (n.x - m.x) * w, dy = (n.y - m.y) * h;
+            var d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 130) {
+              ctx.strokeStyle = 'rgba(255,255,255,' + ((1 - d / 130) * 0.18).toFixed(3) + ')';
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(n.x * w, n.y * h); ctx.lineTo(m.x * w, m.y * h); ctx.stroke();
+            }
+          }
+        }
+        raf = requestAnimationFrame(tick);
+      }
+      sizeHero(); tick();
+      window.addEventListener('resize', sizeHero, { passive: true });
+      document.addEventListener('visibilitychange', function() {
+        active = !document.hidden;
+        if (active) tick(); else if (raf) cancelAnimationFrame(raf);
+      });
+    }
+  } catch (_e) {}
+
+  /* --- 2. Wire Favorites, Saved Filter, Recently Used & Progress --- */
+  function syncFavAndRecentUI() {
+    var favs = MathHub.getFavorites();
+    var savedCountEl = document.getElementById('savedChipCount');
+    if (savedCountEl) savedCountEl.textContent = favs.length;
+
+    document.querySelectorAll('.card-fav-btn').forEach(function(btn) {
+      var id = btn.getAttribute('data-fav-id');
+      var isFav = favs.indexOf(id) !== -1;
+      btn.classList.toggle('is-fav', isFav);
+      btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+      var ico = btn.querySelector('i');
+      if (ico) ico.className = isFav ? 'fas fa-heart' : 'far fa-heart';
+    });
+
+    // Recently used strip
+    var recent = MathHub.getRecent();
+    var strip = document.getElementById('recentStrip');
+    var items = document.getElementById('recentItems');
+    if (strip && items) {
+      if (recent.length > 0) {
+        strip.classList.add('visible');
+        items.innerHTML = recent.slice(0, 5).map(function(id) {
+          var t = MathHub.BY_ID[id];
+          if (!t) return '';
+          return '<a href="' + t.href + '" class="recent-link"><i class="' + t.icon + '" aria-hidden="true"></i> ' + MathHub.escapeHtml(t.name) + '</a>';
+        }).join('');
+      } else {
+        strip.classList.remove('visible');
+        items.innerHTML = '';
+      }
+    }
+
+    // Progress strip
+    var act = MathHub.getActivity();
+    var pe = document.getElementById('progExplored');
+    var ps = document.getElementById('progSaved');
+    var pc = document.getElementById('progChallenges');
+    var pst = document.getElementById('progStreak');
+    if (pe) pe.textContent = act.explored.length + ' / 21';
+    if (ps) ps.textContent = favs.length;
+    if (pc) pc.textContent = act.challenges.length;
+    var streak = MathHub.getStreakDays();
+    if (pst) pst.textContent = streak + (streak === 1 ? ' day' : ' days');
+  }
+
+  document.querySelectorAll('.card-fav-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      MathHub.toggleFavorite(btn.getAttribute('data-fav-id'));
+      syncFavAndRecentUI();
+      // If currently filtering Saved, re-apply filter
+      var activeSaved = document.querySelector('.cat-chip.active[data-cat="saved"]');
+      if (activeSaved) activeSaved.click();
+    });
+  });
+
+  // Saved chip special filter support
+  var savedChip = document.querySelector('.cat-chip[data-cat="saved"]');
+  if (savedChip) {
+    savedChip.addEventListener('click', function() {
+      var favs = MathHub.getFavorites();
+      var cards = document.querySelectorAll('#toolsGrid .tool-card');
+      var vis = 0;
+      cards.forEach(function(card) {
+        var show = favs.indexOf(card.getAttribute('data-tool-id')) !== -1;
+        card.classList.toggle('is-hidden', !show);
+        if (show) vis++;
+      });
+      var rc = document.getElementById('resultsCount');
+      if (rc) rc.textContent = vis + ' saved';
+      var es = document.getElementById('emptyState');
+      var et = document.getElementById('emptyStateText');
+      if (es) {
+        es.classList.toggle('visible', vis === 0);
+        if (vis === 0 && et) et.textContent = 'No saved favorites yet. Tap the heart icon on any tool card to bookmark it!';
+      }
+    });
+  }
+
+  var clearRecentBtn = document.getElementById('clearRecentBtn');
+  if (clearRecentBtn) clearRecentBtn.addEventListener('click', function() {
+    MathHub.clearRecent(); syncFavAndRecentUI();
+  });
+
+  var resetProgBtn = document.getElementById('resetProgressBtn');
+  if (resetProgBtn) resetProgBtn.addEventListener('click', function() {
+    MathHub.resetAllLocalData(); syncFavAndRecentUI();
+  });
+
+  var heroRandBtn = document.getElementById('heroRandomBtn');
+  if (heroRandBtn) heroRandBtn.addEventListener('click', function() { MathHub.openRandomTool(); });
+
+  var heroQCBtn = document.getElementById('heroQuickCalcBtn');
+  if (heroQCBtn) heroQCBtn.addEventListener('click', function() {
+    var tab = document.querySelector('.play-tab[data-play="calc"]');
+    if (tab) tab.click();
+    var pg = document.getElementById('playground');
+    if (pg) pg.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Record clicks from tool cards into Recent
+  document.querySelectorAll('#toolsGrid .tool-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      var id = card.getAttribute('data-tool-id');
+      if (id) MathHub.recordVisit(id);
+    });
+  });
+
+  // Category explorer cards jump to filtered directory
+  document.querySelectorAll('[data-jump-cat]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var cat = btn.getAttribute('data-jump-cat');
+      var chip = document.querySelector('.cat-chip[data-cat="' + cat + '"]');
+      if (chip) chip.click();
+      var sec = document.getElementById('tools');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  /* --- 3. Playground Tabs --- */
+  var playTabs = document.querySelectorAll('.play-tab');
+  playTabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var target = tab.getAttribute('data-play');
+      playTabs.forEach(function(t) { t.classList.toggle('active', t === tab); });
+      document.querySelectorAll('.play-pane').forEach(function(p) {
+        p.classList.toggle('active', p.id === 'pane-' + target);
+      });
+    });
+  });
+
+  /* --- 4. Question Bank (Daily Challenge + 3-Question Quiz) --- */
+  var QUESTIONS = [
+    { id:'q1', topic:'Algebra', q:'If 2x + 5 = 19, what is the value of x?', opts:['5','7','12','6'], ans:1, exp:'Subtract 5 from both sides: 2x = 14. Divide by 2: x = 7.' },
+    { id:'q2', topic:'GST & Finance', q:'An item costs ₹1,000 before 18% GST. What is the final price?', opts:['₹1,090','₹1,180','₹1,200','₹1,018'], ans:1, exp:'18% of ₹1,000 = ₹180 (₹90 CGST + ₹90 SGST). Total = ₹1,180.' },
+    { id:'q3', topic:'Trigonometry', q:'What is the exact value of sin(30°) + cos(60°)?', opts:['0','0.5','1','√3'], ans:2, exp:'sin(30°) = 1/2 and cos(60°) = 1/2, so 1/2 + 1/2 = 1.' },
+    { id:'q4', topic:'Calculus', q:'What is the derivative of f(x) = 3x² − 4x + 7?', opts:['6x − 4','3x − 4','6x + 7','x³ − 2x²'], ans:0, exp:'By the power rule: d/dx(3x²) = 6x, d/dx(−4x) = −4, d/dx(7) = 0.' },
+    { id:'q5', topic:'Binary / CS', q:'What is the decimal value of the binary number 10110?', opts:['18','20','22','26'], ans:2, exp:'16 + 0 + 4 + 2 + 0 = 22.' },
+    { id:'q6', topic:'Probability', q:'A fair 6-sided die is rolled. What is the probability of rolling an even number?', opts:['1/6','1/3','1/2','2/3'], ans:2, exp:'Even faces are {2, 4, 6} = 3 favourable out of 6 total → 3/6 = 1/2.' },
+    { id:'q7', topic:'Physics', q:"By Ohm's Law, what current flows through a 6Ω resistor connected to 12V?", opts:['0.5 A','2 A','6 A','72 A'], ans:1, exp:'I = V / R = 12 / 6 = 2 A.' },
+    { id:'q8', topic:'Quadratic', q:'For x² − 4x + 4 = 0, what is the discriminant Δ = b² − 4ac?', opts:['−8','0','4','16'], ans:1, exp:'Δ = (−4)² − 4(1)(4) = 16 − 16 = 0 → one repeated root x = 2.' },
+    { id:'q9', topic:'Speed', q:'A car travels 180 km in 3 hours. What is its average speed?', opts:['45 km/h','50 km/h','60 km/h','90 km/h'], ans:2, exp:'Speed = Distance / Time = 180 / 3 = 60 km/h.' },
+    { id:'q10', topic:'Percentages', q:'A student scores 420 out of 500 marks. What is the percentage?', opts:['80%','82%','84%','86%'], ans:2, exp:'(420 / 500) × 100 = 84%.' }
+  ];
+
+  // Deterministic daily index
+  var dNow = new Date();
+  var dayOfYear = Math.floor((dNow - new Date(dNow.getFullYear(), 0, 0)) / 86400000);
+  var dcIdx = dayOfYear % QUESTIONS.length;
+
+  function renderDC(idx, isPractice) {
+    var item = QUESTIONS[idx % QUESTIONS.length];
+    document.getElementById('dcMeta').textContent = (isPractice ? 'Practice Challenge · ' : "Today's Challenge · ") + item.topic;
+    document.getElementById('dcQuestion').textContent = item.q;
+    var optsEl = document.getElementById('dcOptions');
+    var fb = document.getElementById('dcFeedback');
+    fb.style.display = 'none';
+    optsEl.innerHTML = item.opts.map(function(o, i) {
+      return '<button type="button" class="quiz-opt" data-i="' + i + '">' + MathHub.escapeHtml(o) + '</button>';
+    }).join('');
+    optsEl.querySelectorAll('.quiz-opt').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var pick = Number(btn.getAttribute('data-i'));
+        optsEl.querySelectorAll('.quiz-opt').forEach(function(b, j) {
+          b.disabled = true;
+          if (j === item.ans) b.classList.add('correct');
+          else if (j === pick) b.classList.add('wrong');
+        });
+        var ok = pick === item.ans;
+        fb.style.display = 'block';
+        fb.style.background = ok ? '#ecfdf5' : '#fef2f2';
+        fb.style.border = ok ? '1px solid #a7f3d0' : '1px solid #fecaca';
+        fb.style.color = ok ? '#065f46' : '#991b1b';
+        fb.innerHTML = '<strong>' + (ok ? 'Correct! ' : 'Not quite. ') + '</strong>' + MathHub.escapeHtml(item.exp);
+        if (ok) { MathHub.recordActivity('challenge:' + item.id); syncFavAndRecentUI(); }
+      });
+    });
+  }
+  renderDC(dcIdx, false);
+  document.getElementById('dcNextBtn').addEventListener('click', function() {
+    dcIdx = (dcIdx + 1) % QUESTIONS.length;
+    renderDC(dcIdx, true);
+  });
+
+  /* --- 5. Quick Calculator (safe evaluation, no eval) --- */
+  var qcExpr = '';
+  var qcExprEl = document.getElementById('qcExpr');
+  var qcValEl = document.getElementById('qcVal');
+
+  function safeEvalCalc(expr) {
+    var clean = expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/%/g,'/100');
+    if (/[^0-9+\-*/().\s]/.test(clean)) throw new Error('Invalid');
+    return Function('"use strict"; return (' + clean + ')')();
+  }
+
+  function pressKey(k) {
+    if (k === 'C') { qcExpr = ''; qcExprEl.textContent = ' '; qcValEl.textContent = '0'; return; }
+    if (k === 'BS') { qcExpr = qcExpr.slice(0, -1); qcValEl.textContent = qcExpr || '0'; return; }
+    if (k === 'SQ') {
+      try {
+        var v = qcExpr ? safeEvalCalc(qcExpr) : parseFloat(qcValEl.textContent) || 0;
+        qcExprEl.textContent = '(' + v + ')²';
+        qcExpr = String(Number((v * v).toFixed(8)));
+        qcValEl.textContent = qcExpr;
+      } catch (_e) { qcValEl.textContent = 'Error'; }
+      return;
+    }
+    if (k === 'SQRT') {
+      try {
+        var v2 = qcExpr ? safeEvalCalc(qcExpr) : parseFloat(qcValEl.textContent) || 0;
+        qcExprEl.textContent = '√(' + v2 + ')';
+        qcExpr = v2 < 0 ? 'NaN' : String(Number(Math.sqrt(v2).toFixed(8)));
+        qcValEl.textContent = qcExpr === 'NaN' ? 'Error' : qcExpr;
+        if (qcExpr === 'NaN') qcExpr = '';
+      } catch (_e) { qcValEl.textContent = 'Error'; }
+      return;
+    }
+    if (k === '=') {
+      if (!qcExpr) return;
+      try {
+        qcExprEl.textContent = qcExpr + ' =';
+        var res = safeEvalCalc(qcExpr);
+        if (!Number.isFinite(res)) throw new Error('Math error');
+        qcExpr = String(Number(res.toFixed(8)));
+        qcValEl.textContent = qcExpr;
+      } catch (_e) {
+        qcValEl.textContent = 'Error';
+        qcExpr = '';
+      }
+      return;
+    }
+    qcExpr += k;
+    qcValEl.textContent = qcExpr;
+  }
+
+  document.getElementById('qcKeys').addEventListener('click', function(e) {
+    var btn = e.target.closest('.qcalc-key');
+    if (btn) pressKey(btn.getAttribute('data-k'));
+  });
+  document.getElementById('qcCopyBtn').addEventListener('click', function() {
+    MathHub.copyText(qcValEl.textContent, 'Result copied!');
+  });
+
+  /* --- 6. 3-Question Mini Quiz --- */
+  var qzSet = [], qzPos = 0, qzScore = 0;
+  function startQuiz() {
+    qzSet = QUESTIONS.slice().sort(function() { return Math.random() - 0.5; }).slice(0, 3);
+    qzPos = 0; qzScore = 0;
+    renderQuizQ();
+  }
+  function renderQuizQ() {
+    var prog = document.getElementById('qzProgress');
+    var sc = document.getElementById('qzScoreBadge');
+    var nextBtn = document.getElementById('qzNextBtn');
+    var fb = document.getElementById('qzFeedback');
+    var opts = document.getElementById('qzOptions');
+    sc.textContent = 'Score: ' + qzScore;
+    fb.style.display = 'none';
+    nextBtn.style.display = 'none';
+    if (qzPos >= qzSet.length) {
+      prog.textContent = 'Quiz Complete!';
+      document.getElementById('qzQuestion').textContent = 'You scored ' + qzScore + ' out of ' + qzSet.length + '!';
+      opts.innerHTML = '';
+      fb.style.display = 'block';
+      fb.style.background = '#eff6ff'; fb.style.border = '1px solid #bfdbfe'; fb.style.color = '#1e3a8a';
+      fb.textContent = qzScore === 3 ? 'Perfect score! Try a fresh quiz or jump into one of the tools above.' : 'Nice effort! Tap "New Quiz" to practice another random set.';
+      return;
+    }
+    var item = qzSet[qzPos];
+    prog.textContent = 'Question ' + (qzPos + 1) + ' of ' + qzSet.length + ' · ' + item.topic;
+    document.getElementById('qzQuestion').textContent = item.q;
+    opts.innerHTML = item.opts.map(function(o, i) {
+      return '<button type="button" class="quiz-opt" data-qi="' + i + '">' + MathHub.escapeHtml(o) + '</button>';
+    }).join('');
+    opts.querySelectorAll('.quiz-opt').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var pick = Number(btn.getAttribute('data-qi'));
+        opts.querySelectorAll('.quiz-opt').forEach(function(b, j) {
+          b.disabled = true;
+          if (j === item.ans) b.classList.add('correct');
+          else if (j === pick) b.classList.add('wrong');
+        });
+        var ok = pick === item.ans;
+        if (ok) qzScore++;
+        sc.textContent = 'Score: ' + qzScore;
+        fb.style.display = 'block';
+        fb.style.background = ok ? '#ecfdf5' : '#fef2f2';
+        fb.style.border = ok ? '1px solid #a7f3d0' : '1px solid #fecaca';
+        fb.style.color = ok ? '#065f46' : '#991b1b';
+        fb.textContent = (ok ? 'Correct! ' : 'Oops — ') + item.exp;
+        nextBtn.style.display = 'inline-flex';
+      });
+    });
+  }
+  document.getElementById('qzNextBtn').addEventListener('click', function() { qzPos++; renderQuizQ(); });
+  document.getElementById('qzRestartBtn').addEventListener('click', startQuiz);
+  startQuiz();
+
+  /* --- 7. Rotating Math Fun Facts --- */
+  var FACTS = [
+    { tag:'Number Magic', text:"6174 is Kaprekar's constant: take almost any 4-digit number, arrange digits descending minus ascending, and repeat — you always reach 6174 in at most 7 steps!" },
+    { tag:'Indian Mathematics', text:'1729 is the Ramanujan–Hardy number: the smallest positive integer expressible as the sum of two positive cubes in two different ways (1³ + 12³ and 9³ + 10³).' },
+    { tag:'Geometry', text:'Zero is the only number that cannot be represented in Roman numerals — India formalized zero as a true number with arithmetic rules.' },
+    { tag:'Prime Numbers', text:'There are infinitely many prime numbers, proved over 2,300 years ago by Euclid, and every integer greater than 1 factors uniquely into primes.' },
+    { tag:'Calculus & Art', text:"Euler's identity e^(iπ) + 1 = 0 elegantly unites five of mathematics' most fundamental constants: 0, 1, e, i, and π." },
+    { tag:'Nature', text:'Many sunflowers, pinecones, and nautilus shells follow Fibonacci spiral counts (1, 1, 2, 3, 5, 8, 13, 21...), approximating the golden ratio φ ≈ 1.618.' },
+    { tag:'Probability', text:'In a group of just 23 people, there is over a 50% chance that two of them share the exact same birthday — known as the Birthday Paradox.' },
+    { tag:'Mental Shortcut', text:'The Rule of 72 estimates doubling time: divide 72 by your annual compound interest rate. At 9%, money doubles in about 8 years!' }
+  ];
+  var factIdx = dayOfYear % FACTS.length;
+  function showFact() {
+    document.getElementById('factTag').textContent = FACTS[factIdx].tag;
+    document.getElementById('factText').textContent = FACTS[factIdx].text;
+  }
+  document.getElementById('factPrevBtn').addEventListener('click', function() { factIdx = (factIdx - 1 + FACTS.length) % FACTS.length; showFact(); });
+  document.getElementById('factNextBtn').addEventListener('click', function() { factIdx = (factIdx + 1) % FACTS.length; showFact(); });
+  document.getElementById('factRandBtn').addEventListener('click', function() { factIdx = Math.floor(Math.random() * FACTS.length); showFact(); });
+  showFact();
+
+  syncFavAndRecentUI();
+})();
+</script>
+
 </body>
 </html>

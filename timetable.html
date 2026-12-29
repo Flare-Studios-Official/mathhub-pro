@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-study">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -39,179 +42,133 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--green:#059669;--red:#dc2626;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+.timer-ring-box{position:relative;width:220px;height:220px;margin:10px auto}
+.timer-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer-digits{font-family:Poppins,sans-serif;font-size:2.6rem;font-weight:800;color:var(--text-900);font-variant-numeric:tabular-nums;line-height:1}
+.task-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.task-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:.86rem}
+.task-item.done span{text-decoration:line-through;color:var(--text-400)}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* TOOL UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:3rem 2.5rem;margin:-40px auto 3rem;max-width:650px;position:relative;z-index:10;text-align:center;}
-
-.mode-selectors{display:flex;justify-content:center;gap:1rem;margin-bottom:2.5rem;flex-wrap:wrap;}
-.mode-btn{background:var(--gray-100);border:2px solid var(--gray-200);color:var(--gray-700);padding:0.6rem 1.5rem;border-radius:50px;font-weight:700;font-size:1rem;cursor:pointer;transition:.2s;}
-.mode-btn.active{background:var(--blue-light);color:var(--blue-dark);border-color:var(--blue);}
-.mode-btn:hover:not(.active){background:var(--gray-200);}
-
-.timer-display{font-size:6rem;font-weight:700;color:var(--gray-900);font-family:'JetBrains Mono',monospace;line-height:1;margin-bottom:2.5rem;letter-spacing:2px;}
-
-.controls{display:flex;justify-content:center;gap:1.5rem;}
-.ctrl-btn{border:none;padding:1rem 2.5rem;border-radius:12px;font-size:1.2rem;font-weight:800;cursor:pointer;transition:.2s;text-transform:uppercase;letter-spacing:1px;color:var(--white);display:flex;align-items:center;gap:0.5rem;}
-.btn-primary{background:var(--blue);box-shadow:0 6px 0 var(--blue-dark);}
-.btn-primary:active{transform:translateY(6px);box-shadow:none;}
-.btn-secondary{background:var(--gray-400);box-shadow:0 6px 0 var(--gray-500);}
-.btn-secondary:active{transform:translateY(6px);box-shadow:none;}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .timer-display{font-size:4.5rem;}}
 </style>
 </head>
-<body>
+<body class="theme-study">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="timetable.html">Study Timer</a>
-      <a href="ncert.html">NCERT Hub</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Focus & Study Timer</h1>
-  <p>Manage your exam preparation sessions using proven Pomodoro intervals.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>25:00</span><span>5:00</span><span>✓</span><span>⏱</span><span>🎯</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Study resources</span>
+      <span>/</span>
+      <span>Focus & Study Timer</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-clock"></i></span> Focus & Study Timer</h1>
+    <p>Pomodoro progress ring, custom durations, Web Audio chime, focus tasks, and local daily session log.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="mode-selectors">
-      <button class="mode-btn active" id="btnStudy" onclick="setMode('study', 25)">25m Study</button>
-      <button class="mode-btn" id="btnShort" onclick="setMode('short', 5)">5m Short Break</button>
-      <button class="mode-btn" id="btnLong" onclick="setMode('long', 15)">15m Long Break</button>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Focus & Study Timer interactive workspace">
+
+    <div class="mh-grid-2">
+      <div style="text-align:center">
+        <div class="mh-tabs" role="tablist" aria-label="Timer mode">
+          <button type="button" class="mh-tab active" data-tm="study" id="btnStudy">Focus</button>
+          <button type="button" class="mh-tab" data-tm="short" id="btnShort">Short Break</button>
+          <button type="button" class="mh-tab" data-tm="long" id="btnLong">Long Break</button>
+        </div>
+
+        <div class="timer-ring-box">
+          <svg viewBox="0 0 220 220" width="220" height="220" aria-hidden="true">
+            <circle cx="110" cy="110" r="96" fill="none" stroke="#e2e8f0" stroke-width="12"></circle>
+            <circle id="timerRing" cx="110" cy="110" r="96" fill="none" stroke="#d97706" stroke-width="12"
+              stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0"
+              transform="rotate(-90 110 110)" style="transition:stroke-dashoffset .4s linear,stroke .3s ease"></circle>
+          </svg>
+          <div class="timer-center">
+            <div class="mh-stat-lbl" id="timerModeLbl">Focus Session</div>
+            <div class="timer-digits" id="timerDisplay">25:00</div>
+          </div>
+        </div>
+
+        <div class="mh-btn-row" style="justify-content:center;margin-top:8px">
+          <button type="button" class="mh-btn mh-btn-primary" id="startBtn"><i class="fas fa-play"></i> Start</button>
+          <button type="button" class="mh-btn mh-btn-ghost" id="resetTimerBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+          <button type="button" class="mh-btn mh-btn-soft mh-btn-sm" id="soundToggleBtn" aria-pressed="true"><i class="fas fa-volume-high"></i> Chime</button>
+        </div>
+
+        <div class="mh-grid-3" style="margin-top:16px;gap:8px;text-align:left">
+          <div class="mh-field"><label class="mh-label" for="durStudy" style="font-size:.74rem">Focus (min)</label><input type="number" id="durStudy" class="mh-input" min="1" max="120" value="25" style="height:36px"></div>
+          <div class="mh-field"><label class="mh-label" for="durShort" style="font-size:.74rem">Short (min)</label><input type="number" id="durShort" class="mh-input" min="1" max="30" value="5" style="height:36px"></div>
+          <div class="mh-field"><label class="mh-label" for="durLong" style="font-size:.74rem">Long (min)</label><input type="number" id="durLong" class="mh-input" min="5" max="60" value="15" style="height:36px"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="mh-result-panel">
+          <div class="mh-label-row">
+            <span class="mh-stat-lbl" style="margin:0">Today's Study Log (Saved Locally)</span>
+            <button type="button" class="mh-btn mh-btn-ghost mh-btn-sm" id="resetLogBtn" style="height:26px;font-size:.72rem">Reset Log</button>
+          </div>
+          <div class="mh-grid-2" style="margin-top:10px;gap:8px">
+            <div class="mh-stat-tile"><div class="mh-stat-lbl">Sessions Completed</div><div class="mh-stat-val" id="logSessions">0</div></div>
+            <div class="mh-stat-tile"><div class="mh-stat-lbl">Focus Minutes</div><div class="mh-stat-val" id="logMinutes">0 min</div></div>
+          </div>
+        </div>
+
+        <div class="mh-stat-tile" style="flex:1">
+          <div class="mh-stat-lbl" style="margin-bottom:8px">Session Focus Tasks</div>
+          <form id="taskForm" style="display:flex;gap:6px">
+            <input type="text" id="taskInput" class="mh-input" placeholder="Add a topic (e.g. Ch. 5 Integration)..." style="height:38px;flex:1">
+            <button type="submit" class="mh-btn mh-btn-primary mh-btn-sm" style="height:38px"><i class="fas fa-plus"></i></button>
+          </form>
+          <div class="task-list" id="taskList"></div>
+        </div>
+      </div>
     </div>
 
-    <div class="timer-display" id="timeDisplay">25:00</div>
-
-    <div class="controls">
-      <button class="ctrl-btn btn-primary" id="startBtn" onclick="toggleTimer()"><i class="fas fa-play"></i> Start</button>
-      <button class="ctrl-btn btn-secondary" onclick="resetTimer()"><i class="fas fa-redo-alt"></i> Reset</button>
-    </div>
-  </div>
-
-  <script>
-    let timerInterval = null;
-    let timeRemaining = 25 * 60; // default 25 mins in seconds
-    let isRunning = false;
-    let currentDuration = 25 * 60;
-
-    function formatTime(seconds) {
-      const m = Math.floor(seconds / 60);
-      const s = seconds % 60;
-      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-    }
-
-    function updateDisplay() {
-      document.getElementById('timeDisplay').innerText = formatTime(timeRemaining);
-      document.title = `${formatTime(timeRemaining)} - MathHub Pro Timer`;
-    }
-
-    function setMode(modeId, minutes) {
-      // Stop timer if running
-      if(isRunning) toggleTimer();
-      
-      // Update UI
-      document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
-      let btnId = modeId === 'study' ? 'btnStudy' : (modeId === 'short' ? 'btnShort' : 'btnLong');
-      document.getElementById(btnId).classList.add('active');
-
-      // Update Time
-      currentDuration = minutes * 60;
-      timeRemaining = currentDuration;
-      updateDisplay();
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById('startBtn');
-      if (isRunning) {
-        // Pause
-        clearInterval(timerInterval);
-        isRunning = false;
-        btn.innerHTML = '<i class="fas fa-play"></i> Start';
-        btn.style.background = 'var(--blue)';
-        btn.style.boxShadow = '0 6px 0 var(--blue-dark)';
-      } else {
-        // Start
-        isRunning = true;
-        btn.innerHTML = '<i class="fas fa-pause"></i> Pause';
-        btn.style.background = 'var(--orange)';
-        btn.style.boxShadow = '0 6px 0 #b45309'; // darker orange
-        
-        timerInterval = setInterval(() => {
-          timeRemaining--;
-          updateDisplay();
-          
-          if (timeRemaining <= 0) {
-            clearInterval(timerInterval);
-            isRunning = false;
-            btn.innerHTML = '<i class="fas fa-play"></i> Start';
-            btn.style.background = 'var(--blue)';
-            btn.style.boxShadow = '0 6px 0 var(--blue-dark)';
-            alert("Time's up! Great job. Time to switch intervals.");
-            resetTimer();
-          }
-        }, 1000);
-      }
-    }
-
-    function resetTimer() {
-      if(isRunning) toggleTimer();
-      timeRemaining = currentDuration;
-      updateDisplay();
-    }
-
-    // Initialize display
-    updateDisplay();
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Hacking Your Productivity: The Science Behind the Study Timer</h2>
     <p>In the digital age, a student's most precious resource is not their textbook or their tuition center—it is their uninterrupted attention. Between smartphone notifications, social media algorithms, and general mental fatigue, maintaining deep cognitive focus during mathematics and science study sessions has never been more difficult. Merely sitting at a desk with an open book for four hours does not guarantee that actual learning is taking place. This is where the MathHub Pro Study Timer becomes an invaluable asset for your academic arsenal, helping you implement structured, science-backed time management techniques directly from your browser.</p>
     
@@ -236,46 +193,207 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>Our digital tool is engineered to be entirely frictionless. Unlike physical timers or intrusive smartphone apps that might tempt you into checking messages, our web-based timer sits quietly in a browser tab. The massive, high-contrast digital display allows you to monitor your remaining time with just a glance from across the room. The one-click preset buttons for "25m Study", "5m Short Break", and "15m Long Break" mean you never have to waste time manually entering minutes. Incorporate this tool into your daily academic routine, combine it with our AI Math Solver and Previous Year Question archives, and watch your study efficiency—and ultimately, your board scores—skyrocket.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="timetable.html">Study Timer</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="cheat.html">Cheat Sheets</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('timetable');
+
+(function(){
+  const CIRC = 603.19;
+  const LOG_KEY = 'mh_pomodoro_log_v1';
+  const TASK_KEY = 'mh_pomodoro_tasks_v1';
+  let mode = 'study', running = false, timerId = null, chimeOn = true;
+  const durs = { study: 25, short: 5, long: 15 };
+  let totalSec = durs.study * 60, leftSec = totalSec;
+
+  const ring = document.getElementById('timerRing');
+  const disp = document.getElementById('timerDisplay');
+  const startBtn = document.getElementById('startBtn');
+
+  const getLog = () => {
+    try {
+      const obj = JSON.parse(localStorage.getItem(LOG_KEY) || '{}');
+      return obj.date === MathHub.todayKey() ? obj : { date: MathHub.todayKey(), sessions: 0, minutes: 0 };
+    } catch(_e) { return { date: MathHub.todayKey(), sessions: 0, minutes: 0 }; }
+  };
+  const saveLog = (obj) => { try { localStorage.setItem(LOG_KEY, JSON.stringify(obj)); } catch(_e){} };
+
+  function renderLog() {
+    const l = getLog();
+    document.getElementById('logSessions').textContent = l.sessions;
+    document.getElementById('logMinutes').textContent = l.minutes + ' min';
+  }
+
+  function updateDisplay() {
+    const m = Math.floor(leftSec / 60), s = leftSec % 60;
+    disp.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    const ratio = totalSec > 0 ? leftSec / totalSec : 1;
+    ring.setAttribute('stroke-dashoffset', (CIRC * (1 - ratio)).toFixed(2));
+    ring.setAttribute('stroke', mode === 'study' ? '#d97706' : (mode === 'short' ? '#059669' : '#2563eb'));
+    document.getElementById('timerModeLbl').textContent = mode === 'study' ? 'Focus Session' : (mode === 'short' ? 'Short Break' : 'Long Break');
+  }
+
+  function playChime() {
+    if (!chimeOn) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.65);
+    } catch(_e){}
+  }
+
+  function stopTimer() {
+    clearInterval(timerId); timerId = null; running = false;
+    startBtn.innerHTML = '<i class="fas fa-play"></i> Start';
+  }
+
+  function toggleTimer() {
+    if (running) {
+      stopTimer();
+      startBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+      return;
+    }
+    running = true;
+    startBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+    timerId = setInterval(() => {
+      if (leftSec > 0) {
+        leftSec--;
+        updateDisplay();
+      } else {
+        stopTimer();
+        playChime();
+        if (mode === 'study') {
+          const l = getLog(); l.sessions += 1; l.minutes += durs.study; saveLog(l); renderLog();
+          MathHub.recordActivity('focus:' + MathHub.todayKey());
+          MathHub.toast('Focus session complete! Take a short break.');
+        } else {
+          MathHub.toast('Break complete! Ready for the next focus block.');
+        }
+        leftSec = totalSec; updateDisplay();
+      }
+    }, 1000);
+  }
+
+  function setMode(m) {
+    stopTimer();
+    mode = m;
+    durs.study = Math.max(1, parseInt(document.getElementById('durStudy').value, 10) || 25);
+    durs.short = Math.max(1, parseInt(document.getElementById('durShort').value, 10) || 5);
+    durs.long = Math.max(1, parseInt(document.getElementById('durLong').value, 10) || 15);
+    totalSec = durs[mode] * 60; leftSec = totalSec;
+    document.querySelectorAll('[data-tm]').forEach(b => b.classList.toggle('active', b.dataset.tm === m));
+    updateDisplay();
+  }
+
+  startBtn.addEventListener('click', toggleTimer);
+  document.getElementById('resetTimerBtn').addEventListener('click', () => setMode(mode));
+  document.querySelectorAll('[data-tm]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.tm)));
+  ['durStudy','durShort','durLong'].forEach(id => document.getElementById(id).addEventListener('change', () => setMode(mode)));
+  document.getElementById('soundToggleBtn').addEventListener('click', (e) => {
+    chimeOn = !chimeOn;
+    e.currentTarget.setAttribute('aria-pressed', chimeOn);
+    e.currentTarget.innerHTML = chimeOn ? '<i class="fas fa-volume-high"></i> Chime' : '<i class="fas fa-volume-xmark"></i> Muted';
+  });
+  document.getElementById('resetLogBtn').addEventListener('click', () => {
+    saveLog({ date: MathHub.todayKey(), sessions: 0, minutes: 0 }); renderLog(); MathHub.toast('Study log reset');
+  });
+
+  // Task list (localStorage)
+  const getTasks = () => { try { return JSON.parse(localStorage.getItem(TASK_KEY)||'[]'); } catch(_e){ return []; } };
+  const saveTasks = (arr) => { try { localStorage.setItem(TASK_KEY, JSON.stringify(arr)); } catch(_e){} };
+  function renderTasks() {
+    const tasks = getTasks(), list = document.getElementById('taskList');
+    if (!tasks.length) { list.innerHTML = '<div style="font-size:.8rem;color:var(--text-400);padding:8px 0">No tasks yet. Add your next study goal!</div>'; return; }
+    list.innerHTML = tasks.map((t,i) => `<div class="task-item ${t.done?'done':''}">
+      <input type="checkbox" ${t.done?'checked':''} data-toggle="${i}" aria-label="Mark task done">
+      <span style="flex:1;min-width:0;overflow-wrap:anywhere">${MathHub.escapeHtml(t.text)}</span>
+      <button type="button" data-del="${i}" style="border:none;background:none;color:#94a3b8;cursor:pointer" aria-label="Delete task"><i class="fas fa-times"></i></button>
+    </div>`).join('');
+    list.querySelectorAll('[data-toggle]').forEach(cb => cb.addEventListener('change', () => {
+      const a = getTasks(); a[cb.dataset.toggle].done = cb.checked; saveTasks(a); renderTasks();
+    }));
+    list.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+      const a = getTasks(); a.splice(Number(btn.dataset.del), 1); saveTasks(a); renderTasks();
+    }));
+  }
+  document.getElementById('taskForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('taskInput'), val = inp.value.trim();
+    if (!val) return;
+    const a = getTasks(); a.unshift({ text: val, done: false }); saveTasks(a); inp.value = ''; renderTasks();
+  });
+
+  window.setMode = setMode; window.toggleTimer = toggleTimer; window.resetTimer = () => setMode(mode);
+  renderLog(); renderTasks(); updateDisplay();
+})();
+
+</script>
 </body>
 </html>

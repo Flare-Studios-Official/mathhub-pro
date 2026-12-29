@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-mathematics">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -20,285 +23,144 @@
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5KMGS6VML"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C5KMGS6VML');</script>
+<link rel="stylesheet" href="assets/mh-interactive.css">
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--green:#059669;--green-light:#d1fae5;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
-
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* SOLVER UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:850px;position:relative;z-index:10;}
-.solver-input-wrapper { display:flex; gap:0.75rem; margin-bottom:1.5rem; flex-direction: column; }
-.solver-input { width:100%; min-height:120px; padding:1.2rem; border:2px solid var(--gray-300); border-radius:12px; font-size:1.05rem; font-family:'Inter',sans-serif; transition:0.3s; resize: vertical; line-height: 1.5; }
-.solver-input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 4px var(--blue-light); }
-.solver-btn { background:var(--blue); color:var(--white); border:none; padding:1.2rem; border-radius:12px; font-size:1.1rem; font-weight:700; cursor:pointer; transition:0.2s; display:flex; align-items:center; justify-content:center; gap:0.5rem; }
-.solver-btn:hover { background:var(--blue-dark); transform:translateY(-2px); }
-.solver-btn:disabled { background:var(--gray-400); cursor:not-allowed; transform:none; }
-.upload-btn { background: var(--gray-800); }
-.upload-btn:hover { background: var(--gray-900); }
-
-/* IMAGE PREVIEW */
-#imagePreviewContainer { display: none; position: relative; width: fit-content; margin-bottom: 1rem; border-radius: 8px; border: 2px solid var(--gray-200); padding: 0.5rem; background: var(--gray-50); }
-#imagePreview { max-width: 100%; max-height: 200px; border-radius: 4px; display: block; }
-.remove-img-btn { position: absolute; top: -10px; right: -10px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); transition: 0.2s; }
-.remove-img-btn:hover { transform: scale(1.1); }
-
-/* LOADING SCREEN INDICATOR */
-.ai-loading-container { display:none; flex-direction:column; align-items:center; justify-content:center; padding:2rem; margin-top:2rem; text-align:center; }
-.ai-loading-container.active { display:flex; }
-.ai-spinner { width: 50px; height: 50px; border: 5px solid var(--gray-200); border-top: 5px solid var(--blue); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem; }
-@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-/* SOLUTION AREA */
-.solution-area { display:none; background:var(--gray-50); border:1px solid var(--gray-200); border-radius:12px; padding:2rem; margin-top:2rem; }
-.solution-area.active { display:block; animation: fadeIn 0.5s ease; }
-.step-card { background:var(--white); border-left:4px solid var(--blue); padding:1.5rem 2rem; margin-bottom:1.25rem; border-radius:0 8px 8px 0; box-shadow:var(--shadow-sm); }
-.step-number { font-size:1rem; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:1px; margin-bottom:1rem; display:block; border-bottom: 2px solid var(--blue-light); padding-bottom: 0.5rem; }
-
-/* Beautiful Markdown Rendering CSS */
-.step-output-text { color: var(--gray-800); font-family: 'Inter', sans-serif; font-size: 1.05rem; line-height: 1.8; }
-.step-output-text h1, .step-output-text h2, .step-output-text h3 { font-family: 'Poppins', sans-serif; color: var(--blue-dark); margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.2rem; }
-.step-output-text p { margin-bottom: 1rem; }
-.step-output-text ul, .step-output-text ol { margin-left: 1.5rem; margin-bottom: 1.25rem; }
-.step-output-text li { margin-bottom: 0.5rem; }
-.step-output-text strong { color: var(--gray-900); font-weight: 700; }
-.final-answer { background:var(--green-light); border:1px solid var(--green); padding:1.5rem; border-radius:8px; margin-top:1.5rem; font-size:1.25rem; font-weight:800; color:var(--green); text-align:center; font-family:'Poppins', sans-serif;}
-
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2{color:var(--blue-dark);margin:2rem 0 1rem; line-height:1.4; font-size: 1.8rem;}
-.seo-content h3{color:var(--blue-dark);margin:1.8rem 0 1rem; line-height:1.4; font-size: 1.4rem;}
-.seo-content p{color:var(--gray-700);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul, .seo-content ol { margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--gray-700); font-size: 1.05rem; line-height: 1.8; }
-.seo-content li { margin-bottom: 0.5rem; }
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2.5rem auto;max-width:900px;}
-
-/* FULL FOOTER MATCHING MAIN SITE */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-inner{max-width:1280px;margin:0 auto}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
-.footer-brand h3{font-family:'Poppins',sans-serif;color:var(--white);font-size:1.2rem;margin-bottom:.75rem}
-.footer-brand p{font-size:.875rem;line-height:1.7;color:var(--gray-400);margin-bottom:1.25rem}
-.footer-col h4{color:var(--white);font-size:.9rem;font-weight:600;margin-bottom:.9rem;font-family:'Inter',sans-serif}
-.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
-.footer-col ul li a{color:var(--gray-400);font-size:.85rem;transition:.2s}
-.footer-col ul li a:hover{color:var(--white)}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
-.footer-bottom p{font-size:.8rem;color:var(--gray-500)}
-.footer-bottom-links{display:flex;gap:1.25rem}
-.footer-bottom-links a{font-size:.78rem;color:var(--gray-500);transition:.2s}
-.footer-bottom-links a:hover{color:var(--white)}
-
-@media(max-width:1024px){.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}}
-@media(max-width:768px){
-  .nav-links{display:none;} 
-  .seo-content{padding:1.5rem;} 
-  .footer-grid{grid-template-columns:1fr} 
-  .footer-bottom{flex-direction:column;align-items:flex-start}
-  .solver-btn-group { flex-direction: column; }
+.drop-zone{
+  border:2px dashed var(--border-strong);border-radius:14px;padding:18px;text-align:center;
+  background:var(--surface-alt);cursor:pointer;transition:border-color .16s ease,background .16s ease;
 }
+.drop-zone:hover,.drop-zone.drag{border-color:var(--accent);background:var(--accent-soft)}
+.sol-area{display:none;margin-top:16px}
+.sol-area.active{display:block;animation:mhFadeUp .28s ease}
+.loading-area{display:none;text-align:center;padding:24px;color:var(--accent-dark);font-weight:600}
+.loading-area.active{display:block}
+.step-card{background:var(--surface-alt);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:16px;line-height:1.75}
+.step-number{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-dark);margin-bottom:8px}
+.spin-ico{display:inline-block;animation:spin 1s linear infinite;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
 </style>
 </head>
-<body>
-  <nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<body class="theme-mathematics">
+
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="ncert.html">NCERT Hub</a>
-      <a href="gst.html">GST Calculator</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Free AI Math Solver</h1>
-  <p>Type your problem or upload a photo to get instant, step-by-step pedagogical solutions.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>∫</span><span>x²</span><span>∑</span><span>AI</span><span>π</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Mathematics</span>
+      <span>/</span>
+      <span>Free AI Math Solver</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-robot"></i></span> Free AI Math Solver</h1>
+    <p>Type a question or drop a photo to get structured step-by-step explanations with LaTeX formatting.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div style="text-align:center; margin-bottom: 2rem;">
-      <h3 style="font-size: 1.5rem; color: var(--gray-900);">Enter or Upload your math problem:</h3>
-      <p style="color: var(--gray-500); font-size: 0.95rem;">Type equations, word problems, or simply take a picture of your homework.</p>
-    </div>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Free AI Math Solver interactive workspace">
 
-    <div class="solver-input-wrapper">
-      <textarea id="mathInput" class="solver-input" placeholder="Type your math problem here... (Optional if you upload a photo)"></textarea>
-      
-      <!-- Hidden file input for Image Upload -->
-      <input type="file" id="imageInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event)">
-      
-      <!-- Image Preview Area -->
-      <div id="imagePreviewContainer">
-        <img id="imagePreview" src="">
-        <button class="remove-img-btn" onclick="removeImage()" title="Remove Image"><i class="fas fa-times"></i></button>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="mh-field">
+        <div class="mh-label-row">
+          <label class="mh-label" for="mathInput">Type Your Math Problem</label>
+          <span class="mh-value-badge" id="charCount">0 chars · Ctrl+Enter to solve</span>
+        </div>
+        <textarea id="mathInput" class="mh-textarea" placeholder="Example: Solve 2x² - 5x + 3 = 0 step by step, or Find the derivative of sin(x) * x²"></textarea>
       </div>
 
-      <div class="solver-btn-group" style="display: flex; gap: 0.75rem;">
-        <button class="solver-btn upload-btn" style="flex: 1;" onclick="document.getElementById('imageInput').click()">
-          <i class="fas fa-camera"></i> Upload Photo
-        </button>
-        <button id="submitBtn" class="solver-btn" style="flex: 2;" onclick="executeAISolve()">
-          <i class="fas fa-magic"></i> Solve Step-by-Step
-        </button>
+      <div>
+        <div class="mh-label" style="margin-bottom:6px">Try an Example Problem</div>
+        <div class="mh-chips">
+          <button type="button" class="mh-chip" data-ex="Solve the quadratic equation 2x^2 - 5x + 3 = 0 step by step">Quadratic Equation</button>
+          <button type="button" class="mh-chip" data-ex="Find the derivative of f(x) = x^3 * sin(x) using the product rule">Calculus Derivative</button>
+          <button type="button" class="mh-chip" data-ex="Prove the trigonometric identity: (1 - cos^2(theta)) * (1 + cot^2(theta)) = 1">Trig Identity</button>
+          <button type="button" class="mh-chip" data-ex="A train travels 180 km in 3 hours. If its speed increases by 15 km/h, how long will it take to travel 300 km?">Word Problem</button>
+          <button type="button" class="mh-chip" data-ex="Find the determinant and inverse of the matrix [[4, 7], [2, 6]]">Matrix Inverse</button>
+        </div>
       </div>
+
+      <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Upload a photo of your math problem">
+        <input type="file" id="imageInput" accept="image/*" style="display:none">
+        <i class="fas fa-camera" style="font-size:1.35rem;color:var(--accent);margin-bottom:6px"></i>
+        <div style="font-weight:600;font-size:.9rem;color:var(--text-800)">Optional: Upload or Drop a Math Problem Photo</div>
+        <div style="font-size:.78rem;color:var(--text-500)">Supports JPG, PNG, WebP (handwritten or textbook)</div>
+      </div>
+
+      <div id="imagePreviewContainer" style="display:none;position:relative;max-width:340px">
+        <img id="imagePreview" src="" alt="Uploaded math problem preview" style="border-radius:12px;border:1px solid var(--border);max-height:220px">
+        <button type="button" class="mh-btn mh-btn-ghost mh-btn-sm" id="removeImgBtn" style="margin-top:8px"><i class="fas fa-trash"></i> Remove Image</button>
+      </div>
+
+      <div class="mh-btn-row">
+        <button type="button" class="mh-btn mh-btn-primary" id="submitBtn" onclick="executeAISolve()"><i class="fas fa-wand-magic-sparkles"></i> Solve Step-by-Step</button>
+        <button type="button" class="mh-btn mh-btn-ghost" id="clearSolverBtn"><i class="fas fa-rotate-left"></i> Clear</button>
+        <button type="button" class="mh-btn mh-btn-soft" id="copySolBtn" style="display:none"><i class="fas fa-copy"></i> Copy Solution</button>
+      </div>
+
+      <div class="loading-area" id="loadingArea" role="status" aria-live="polite">
+        <i class="fas fa-circle-notch spin-ico"></i>
+        <span id="loadingText">Analyzing problem &amp; building step-by-step trace...</span>
+      </div>
+
+      <div class="sol-area" id="solutionArea">
+        <div id="stepsContainer"></div>
+        <div id="finalAnswerBox" style="display:none"></div>
+      </div>
+
+      <details style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px 14px">
+        <summary style="cursor:pointer;font-weight:600;font-size:.86rem;color:var(--text-800)"><i class="fas fa-lightbulb" style="color:var(--amber);margin-right:6px"></i>Tips for Best AI Results</summary>
+        <ul style="margin:8px 0 0 1.2rem;font-size:.84rem;color:var(--text-600);display:flex;flex-direction:column;gap:4px">
+          <li>Specify what to find (e.g., "Find roots", "Simplify", "Integrate with respect to x").</li>
+          <li>For uploaded photos, crop tightly around a single problem in good lighting.</li>
+          <li>Double-check quick arithmetic or equations using our instant offline calculators below.</li>
+        </ul>
+      </details>
     </div>
 
-    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center; margin-bottom:1rem;">
-      <span style="font-size:0.8rem; color:var(--gray-500); padding-top:0.2rem; width:100%; text-align:center; display:block; margin-bottom:0.5rem;">Try these syntax templates:</span>
-      <button onclick="fillExample('A shopkeeper marks his goods 20% above cost price and allows a discount of 10%. Find his gain percent.')" style="background:var(--gray-100); border:1px solid var(--gray-300); padding:0.4rem 0.8rem; border-radius:50px; font-size:0.85rem; cursor:pointer; color:var(--gray-700);">Word Problem</button>
-      <button onclick="fillExample('Integrate the function: ∫(3x^2 + 2x)dx from x=0 to x=2')" style="background:var(--gray-100); border:1px solid var(--gray-300); padding:0.4rem 0.8rem; border-radius:50px; font-size:0.85rem; cursor:pointer; color:var(--gray-700);">Calculus</button>
-    </div>
-
-    <div class="ai-loading-container" id="loadingArea">
-      <div class="ai-spinner"></div>
-      <p style="color: var(--blue-dark); font-weight: 600; font-size: 1.1rem;" id="loadingText">MathHub Pro AI is analyzing your problem...</p>
-    </div>
-
-    <div class="solution-area" id="solutionArea">
-      <h3 style="margin-bottom:1.5rem; color:var(--blue-dark); border-bottom:2px solid var(--gray-200); padding-bottom:0.5rem;"><i class="fas fa-graduation-cap"></i> Step-by-Step Solution</h3>
-      <div id="stepsContainer"></div>
-      <div class="final-answer" id="finalAnswerBox" style="display:none;"></div>
-    </div>
-  </div>
-
-  <script>
-    let currentImageBase64 = null;
-
-    function fillExample(text) {
-      document.getElementById('mathInput').value = text;
-      document.getElementById('mathInput').scrollIntoView({behavior: 'smooth', block: 'center'});
-    }
-
-    function handleImageUpload(event) {
-      const file = event.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          currentImageBase64 = e.target.result;
-          document.getElementById('imagePreview').src = currentImageBase64;
-          document.getElementById('imagePreviewContainer').style.display = 'block';
-        };
-        reader.readAsDataURL(file);
-      }
-    }
-
-    function removeImage() {
-      currentImageBase64 = null;
-      document.getElementById('imageInput').value = '';
-      document.getElementById('imagePreviewContainer').style.display = 'none';
-    }
-
-    function formatText(text) {
-      return text.replace(/### (.*?)\n/g, '<h3>$1</h3>')
-                 .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                 .replace(/\* (.*?)\n/g, '<li>$1</li>')
-                 .replace(/\n/g, '<br>');
-    }
-
-    window.executeAISolve = async function() {
-      const rawInput = document.getElementById('mathInput').value.trim();
-      
-      if (!rawInput && !currentImageBase64) { 
-        alert("Please type a math problem or upload a photo of one!"); 
-        return; 
-      }
-
-      const submitBtn = document.getElementById('submitBtn');
-      const loadingArea = document.getElementById('loadingArea');
-      const loadingText = document.getElementById('loadingText');
-      const stepsContainer = document.getElementById('stepsContainer');
-      const finalBox = document.getElementById('finalAnswerBox');
-      const solArea = document.getElementById('solutionArea');
-
-      submitBtn.disabled = true;
-      solArea.classList.remove('active');
-      loadingArea.classList.add('active');
-      stepsContainer.innerHTML = '';
-      finalBox.style.display = 'none';
-
-      try {
-        // Secure call to your Cloudflare Backend
-        const backendUrl = "/api/solve"; 
-
-        if (currentImageBase64) {
-            loadingText.innerText = "Scanning image securely...";
-        } else {
-            loadingText.innerText = "MathHub Pro AI is computing steps securely...";
-        }
-
-        const response = await fetch(backendUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ 
-              rawInput: rawInput, 
-              currentImageBase64: currentImageBase64 
-          })
-        });
-
-        const data = await response.json();
-        
-        if (!response.ok || !data.success) {
-           throw new Error(data.error || "Failed to connect to the MathHub backend server.");
-        }
-
-        const fullAiOutput = data.result;
-        
-        stepsContainer.innerHTML = `
-          <div class="step-card">
-            <span class="step-number">MathHub Pro AI Engine Trace</span>
-            <div class="step-output-text">${formatText(fullAiOutput)}</div>
-          </div>
-        `;
-        
-        if (window.MathJax) {
-          MathJax.typesetPromise([stepsContainer]).catch((err) => console.log(err.message));
-        }
-
-      } catch (error) {
-        console.error("Server Failure:", error);
-        stepsContainer.innerHTML = `
-          <div class="step-card" style="border-left-color: #ef4444;">
-            <span class="step-number" style="color: #ef4444;">Server Connection Error</span>
-            <p style="color: #ef4444; font-weight: bold;">${error.message}</p>
-          </div>
-        `;
-      } finally {
-        loadingArea.classList.remove('active');
-        solArea.classList.add('active');
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i class="fas fa-magic"></i> Solve Another Problem';
-      }
-    }
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>The Ultimate AI Photo Math Solver: Step-by-Step Solutions Worldwide</h2>
     <p>Welcome to the <strong>MathHub Pro AI Math Solver</strong>, the most advanced, intelligent, and entirely free mathematical assistance platform available on the internet today. In the modern educational landscape, mathematics is frequently perceived as a daunting, insurmountable obstacle. Millions of students across India and around the globe struggle with mathematical anxiety, not because they lack intelligence, but because traditional educational frameworks often fail to provide immediate, personalized intervention when a student is stuck on a specific conceptual step.</p>
     
@@ -348,59 +210,190 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>Bookmark this page, share it with your classmates and study groups, and take control of your mathematical education today with MathHub Pro.</p>
   </article>
 
-</div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <h3>MathHub Pro</h3>
-        <p>India's most comprehensive free mathematics and education platform. Built with love in India for students across India and the world.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
       </div>
-      <div class="footer-col">
+      <div>
         <h4>Calculators</h4>
         <ul>
           <li><a href="gst.html">GST Calculator</a></li>
-          <li><a href="bmi.html">BMI Calculator</a></li>
           <li><a href="age.html">Age Calculator</a></li>
-          <li><a href="compound.html">Compound Interest</a></li>
-          <li><a href="percentage.html">Percentage</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
           <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Study Tools</h4>
+      <div>
+        <h4>Math &amp; Science</h4>
         <ul>
           <li><a href="solver.html">AI Math Solver</a></li>
-          <li><a href="ncert.html">NCERT Hub</a></li>
-          <li><a href="pyq.html">Previous Papers</a></li>
-          <li><a href="cheat.html">Formula Sheets</a></li>
-          <li><a href="timetable.html">Study Timer</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
           <li><a href="graphs.html">Graph Plotter</a></li>
         </ul>
       </div>
-      <div class="footer-col">
+      <div>
         <h4>Company</h4>
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="contact.html">Contact Us</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms of Service</a></li>
-          <li><a href="auth.html">Sign In / Sign Up</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>© <span class="current-year">2026</span> MathHub Pro | India | Not affiliated with CBSE or NCERT</p>
-      <div class="footer-bottom-links">
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="contact.html">Contact</a>
-        <a href="about.html">About</a>
       </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('solver');
+
+(function(){
+  let currentImageBase64 = null;
+  let lastRawSolution = '';
+  const input = document.getElementById('mathInput');
+  const charCount = document.getElementById('charCount');
+  const dropZone = document.getElementById('dropZone');
+  const imgInput = document.getElementById('imageInput');
+
+  function updateCount() {
+    charCount.textContent = input.value.length + ' chars · Ctrl+Enter to solve';
+  }
+  input.addEventListener('input', updateCount);
+  input.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') executeAISolve();
+  });
+
+  function loadFile(file) {
+    if (!file || !file.type.startsWith('image/')) { MathHub.toast('Please choose a valid image file'); return; }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      currentImageBase64 = e.target.result;
+      document.getElementById('imagePreview').src = currentImageBase64;
+      document.getElementById('imagePreviewContainer').style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  dropZone.addEventListener('click', () => imgInput.click());
+  dropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); imgInput.click(); } });
+  imgInput.addEventListener('change', (e) => loadFile(e.target.files[0]));
+  dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag'));
+  dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('drag'); loadFile(e.dataTransfer.files[0]); });
+
+  function removeImage() {
+    currentImageBase64 = null;
+    imgInput.value = '';
+    document.getElementById('imagePreviewContainer').style.display = 'none';
+  }
+  document.getElementById('removeImgBtn').addEventListener('click', removeImage);
+
+  document.querySelectorAll('[data-ex]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      input.value = btn.dataset.ex;
+      updateCount();
+      input.focus();
+    });
+  });
+
+  document.getElementById('clearSolverBtn').addEventListener('click', () => {
+    input.value = ''; removeImage(); updateCount();
+    document.getElementById('solutionArea').classList.remove('active');
+    document.getElementById('stepsContainer').innerHTML = '';
+    document.getElementById('copySolBtn').style.display = 'none';
+    document.getElementById('submitBtn').innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> Solve Step-by-Step';
+  });
+
+  document.getElementById('copySolBtn').addEventListener('click', () => {
+    if (lastRawSolution) MathHub.copyText(lastRawSolution, 'Solution copied!');
+  });
+
+  function formatText(text) {
+    return MathHub.escapeHtml(text)
+      .replace(/### (.*?)\n/g, '<h3>$1</h3>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\* (.*?)\n/g, '<li>$1</li>')
+      .replace(/\n/g, '<br>');
+  }
+
+  window.executeAISolve = async function() {
+    const rawInput = input.value.trim();
+    if (!rawInput && !currentImageBase64) {
+      MathHub.toast('Type a math problem or upload a photo first!');
+      input.focus();
+      return;
+    }
+
+    const submitBtn = document.getElementById('submitBtn');
+    const loadingArea = document.getElementById('loadingArea');
+    const loadingText = document.getElementById('loadingText');
+    const stepsContainer = document.getElementById('stepsContainer');
+    const solArea = document.getElementById('solutionArea');
+    const copyBtn = document.getElementById('copySolBtn');
+
+    submitBtn.disabled = true;
+    solArea.classList.remove('active');
+    copyBtn.style.display = 'none';
+    loadingArea.classList.add('active');
+    stepsContainer.innerHTML = '';
+    loadingText.textContent = currentImageBase64 ? 'Scanning uploaded image & preparing solution...' : 'Analyzing problem & building step-by-step trace...';
+
+    try {
+      const response = await fetch('/api/solve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rawInput, currentImageBase64 })
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || 'Failed to connect to the MathHub backend server.');
+
+      lastRawSolution = data.result;
+      stepsContainer.innerHTML = `<div class="step-card"><span class="step-number">MathHub Pro AI Engine Trace</span><div class="step-output-text">${formatText(data.result)}</div></div>`;
+      copyBtn.style.display = 'inline-flex';
+      if (window.MathJax) MathJax.typesetPromise([stepsContainer]).catch(() => {});
+    } catch (error) {
+      stepsContainer.innerHTML = `<div class="mh-alert mh-alert-err"><i class="fas fa-circle-exclamation"></i><div><strong>Solver Connection Error:</strong> ${MathHub.escapeHtml(error.message)}<div style="font-size:.8rem;margin-top:4px">Try again in a moment, or use our instant offline tools like Quadratic Solver, Calculus Hub, or Matrix Engine.</div></div></div>`;
+    } finally {
+      loadingArea.classList.remove('active');
+      solArea.classList.add('active');
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> Solve Another Problem';
+    }
+  };
+  updateCount();
+})();
+
+</script>
 </body>
 </html>

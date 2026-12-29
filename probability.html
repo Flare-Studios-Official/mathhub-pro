@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-mathematics">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -42,172 +45,142 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+.prob-sim-box{background:var(--surface-alt);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:16px}
+.sim-badge{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:14px;background:var(--accent);color:#fff;font-size:1.6rem;font-weight:800;box-shadow:var(--shadow-sm)}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* TOOL UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:750px;position:relative;z-index:10;}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
-.input-group label{display:block;font-weight:600;margin-bottom:0.5rem;color:var(--gray-700);font-size:0.95rem;}
-.input-group input{width:100%;padding:1.2rem;border:2px solid var(--gray-300);border-radius:12px;font-size:1.2rem;font-family:'Inter',sans-serif;}
-.input-group input:focus{outline:none;border-color:var(--blue);}
-.btn-calc{background:var(--blue);color:var(--white);border:none;padding:1.2rem;border-radius:12px;font-size:1.1rem;font-weight:700;cursor:pointer;margin-top:1.5rem;width:100%;transition:.2s;}
-.btn-calc:hover{background:var(--blue-dark);}
-
-/* RESULT UI */
-.result-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:2rem;margin-top:2rem;display:none;}
-.result-box.active{display:block;}
-.result-header{text-align:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--gray-200);}
-.result-header h3{color:var(--blue-dark);font-size:1.2rem;}
-.result-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:1rem;text-align:center;}
-.res-card{background:var(--white);border:1px solid var(--gray-200);padding:1rem;border-radius:8px;}
-.res-label{font-size:0.85rem;font-weight:600;color:var(--gray-500);text-transform:uppercase;margin-bottom:0.5rem;}
-.res-value{font-size:1.5rem;font-weight:800;color:var(--gray-900);font-family:'Poppins',sans-serif;}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .calc-grid{grid-template-columns:1fr;} .result-grid{grid-template-columns:1fr;}}
 </style>
 </head>
-<body>
+<body class="theme-mathematics">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="probability.html">Probability Calc</a>
-      <a href="ncert.html">NCERT Hub</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Probability Calculator</h1>
-  <p>Determine the mathematical likelihood of an event occurring instantly.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>P(E)</span><span>½</span><span>n!</span><span>🎲</span><span>∑</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Mathematics</span>
+      <span>/</span>
+      <span>Probability Calculator</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-dice"></i></span> Probability Calculator</h1>
+    <p>Visual probability scale, simplified fractions, odds, and a live coin & dice simulator.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="calc-grid">
-      <div class="input-group">
-        <label for="favOutcomes">Number of Favorable Outcomes</label>
-        <input type="number" id="favOutcomes" placeholder="e.g., 1" min="0">
-      </div>
-      <div class="input-group">
-        <label for="totalOutcomes">Total Possible Outcomes</label>
-        <input type="number" id="totalOutcomes" placeholder="e.g., 6" min="1">
-      </div>
-    </div>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Probability Calculator interactive workspace">
 
-    <button class="btn-calc" onclick="calculateProb()">Calculate Probability P(A)</button>
+    <div class="mh-grid-2">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="favOutcomes">Favourable Outcomes n(E)</label><span class="mh-value-badge" id="favBadge">1</span></div>
+          <input type="range" id="favRange" class="mh-slider" min="0" max="52" value="1">
+          <input type="number" id="favOutcomes" class="mh-input" min="0" value="1">
+        </div>
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="totalOutcomes">Total Possible Outcomes n(S)</label><span class="mh-value-badge" id="totBadge">6</span></div>
+          <input type="range" id="totRange" class="mh-slider" min="1" max="52" value="6">
+          <input type="number" id="totalOutcomes" class="mh-input" min="1" value="6">
+        </div>
+        <div class="mh-chips" aria-label="Classic probability scenarios">
+          <button type="button" class="mh-chip" data-prob="1,2">Coin Heads (1/2)</button>
+          <button type="button" class="mh-chip" data-prob="1,6">Die Roll 4 (1/6)</button>
+          <button type="button" class="mh-chip" data-prob="4,52">Ace from Deck (4/52)</button>
+          <button type="button" class="mh-chip" data-prob="13,52">Heart Card (13/52)</button>
+        </div>
+      </div>
 
-    <div class="result-box" id="resultBox">
-      <div class="result-header">
-        <h3>Probability of the Event Occurring</h3>
-      </div>
-      <div class="result-grid">
-        <div class="res-card">
-          <div class="res-label">Fraction</div>
-          <div class="res-value" id="resFrac">0/0</div>
+      <div class="mh-result-panel">
+        <div class="mh-stat-lbl">Event Probability P(E)</div>
+        <div class="mh-big-num" id="pPercent">16.67%</div>
+        <div class="mh-bar-track" style="margin:12px 0 5px">
+          <div class="mh-bar-seg" id="probBar" style="width:16.7%;background:var(--accent)"></div>
         </div>
-        <div class="res-card">
-          <div class="res-label">Decimal</div>
-          <div class="res-value" id="resDec">0.000</div>
+        <div style="display:flex;justify-content:space-between;font-size:.7rem;font-weight:600;color:var(--text-500)">
+          <span>0 Impossible</span><span>0.5 Even</span><span>1 Certain</span>
         </div>
-        <div class="res-card">
-          <div class="res-label">Percentage</div>
-          <div class="res-value" id="resPer">0%</div>
-        </div>
-      </div>
-      
-      <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--gray-200); text-align:center;">
-        <span style="font-weight:600; color:var(--gray-500); font-size:0.9rem; text-transform:uppercase;">Complementary Event</span>
-        <div style="font-size:1.1rem; font-weight:600; color:var(--gray-800); margin-top:0.5rem;">
-          Probability of event NOT occurring: <span id="resComp" style="color:var(--blue-dark);">0%</span>
+        <div class="mh-grid-2" style="margin-top:12px;gap:8px">
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">Fraction</div><div class="mh-stat-val" id="pFrac">1/6</div></div>
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">Decimal</div><div class="mh-stat-val" id="pDec">0.1667</div></div>
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">Complement P(E')</div><div class="mh-stat-val" id="pComp">83.33%</div></div>
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">Odds (For : Against)</div><div class="mh-stat-val" id="pOdds">1 : 5</div></div>
         </div>
       </div>
     </div>
-  </div>
 
-  <script>
-    // Utility function to find Greatest Common Divisor for fraction simplification
-    function gcd(a, b) {
-      return b ? gcd(b, a % b) : a;
-    }
+    <div class="prob-sim-box">
+      <div class="mh-label-row" style="flex-wrap:wrap;margin-bottom:12px">
+        <div>
+          <h3 style="font-size:1rem">Live Coin &amp; Dice Simulator</h3>
+          <p style="font-size:.82rem;color:var(--text-500)">Compare experimental frequency against theoretical probability!</p>
+        </div>
+        <button type="button" class="mh-btn mh-btn-ghost mh-btn-sm" id="resetSimBtn"><i class="fas fa-rotate-left"></i> Reset Trials</button>
+      </div>
+      <div class="mh-grid-2">
+        <div class="mh-stat-tile" style="display:flex;align-items:center;gap:14px">
+          <div class="sim-badge" id="coinFace">H</div>
+          <div style="flex:1">
+            <div class="mh-btn-row">
+              <button type="button" class="mh-btn mh-btn-primary mh-btn-sm" id="flip1Btn">Flip 1</button>
+              <button type="button" class="mh-btn mh-btn-soft mh-btn-sm" id="flip20Btn">Flip 20</button>
+            </div>
+            <div id="coinStats" style="font-size:.8rem;color:var(--text-600);margin-top:6px">Heads: 0 · Tails: 0 (0 trials)</div>
+          </div>
+        </div>
+        <div class="mh-stat-tile" style="display:flex;align-items:center;gap:14px">
+          <div class="sim-badge" id="dieFace">6</div>
+          <div style="flex:1">
+            <div class="mh-btn-row">
+              <button type="button" class="mh-btn mh-btn-primary mh-btn-sm" id="roll1Btn">Roll 1</button>
+              <button type="button" class="mh-btn mh-btn-soft mh-btn-sm" id="roll20Btn">Roll 20</button>
+            </div>
+            <div id="dieStats" style="font-size:.8rem;color:var(--text-600);margin-top:6px">Last: — · Rolls: 0 (Avg: —)</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    function calculateProb() {
-      const fav = parseFloat(document.getElementById('favOutcomes').value);
-      const total = parseFloat(document.getElementById('totalOutcomes').value);
+  </section>
 
-      if (isNaN(fav) || isNaN(total) || total <= 0 || fav < 0) {
-        alert("Please enter valid positive numbers. Total outcomes must be greater than 0.");
-        return;
-      }
-      if (fav > total) {
-        alert("Favorable outcomes cannot exceed total possible outcomes.");
-        return;
-      }
-
-      const probDecimal = fav / total;
-      const probPercent = probDecimal * 100;
-      const compPercent = (1 - probDecimal) * 100;
-
-      // Simplify fraction
-      const divisor = gcd(fav, total);
-      const simpFav = fav / divisor;
-      const simpTotal = total / divisor;
-
-      document.getElementById('resFrac').innerText = `${simpFav}/${simpTotal}`;
-      document.getElementById('resDec').innerText = probDecimal.toFixed(4);
-      document.getElementById('resPer').innerText = `${probPercent.toFixed(2)}%`;
-      document.getElementById('resComp').innerText = `${compPercent.toFixed(2)}%`;
-
-      document.getElementById('resultBox').classList.add('active');
-    }
-  </script>
-
-  <!-- TOP AD UNIT -->
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <!-- SEO CONTENT (>500 WORDS) -->
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Understanding Probability: The Mathematics of Chance</h2>
     <p>Probability is the branch of mathematics that studies the likelihood or chance of a specific event occurring. From forecasting tomorrow's weather to calculating the risk of an investment, understanding probability allows us to make informed decisions in an inherently uncertain world. The MathHub Pro Probability Calculator simplifies these complex statistical theories into a fast, intuitive tool. Whether you are determining the odds of rolling a standard six-sided die or calculating favorable outcomes for a school assignment, this engine provides instant, highly accurate fractional, decimal, and percentage breakdowns.</p>
     
@@ -228,47 +201,138 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>One of the most useful features built into the MathHub Pro Probability Calculator is the automatic calculation of the complementary event. The complement of an event A, often denoted as A' or A^c, represents the probability that the event will <em>not</em> occur. Because the sum of all probabilities in a given sample space must always equal 1 (or 100%), the probability of a complementary event is simply <strong>1 - P(A)</strong>. Understanding complementary events is a powerful shortcut in mathematics. If a problem asks you to find the probability of rolling anything <em>other</em> than a 6 on a die, it is often much faster to calculate the probability of rolling a 6 (1/6) and subtract it from 1 (resulting in 5/6). Our calculator automatically displays this complementary percentage to help students intuitively grasp this time-saving statistical concept.</p>
   </article>
 
-  <!-- BOTTOM AD UNIT -->
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="probability.html">Probability Calc</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="quadratic.html">Quadratic Solver</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('probability');
+
+(function(){
+  const fEl = document.getElementById('favOutcomes'), fR = document.getElementById('favRange');
+  const tEl = document.getElementById('totalOutcomes'), tR = document.getElementById('totRange');
+  const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+
+  function calcProb() {
+    let t = Math.max(1, Math.floor(parseFloat(tEl.value) || 1));
+    let f = Math.min(t, Math.max(0, Math.floor(parseFloat(fEl.value) || 0)));
+    fR.max = Math.max(52, t);
+    document.getElementById('favBadge').textContent = f;
+    document.getElementById('totBadge').textContent = t;
+    const p = f / t, g = gcd(f, t);
+    document.getElementById('pPercent').textContent = (p * 100).toFixed(2) + '%';
+    document.getElementById('pDec').textContent = p.toFixed(4);
+    document.getElementById('pFrac').textContent = f === 0 ? '0' : `${f/g}/${t/g}`;
+    document.getElementById('pComp').textContent = ((1 - p) * 100).toFixed(2) + '%';
+    document.getElementById('pOdds').textContent = `${f/g} : ${(t-f)/g}`;
+    document.getElementById('probBar').style.width = (p * 100).toFixed(1) + '%';
+  }
+
+  fR.addEventListener('input', () => { fEl.value = fR.value; calcProb(); });
+  fEl.addEventListener('input', () => { fR.value = fEl.value; calcProb(); });
+  tR.addEventListener('input', () => { tEl.value = tR.value; calcProb(); });
+  tEl.addEventListener('input', () => { tR.value = tEl.value; calcProb(); });
+  document.querySelectorAll('[data-prob]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [f, t] = btn.dataset.prob.split(',');
+      tEl.value = tR.value = t; fEl.value = fR.value = f; calcProb();
+    });
+  });
+
+  // Coin & Dice simulator
+  let heads = 0, tails = 0, rolls = 0, rollSum = 0;
+  function flip(n) {
+    let last = 'H';
+    for (let i = 0; i < n; i++) { if (Math.random() < 0.5) { heads++; last = 'H'; } else { tails++; last = 'T'; } }
+    const face = document.getElementById('coinFace');
+    face.textContent = last; MathHub.popEl(face);
+    const tot = heads + tails;
+    document.getElementById('coinStats').textContent = `Heads: ${heads} (${tot?((heads/tot)*100).toFixed(1):0}%) · Tails: ${tails} (${tot} flips)`;
+  }
+  function roll(n) {
+    let last = 1;
+    for (let i = 0; i < n; i++) { last = Math.floor(Math.random() * 6) + 1; rolls++; rollSum += last; }
+    const face = document.getElementById('dieFace');
+    face.textContent = last; MathHub.popEl(face);
+    document.getElementById('dieStats').textContent = `Last: ${last} · Rolls: ${rolls} (Avg: ${(rollSum/rolls).toFixed(2)}, theory 3.50)`;
+  }
+  document.getElementById('flip1Btn').addEventListener('click', () => flip(1));
+  document.getElementById('flip20Btn').addEventListener('click', () => flip(20));
+  document.getElementById('roll1Btn').addEventListener('click', () => roll(1));
+  document.getElementById('roll20Btn').addEventListener('click', () => roll(20));
+  document.getElementById('resetSimBtn').addEventListener('click', () => {
+    heads = tails = rolls = rollSum = 0;
+    document.getElementById('coinFace').textContent = 'H';
+    document.getElementById('dieFace').textContent = '6';
+    document.getElementById('coinStats').textContent = 'Heads: 0 · Tails: 0 (0 trials)';
+    document.getElementById('dieStats').textContent = 'Last: — · Rolls: 0 (Avg: —)';
+  });
+
+  window.calculateProb = calcProb;
+  calcProb();
+})();
+
+</script>
 </body>
 </html>

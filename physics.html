@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-science">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -39,210 +42,135 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+@keyframes flowDash{to{stroke-dashoffset:-24}}
+.flow-line{stroke-dasharray:6 6;animation:flowDash var(--flow-spd,1.2s) linear infinite}
+@media(prefers-reduced-motion:reduce){.flow-line{animation:none}}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* TOOL UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:750px;position:relative;z-index:10;}
-.solve-selector{margin-bottom:2rem;text-align:center;}
-.solve-selector label{font-weight:700;color:var(--gray-800);margin-right:1rem;font-size:1.1rem;}
-.solve-selector select{padding:0.6rem 1rem;font-size:1rem;border:2px solid var(--blue);border-radius:8px;font-family:'Inter',sans-serif;font-weight:600;color:var(--blue-dark);cursor:pointer;}
-
-.calc-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;}
-.input-group label{display:block;font-weight:600;margin-bottom:0.5rem;color:var(--gray-700);font-size:0.95rem;}
-.input-wrap{display:flex;align-items:center;border:1.5px solid var(--gray-300);border-radius:8px;overflow:hidden;transition:.2s;}
-.input-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-light);}
-.input-wrap input{flex:1;padding:1rem;border:none;font-size:1.1rem;font-family:'Inter',sans-serif;}
-.input-wrap input:focus{outline:none;}
-.unit-addon{background:var(--gray-100);padding:1rem 1.5rem;font-weight:700;color:var(--gray-600);border-left:1px solid var(--gray-300);}
-
-.btn-calc{background:var(--blue);color:var(--white);border:none;padding:1.2rem;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;margin-top:1.5rem;width:100%;transition:.2s;}
-.btn-calc:hover{background:var(--blue-dark);}
-
-/* RESULT UI */
-.result-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:2rem;margin-top:2rem;display:none;text-align:center;}
-.result-box.active{display:block;}
-.res-title{font-size:1rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;}
-.res-value{font-size:2.5rem;font-weight:800;color:var(--blue-dark);font-family:'Poppins',sans-serif;margin-bottom:1rem;}
-.res-power{font-size:1.1rem;font-weight:600;color:var(--orange);background:var(--orange-light);padding:0.5rem 1rem;border-radius:50px;display:inline-block;}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .solve-selector label{display:block; margin-bottom:0.5rem;}}
 </style>
 </head>
-<body>
+<body class="theme-science">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="physics.html">Ohm's Law</a>
-      <a href="ncert.html">NCERT Hub</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Ohm's Law Calculator</h1>
-  <p>Instantly compute Voltage, Current, Resistance, and Power.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>V</span><span>I</span><span>R</span><span>Ω</span><span>W</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Science</span>
+      <span>/</span>
+      <span>Ohm's Law Calculator</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-bolt"></i></span> Ohm's Law Calculator</h1>
+    <p>Calculate Voltage, Current, Resistance, and Power with an animated live electric circuit diagram.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="solve-selector">
-      <label for="solveFor">What do you want to calculate?</label>
-      <select id="solveFor" onchange="updateUI()">
-        <option value="v">Voltage (V)</option>
-        <option value="i">Current (I)</option>
-        <option value="r">Resistance (R)</option>
-      </select>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Ohm's Law Calculator interactive workspace">
+
+    <div class="mh-tabs" role="tablist" aria-label="Solve for electrical quantity">
+      <button type="button" class="mh-tab active" data-solve="V">Find Voltage (V)</button>
+      <button type="button" class="mh-tab" data-solve="I">Find Current (I)</button>
+      <button type="button" class="mh-tab" data-solve="R">Find Resistance (R)</button>
     </div>
 
-    <div class="calc-grid" id="inputGrid">
+    <div class="mh-grid-2">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="ohmIn1" id="ohmLbl1">Current I (Amps)</label><span class="mh-value-badge" id="ohmBadge1">2 A</span></div>
+          <input type="range" id="ohmRng1" class="mh-slider" min="0.1" max="20" step="0.1" value="2">
+          <input type="number" id="ohmIn1" class="mh-input" min="0.001" step="any" value="2">
+        </div>
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="ohmIn2" id="ohmLbl2">Resistance R (Ohms Ω)</label><span class="mh-value-badge" id="ohmBadge2">6 Ω</span></div>
+          <input type="range" id="ohmRng2" class="mh-slider" min="1" max="500" step="1" value="6">
+          <input type="number" id="ohmIn2" class="mh-input" min="0.001" step="any" value="6">
+        </div>
+        <div class="mh-chips" aria-label="Circuit presets">
+          <button type="button" class="mh-chip" data-ohm="I,5,220">USB 5V / 220Ω LED</button>
+          <button type="button" class="mh-chip" data-ohm="I,12,6">12V / 6Ω Car Lamp</button>
+          <button type="button" class="mh-chip" data-ohm="R,240,0.42">240V / 0.42A Bulb</button>
+          <button type="button" class="mh-chip" data-ohm="V,2,10">2A × 10Ω</button>
+        </div>
+
+        <div class="mh-grid-2" style="gap:8px">
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">Voltage (V)</div><div class="mh-stat-val" id="resV">12 V</div></div>
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">Current (I)</div><div class="mh-stat-val" id="resI">2 A</div></div>
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">Resistance (R)</div><div class="mh-stat-val" id="resR">6 Ω</div></div>
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">Power (P = V×I)</div><div class="mh-stat-val" id="resP">24 W</div></div>
+        </div>
+        <div class="mh-formula-box" id="ohmFormula">V = I × R = 2 × 6 = 12 V   |   P = V × I = 24 W</div>
       </div>
 
-    <button class="btn-calc" onclick="calculateOhms()">Calculate Result</button>
-
-    <div class="result-box" id="resultBox">
-      <div class="res-title" id="resTitle">Result</div>
-      <div class="res-value" id="resVal">0</div>
-      <div class="res-power" id="resPower">Power (P): 0 Watts (W)</div>
+      <div class="mh-visual-box">
+        <div class="mh-stat-lbl" style="margin-bottom:8px">Interactive Animated Circuit</div>
+        <svg viewBox="0 0 320 230" width="320" height="230" aria-label="Animated electric circuit diagram">
+          <rect width="320" height="230" rx="14" fill="#f8fafc"/>
+          <!-- Wire loop -->
+          <rect x="44" y="42" width="232" height="146" rx="18" fill="none" stroke="#cbd5e1" stroke-width="5"/>
+          <rect id="circuitFlow" class="flow-line" x="44" y="42" width="232" height="146" rx="18" fill="none" stroke="#4f46e5" stroke-width="3.2"/>
+          <!-- Battery left -->
+          <rect x="28" y="92" width="32" height="46" rx="6" fill="#fff" stroke="#3730a3" stroke-width="2"/>
+          <line x1="34" y1="108" x2="54" y2="108" stroke="#dc2626" stroke-width="3"/>
+          <line x1="38" y1="120" x2="50" y2="120" stroke="#0f172a" stroke-width="3"/>
+          <text id="circV" x="44" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" stroke="#f8fafc" stroke-width="4" paint-order="stroke">12 V</text>
+          <!-- Resistor top -->
+          <rect x="120" y="26" width="80" height="32" rx="6" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+          <polyline points="126,42 134,32 142,52 150,32 158,52 166,32 174,52 182,32 194,42" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round"/>
+          <text id="circR" x="160" y="19" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">6 Ω</text>
+          <!-- Glow bulb right -->
+          <circle id="circGlow" cx="276" cy="115" r="24" fill="#fde047" opacity="0.35"/>
+          <circle cx="276" cy="115" r="15" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text id="circP" x="276" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309" stroke="#f8fafc" stroke-width="4" paint-order="stroke">24 W</text>
+          <!-- Ammeter bottom -->
+          <rect x="120" y="172" width="80" height="30" rx="15" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+          <text id="circI" x="160" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">I = 2.0 A</text>
+        </svg>
+        <p style="font-size:.76rem;color:var(--text-500);margin-top:8px">Current animation speed scales with I; bulb glow scales with Power (P).</p>
+      </div>
     </div>
-  </div>
 
-  <script>
-    function updateUI() {
-      const mode = document.getElementById('solveFor').value;
-      const grid = document.getElementById('inputGrid');
-      let html = '';
-
-      if (mode === 'v') {
-        html = `
-          <div class="input-group">
-            <label>Current (I)</label>
-            <div class="input-wrap"><input type="number" id="val1" placeholder="e.g., 5"><div class="unit-addon">Amps (A)</div></div>
-          </div>
-          <div class="input-group">
-            <label>Resistance (R)</label>
-            <div class="input-wrap"><input type="number" id="val2" placeholder="e.g., 10"><div class="unit-addon">Ohms (Ω)</div></div>
-          </div>
-        `;
-      } else if (mode === 'i') {
-        html = `
-          <div class="input-group">
-            <label>Voltage (V)</label>
-            <div class="input-wrap"><input type="number" id="val1" placeholder="e.g., 12"><div class="unit-addon">Volts (V)</div></div>
-          </div>
-          <div class="input-group">
-            <label>Resistance (R)</label>
-            <div class="input-wrap"><input type="number" id="val2" placeholder="e.g., 4"><div class="unit-addon">Ohms (Ω)</div></div>
-          </div>
-        `;
-      } else if (mode === 'r') {
-        html = `
-          <div class="input-group">
-            <label>Voltage (V)</label>
-            <div class="input-wrap"><input type="number" id="val1" placeholder="e.g., 220"><div class="unit-addon">Volts (V)</div></div>
-          </div>
-          <div class="input-group">
-            <label>Current (I)</label>
-            <div class="input-wrap"><input type="number" id="val2" placeholder="e.g., 10"><div class="unit-addon">Amps (A)</div></div>
-          </div>
-        `;
-      }
-      grid.innerHTML = html;
-      document.getElementById('resultBox').classList.remove('active');
-    }
-
-    function calculateOhms() {
-      const mode = document.getElementById('solveFor').value;
-      const v1 = parseFloat(document.getElementById('val1').value);
-      const v2 = parseFloat(document.getElementById('val2').value);
-
-      if (isNaN(v1) || isNaN(v2)) {
-        alert("Please enter valid numeric values in both fields.");
-        return;
-      }
-      
-      let resValue = 0;
-      let resUnit = '';
-      let resLabel = '';
-      let power = 0;
-
-      if (mode === 'v') {
-        // Find Voltage: V = I * R
-        resValue = v1 * v2;
-        resUnit = 'Volts (V)';
-        resLabel = 'Voltage (V)';
-        power = resValue * v1; // P = V * I
-      } else if (mode === 'i') {
-        // Find Current: I = V / R
-        if(v2 === 0) { alert("Resistance cannot be zero."); return; }
-        resValue = v1 / v2;
-        resUnit = 'Amperes (A)';
-        resLabel = 'Current (I)';
-        power = v1 * resValue;
-      } else if (mode === 'r') {
-        // Find Resistance: R = V / I
-        if(v2 === 0) { alert("Current cannot be zero."); return; }
-        resValue = v1 / v2;
-        resUnit = 'Ohms (Ω)';
-        resLabel = 'Resistance (R)';
-        power = v1 * v2;
-      }
-
-      document.getElementById('resTitle').innerText = resLabel;
-      document.getElementById('resVal').innerText = `${resValue.toFixed(2)} ${resUnit}`;
-      document.getElementById('resPower').innerText = `Power (P): ${power.toFixed(2)} Watts (W)`;
-      
-      document.getElementById('resultBox').classList.add('active');
-    }
-
-    // Initialize UI on load
-    updateUI();
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Demystifying Circuits: The Power of Ohm's Law</h2>
     <p>In the vast realm of physics and electrical engineering, few principles are as fundamental and universally applied as Ohm's Law. Named after the brilliant German physicist Georg Simon Ohm, who published his findings in 1827, this law provides the mathematical relationship between voltage, current, and resistance in an electrical circuit. Whether you are a hobbyist building a simple LED circuit on a breadboard or an electrical engineer designing complex power grids, understanding this relationship is absolutely essential. The MathHub Pro Ohm's Law Calculator simplifies this critical physics equation, allowing you to instantly compute the missing variable and calculate total power output simultaneously.</p>
     
@@ -268,46 +196,161 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>Furthermore, students must be aware of "Non-Ohmic" conductors. While standard copper wires and carbon resistors obey Ohm's Law, components like diodes, transistors, and incandescent light bulbs (where the filament temperature drastically changes) do not maintain a linear V-I relationship. By utilizing our calculator during homework and revision, students can quickly verify their manual arithmetic, ensuring they don't lose precious marks on basic calculation errors during high-pressure examinations like the JEE Main and NEET.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="physics.html">Ohm's Law</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="binary.html">Binary Logic</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('physics');
+
+(function(){
+  let solve = 'V';
+  const i1 = document.getElementById('ohmIn1'), r1 = document.getElementById('ohmRng1');
+  const i2 = document.getElementById('ohmIn2'), r2 = document.getElementById('ohmRng2');
+  const l1 = document.getElementById('ohmLbl1'), l2 = document.getElementById('ohmLbl2');
+
+  function setLabels() {
+    if (solve === 'V') {
+      l1.textContent = 'Current I (Amps)'; l2.textContent = 'Resistance R (Ohms Ω)';
+      r1.min = 0.1; r1.max = 20; r1.step = 0.1; r2.min = 1; r2.max = 500; r2.step = 1;
+    } else if (solve === 'I') {
+      l1.textContent = 'Voltage V (Volts)'; l2.textContent = 'Resistance R (Ohms Ω)';
+      r1.min = 1; r1.max = 240; r1.step = 1; r2.min = 1; r2.max = 500; r2.step = 1;
+    } else {
+      l1.textContent = 'Voltage V (Volts)'; l2.textContent = 'Current I (Amps)';
+      r1.min = 1; r1.max = 240; r1.step = 1; r2.min = 0.05; r2.max = 20; r2.step = 0.05;
+    }
+  }
+
+  function calc() {
+    const a = Math.max(0.0001, parseFloat(i1.value) || 0.0001);
+    const b = Math.max(0.0001, parseFloat(i2.value) || 0.0001);
+    let V, I, R, fText;
+    if (solve === 'V') {
+      I = a; R = b; V = I * R;
+      document.getElementById('ohmBadge1').textContent = I + ' A';
+      document.getElementById('ohmBadge2').textContent = R + ' Ω';
+      fText = `V = I × R = ${I} × ${R} = ${V.toFixed(2)} V`;
+    } else if (solve === 'I') {
+      V = a; R = b; I = V / R;
+      document.getElementById('ohmBadge1').textContent = V + ' V';
+      document.getElementById('ohmBadge2').textContent = R + ' Ω';
+      fText = `I = V ÷ R = ${V} ÷ ${R} = ${I.toFixed(4)} A`;
+    } else {
+      V = a; I = b; R = V / I;
+      document.getElementById('ohmBadge1').textContent = V + ' V';
+      document.getElementById('ohmBadge2').textContent = I + ' A';
+      fText = `R = V ÷ I = ${V} ÷ ${I} = ${R.toFixed(2)} Ω`;
+    }
+    const P = V * I;
+    document.getElementById('resV').textContent = Number(V.toFixed(2)) + ' V';
+    document.getElementById('resI').textContent = Number(I.toFixed(4)) + ' A';
+    document.getElementById('resR').textContent = Number(R.toFixed(2)) + ' Ω';
+    document.getElementById('resP').textContent = Number(P.toFixed(2)) + ' W';
+    document.getElementById('ohmFormula').textContent = `${fText}   |   P = V × I = ${P.toFixed(2)} W`;
+
+    document.getElementById('circV').textContent = Number(V.toFixed(1)) + ' V';
+    document.getElementById('circR').textContent = Number(R.toFixed(1)) + ' Ω';
+    document.getElementById('circI').textContent = 'I = ' + Number(I.toFixed(2)) + ' A';
+    document.getElementById('circP').textContent = Number(P.toFixed(1)) + ' W';
+
+    const spd = Math.max(0.22, Math.min(3.5, 2.2 / Math.max(0.3, I)));
+    document.getElementById('circuitFlow').style.setProperty('--flow-spd', spd.toFixed(2) + 's');
+    const glow = Math.min(0.92, Math.max(0.08, P / 100));
+    document.getElementById('circGlow').setAttribute('opacity', glow.toFixed(2));
+  }
+
+  document.querySelectorAll('[data-solve]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      solve = btn.dataset.solve;
+      document.querySelectorAll('[data-solve]').forEach(b => b.classList.toggle('active', b === btn));
+      setLabels();
+      if (solve === 'V') { i1.value = r1.value = 2; i2.value = r2.value = 6; }
+      else if (solve === 'I') { i1.value = r1.value = 12; i2.value = r2.value = 6; }
+      else { i1.value = r1.value = 12; i2.value = r2.value = 2; }
+      calc();
+    });
+  });
+  document.querySelectorAll('[data-ohm]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [s, a, b] = btn.dataset.ohm.split(',');
+      solve = s;
+      document.querySelectorAll('[data-solve]').forEach(x => x.classList.toggle('active', x.dataset.solve === s));
+      setLabels();
+      i1.value = a; r1.value = a; i2.value = b; r2.value = b;
+      calc();
+    });
+  });
+  r1.addEventListener('input', () => { i1.value = r1.value; calc(); });
+  i1.addEventListener('input', () => { r1.value = i1.value; calc(); });
+  r2.addEventListener('input', () => { i2.value = r2.value; calc(); });
+  i2.addEventListener('input', () => { r2.value = i2.value; calc(); });
+
+  window.calculateOhms = calc;
+  setLabels(); calc();
+})();
+
+</script>
 </body>
 </html>

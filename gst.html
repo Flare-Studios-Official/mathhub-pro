@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-finance">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -39,182 +42,182 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--gray-50:#f9fafb;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+.gst-bar-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:.78rem;color:var(--text-600)}
+.gst-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:800px;position:relative;z-index:10;}
-
-/* TOOL UI */
-.calc-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-bottom:1.5rem;}
-.input-group label{display:block;font-weight:600;margin-bottom:0.5rem;color:var(--gray-700);}
-.input-group input[type="number"], .input-group select{width:100%;padding:0.8rem 1rem;border:1.5px solid var(--gray-300);border-radius:8px;font-size:1rem;font-family:'Inter',sans-serif;}
-.input-group input:focus, .input-group select:focus{outline:none;border-color:var(--blue);}
-.radio-group{display:flex;gap:1.5rem;margin-top:0.5rem;}
-.radio-group label{font-weight:500;display:flex;align-items:center;gap:0.4rem;cursor:pointer;}
-.btn-calc{background:var(--blue);color:var(--white);border:none;padding:1rem;width:100%;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:.2s;}
-.btn-calc:hover{background:var(--blue-dark);}
-
-/* RESULT UI */
-.result-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:1.5rem;margin-top:2rem;display:none;}
-.result-box.active{display:block;}
-.result-row{display:flex;justify-content:space-between;padding:0.8rem 0;border-bottom:1px solid var(--gray-200);}
-.result-row:last-child{border-bottom:none;font-weight:700;font-size:1.2rem;color:var(--blue-dark);margin-top:0.5rem;padding-top:1rem;}
-.result-label{color:var(--gray-600);font-weight:500;}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:2.5rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.8;margin-bottom:1rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;}}
 </style>
 </head>
-<body>
+<body class="theme-finance">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="ncert.html">NCERT Hub</a>
-      <a href="gst.html">GST Calculator</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>GST Calculator India</h1>
-  <p>Accurately calculate Inclusive and Exclusive Goods & Services Tax.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>₹</span><span>%</span><span>+</span><span>GST</span><span>=</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Finance</span>
+      <span>/</span>
+      <span>GST Calculator India</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-receipt"></i></span> GST Calculator India</h1>
+    <p>Instant inclusive & exclusive GST with live CGST, SGST, IGST breakdown and visual tax composition.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="calc-grid">
-      <div class="input-group">
-        <label for="amount">Enter Amount (₹)</label>
-        <input type="number" id="amount" placeholder="e.g., 10000" min="0" step="0.01">
-      </div>
-      
-      <div class="input-group">
-        <label>GST Rate (%)</label>
-        <select id="rate">
-          <option value="3">3% (Gold & Jewelry)</option>
-          <option value="5">5% (Essential Goods)</option>
-          <option value="12">12% (Standard Rate 1)</option>
-          <option value="18" selected>18% (Standard Rate 2)</option>
-          <option value="28">28% (Luxury Goods)</option>
-        </select>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="GST Calculator India interactive workspace">
+
+    <div class="mh-tabs" role="tablist" aria-label="GST Calculation Mode">
+      <button type="button" class="mh-tab active" data-mode="exclusive" aria-pressed="true"><i class="fas fa-plus-circle"></i> Exclusive (Add GST)</button>
+      <button type="button" class="mh-tab" data-mode="inclusive" aria-pressed="false"><i class="fas fa-minus-circle"></i> Inclusive (Remove GST)</button>
+    </div>
+
+    <div class="mh-grid-2">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="mh-field">
+          <div class="mh-label-row">
+            <label class="mh-label" for="amount" id="amountLabel">Base Amount (₹)</label>
+            <span class="mh-value-badge" id="amountBadge">₹1,000</span>
+          </div>
+          <input type="number" id="amount" class="mh-input" min="0" step="0.01" value="1000" inputmode="decimal">
+          <div class="mh-chips" aria-label="Quick amount presets">
+            <button type="button" class="mh-chip amt-preset" data-amt="500">₹500</button>
+            <button type="button" class="mh-chip amt-preset" data-amt="1000">₹1,000</button>
+            <button type="button" class="mh-chip amt-preset" data-amt="5000">₹5,000</button>
+            <button type="button" class="mh-chip amt-preset" data-amt="10000">₹10,000</button>
+            <button type="button" class="mh-chip amt-preset" data-amt="50000">₹50,000</button>
+          </div>
+        </div>
+
+        <div class="mh-field">
+          <div class="mh-label-row">
+            <label class="mh-label" for="rate">GST Tax Slab (%)</label>
+            <span class="mh-value-badge" id="rateBadge">18%</span>
+          </div>
+          <div class="mh-chips" id="rateChips" role="group" aria-label="GST rate presets">
+            <button type="button" class="mh-chip" data-rate="0">0%</button>
+            <button type="button" class="mh-chip" data-rate="3">3% Gold</button>
+            <button type="button" class="mh-chip" data-rate="5">5%</button>
+            <button type="button" class="mh-chip" data-rate="12">12%</button>
+            <button type="button" class="mh-chip active" data-rate="18">18%</button>
+            <button type="button" class="mh-chip" data-rate="28">28%</button>
+          </div>
+          <select id="rate" class="mh-select" aria-label="GST rate dropdown">
+            <option value="0">0% (Exempt / Essential Food)</option>
+            <option value="3">3% (Gold &amp; Jewelry)</option>
+            <option value="5">5% (Essential Goods)</option>
+            <option value="12">12% (Standard Rate 1)</option>
+            <option value="18" selected>18% (Standard Rate 2)</option>
+            <option value="28">28% (Luxury Goods)</option>
+          </select>
+        </div>
+
+        <div class="mh-field">
+          <span class="mh-label">Supply Type</span>
+          <div class="mh-chips" id="supplyChips">
+            <button type="button" class="mh-chip active" data-supply="intra">Intra-State (CGST + SGST)</button>
+            <button type="button" class="mh-chip" data-supply="inter">Inter-State (IGST)</button>
+          </div>
+        </div>
+
+        <div class="mh-btn-row">
+          <button type="button" class="mh-btn mh-btn-primary" id="copyGstBtn"><i class="fas fa-copy"></i> Copy Summary</button>
+          <button type="button" class="mh-btn mh-btn-ghost" id="resetGstBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+        </div>
       </div>
 
-      <div class="input-group">
-        <label>Calculation Type</label>
-        <div class="radio-group">
-          <label><input type="radio" name="gstType" value="exclusive" checked> Add GST (Exclusive)</label>
-          <label><input type="radio" name="gstType" value="inclusive"> Remove GST (Inclusive)</label>
+      <div class="mh-result-panel" id="resultBox">
+        <div class="mh-stat-lbl" id="mainResultLabel">Final Total (Incl. GST)</div>
+        <div class="mh-big-num" id="resTotal">₹1,180.00</div>
+        <div class="mh-divider" style="margin:12px 0"></div>
+
+        <div class="mh-grid-2" style="gap:10px">
+          <div class="mh-stat-tile">
+            <div class="mh-stat-lbl">Base / Net Amount</div>
+            <div class="mh-stat-val" id="resNet">₹1,000.00</div>
+          </div>
+          <div class="mh-stat-tile">
+            <div class="mh-stat-lbl">Total GST</div>
+            <div class="mh-stat-val" id="resGst">₹180.00</div>
+          </div>
+        </div>
+
+        <div class="mh-grid-2" id="splitRow" style="gap:10px;margin-top:10px">
+          <div class="mh-stat-tile">
+            <div class="mh-stat-lbl" id="cgstLabel">CGST (9%)</div>
+            <div class="mh-stat-val" id="resCgst">₹90.00</div>
+          </div>
+          <div class="mh-stat-tile">
+            <div class="mh-stat-lbl" id="sgstLabel">SGST (9%)</div>
+            <div class="mh-stat-val" id="resSgst">₹90.00</div>
+          </div>
+        </div>
+
+        <div id="igstRow" class="mh-stat-tile" style="margin-top:10px;display:none">
+          <div class="mh-stat-lbl" id="igstLabel">IGST (18%)</div>
+          <div class="mh-stat-val" id="resIgst">₹180.00</div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="mh-label-row" style="margin-bottom:6px">
+            <span class="mh-stat-lbl" style="margin:0">Price Composition</span>
+            <span id="compositionPct" style="font-size:.74rem;font-weight:600;color:var(--text-600)">84.7% Base · 15.3% Tax</span>
+          </div>
+          <div class="mh-bar-track">
+            <div class="mh-bar-seg" id="barBase" style="width:84.7%;background:#059669"></div>
+            <div class="mh-bar-seg" id="barTax1" style="width:7.65%;background:#f59e0b"></div>
+            <div class="mh-bar-seg" id="barTax2" style="width:7.65%;background:#2563eb"></div>
+          </div>
+          <div class="gst-bar-legend" id="gstLegend">
+            <span><i class="gst-dot" style="background:#059669"></i>Base</span>
+            <span><i class="gst-dot" style="background:#f59e0b"></i>CGST</span>
+            <span><i class="gst-dot" style="background:#2563eb"></i>SGST</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <button class="btn-calc" onclick="calculateGST()">Calculate GST</button>
-
-    <div class="result-box" id="resultBox">
-      <div class="result-row">
-        <span class="result-label">Net Amount (Excluding GST)</span>
-        <span id="resNet">₹0.00</span>
-      </div>
-      <div class="result-row">
-        <span class="result-label">CGST (<span id="resCgstRate">9%</span>)</span>
-        <span id="resCgst">₹0.00</span>
-      </div>
-      <div class="result-row">
-        <span class="result-label">SGST (<span id="resSgstRate">9%</span>)</span>
-        <span id="resSgst">₹0.00</span>
-      </div>
-      <div class="result-row">
-        <span class="result-label">Total GST Amount</span>
-        <span id="resTotalGst">₹0.00</span>
-      </div>
-      <div class="result-row">
-        <span class="result-label" style="color:var(--gray-900)">Total Amount (Including GST)</span>
-        <span id="resGross">₹0.00</span>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function calculateGST() {
-      const amount = parseFloat(document.getElementById('amount').value);
-      const rate = parseFloat(document.getElementById('rate').value);
-      const type = document.querySelector('input[name="gstType"]:checked').value;
-      
-      if(isNaN(amount) || amount <= 0) {
-        alert("Please enter a valid positive amount.");
-        return;
-      }
-
-      let net, totalGst, gross;
-
-      if (type === 'exclusive') {
-        net = amount;
-        totalGst = (amount * rate) / 100;
-        gross = net + totalGst;
-      } else {
-        gross = amount;
-        totalGst = amount - [amount * (100 / (100 + rate))];
-        net = gross - totalGst;
-      }
-
-      const halfGst = totalGst / 2;
-      const halfRate = rate / 2;
-
-      document.getElementById('resNet').innerText = '₹' + net.toFixed(2);
-      document.getElementById('resTotalGst').innerText = '₹' + totalGst.toFixed(2);
-      document.getElementById('resCgst').innerText = '₹' + halfGst.toFixed(2);
-      document.getElementById('resSgst').innerText = '₹' + halfGst.toFixed(2);
-      document.getElementById('resGross').innerText = '₹' + gross.toFixed(2);
-      
-      document.getElementById('resCgstRate').innerText = halfRate + '%';
-      document.getElementById('resSgstRate').innerText = halfRate + '%';
-
-      document.getElementById('resultBox').classList.add('active');
-    }
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Understanding the GST Calculator: Your Complete Guide to Indian Taxes</h2>
     <p>The Goods and Services Tax (GST) is a comprehensive, multi-stage, destination-based indirect tax that is levied on every value addition in India. Replaced a complex web of previous taxes, GST has unified the Indian market. However, calculating the exact amount of tax owed, whether you are a business owner issuing an invoice or a consumer verifying a bill, can be confusing. The MathHub Pro GST Calculator is designed to make this process instant, accurate, and completely transparent.</p>
     
@@ -242,46 +245,196 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>The GST Council regularly reviews and updates the tax slabs. As of <span class="current-year">2026</span>, the primary slabs remain structured to tax essential items at lower rates and luxury items at higher rates. The 5% slab covers essential goods like sugar, spices, and tea. The 12% and 18% standard slabs cover the vast majority of goods and services, including computers, electronics, and professional services. The 28% slab is reserved for luxury items, automobiles, and aerated drinks. Additionally, a special 3% rate applies to gold and jewelry. Our calculator features a convenient dropdown menu allowing you to instantly switch between these official slabs without memorizing the rates.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="gst.html">GST Calculator</a></li>
-        <li><a href="age.html">Age Calculator</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('gst');
+
+(function(){
+  let mode = 'exclusive';
+  let supply = 'intra';
+  const amountEl = document.getElementById('amount');
+  const rateEl = document.getElementById('rate');
+  const fmt = (n) => '₹' + n.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+  function calculateGST(animate) {
+    const raw = Math.max(0, parseFloat(amountEl.value) || 0);
+    const rate = parseFloat(rateEl.value) || 0;
+    document.getElementById('amountBadge').textContent = '₹' + raw.toLocaleString('en-IN', {maximumFractionDigits: 2});
+    document.getElementById('rateBadge').textContent = rate + '%';
+
+    let net = 0, gst = 0, total = 0;
+    if (mode === 'exclusive') {
+      net = raw;
+      gst = net * (rate / 100);
+      total = net + gst;
+      document.getElementById('amountLabel').textContent = 'Base Amount (₹)';
+      document.getElementById('mainResultLabel').textContent = 'Final Total (Incl. GST)';
+    } else {
+      total = raw;
+      net = rate === 0 ? total : total / (1 + rate / 100);
+      gst = total - net;
+      document.getElementById('amountLabel').textContent = 'Total Amount Incl. GST (₹)';
+      document.getElementById('mainResultLabel').textContent = 'Pre-Tax Base Amount';
+    }
+
+    const half = rate / 2;
+    const totEl = document.getElementById('resTotal');
+    totEl.textContent = fmt(mode === 'exclusive' ? total : net);
+    document.getElementById('resNet').textContent = fmt(net);
+    document.getElementById('resGst').textContent = fmt(gst);
+    document.getElementById('cgstLabel').textContent = 'CGST (' + half + '%)';
+    document.getElementById('sgstLabel').textContent = 'SGST (' + half + '%)';
+    document.getElementById('resCgst').textContent = fmt(gst / 2);
+    document.getElementById('resSgst').textContent = fmt(gst / 2);
+    document.getElementById('igstLabel').textContent = 'IGST (' + rate + '%)';
+    document.getElementById('resIgst').textContent = fmt(gst);
+
+    const isIntra = supply === 'intra';
+    document.getElementById('splitRow').style.display = isIntra ? 'grid' : 'none';
+    document.getElementById('igstRow').style.display = isIntra ? 'none' : 'block';
+
+    const basePct = total > 0 ? (net / total) * 100 : 100;
+    const taxPct = total > 0 ? (gst / total) * 100 : 0;
+    document.getElementById('barBase').style.width = basePct.toFixed(2) + '%';
+    if (isIntra) {
+      document.getElementById('barTax1').style.width = (taxPct / 2).toFixed(2) + '%';
+      document.getElementById('barTax2').style.width = (taxPct / 2).toFixed(2) + '%';
+      document.getElementById('gstLegend').innerHTML = '<span><i class="gst-dot" style="background:#059669"></i>Base</span><span><i class="gst-dot" style="background:#f59e0b"></i>CGST</span><span><i class="gst-dot" style="background:#2563eb"></i>SGST</span>';
+    } else {
+      document.getElementById('barTax1').style.width = taxPct.toFixed(2) + '%';
+      document.getElementById('barTax2').style.width = '0%';
+      document.getElementById('gstLegend').innerHTML = '<span><i class="gst-dot" style="background:#059669"></i>Base</span><span><i class="gst-dot" style="background:#f59e0b"></i>IGST</span>';
+    }
+    document.getElementById('compositionPct').textContent = basePct.toFixed(1) + '% Base · ' + taxPct.toFixed(1) + '% Tax';
+    if (animate) MathHub.popEl(totEl);
+  }
+
+  document.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      mode = btn.dataset.mode;
+      document.querySelectorAll('[data-mode]').forEach(b => {
+        const a = b === btn;
+        b.classList.toggle('active', a);
+        b.setAttribute('aria-pressed', a);
+      });
+      calculateGST(true);
+    });
+  });
+
+  document.querySelectorAll('[data-rate]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      rateEl.value = btn.dataset.rate;
+      document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('active', b === btn));
+      calculateGST(true);
+    });
+  });
+
+  rateEl.addEventListener('change', () => {
+    document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('active', b.dataset.rate === rateEl.value));
+    calculateGST(true);
+  });
+
+  document.querySelectorAll('[data-supply]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      supply = btn.dataset.supply;
+      document.querySelectorAll('[data-supply]').forEach(b => b.classList.toggle('active', b === btn));
+      calculateGST(true);
+    });
+  });
+
+  document.querySelectorAll('.amt-preset').forEach(btn => {
+    btn.addEventListener('click', () => { amountEl.value = btn.dataset.amt; calculateGST(true); });
+  });
+
+  amountEl.addEventListener('input', () => calculateGST(false));
+
+  document.getElementById('copyGstBtn').addEventListener('click', () => {
+    const txt = `GST Summary (${mode}, ${rateEl.value}% ${supply === 'intra' ? 'CGST+SGST' : 'IGST'})
+Base: ${document.getElementById('resNet').textContent}
+Total GST: ${document.getElementById('resGst').textContent}
+Final Total: ${document.getElementById('resTotal').textContent}`;
+    MathHub.copyText(txt, 'GST breakdown copied!');
+  });
+
+  document.getElementById('resetGstBtn').addEventListener('click', () => {
+    amountEl.value = '1000';
+    rateEl.value = '18';
+    mode = 'exclusive';
+    supply = 'intra';
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === 'exclusive'));
+    document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('active', b.dataset.rate === '18'));
+    document.querySelectorAll('[data-supply]').forEach(b => b.classList.toggle('active', b.dataset.supply === 'intra'));
+    calculateGST(true);
+  });
+
+  window.calculateGST = calculateGST;
+  calculateGST(false);
+})();
+
+</script>
 </body>
 </html>

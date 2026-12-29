@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-finance">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -39,180 +42,135 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--green:#059669;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
-
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* TOOL UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:750px;position:relative;z-index:10;}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
-.input-group label{display:block;font-weight:600;margin-bottom:0.5rem;color:var(--gray-700);font-size:0.95rem;}
-.input-wrap{display:flex;align-items:stretch;border:1.5px solid var(--gray-300);border-radius:8px;overflow:hidden;transition:.2s;}
-.input-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-light);}
-.input-wrap input{flex:1;padding:1rem;border:none;font-size:1.1rem;font-family:'Inter',sans-serif;}
-.input-wrap input:focus{outline:none;}
-.unit-addon{background:var(--gray-100);padding:1rem 1.2rem;font-weight:700;color:var(--gray-600);border-left:1px solid var(--gray-300);}
-
-select.form-select{width:100%;padding:1rem;border:1.5px solid var(--gray-300);border-radius:8px;font-size:1rem;font-family:'Inter',sans-serif;font-weight:600;color:var(--gray-800);background:var(--white);cursor:pointer;}
-select.form-select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-light);}
-
-.btn-calc{background:var(--blue);color:var(--white);border:none;padding:1.2rem;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;margin-top:1.5rem;width:100%;transition:.2s;}
-.btn-calc:hover{background:var(--blue-dark);}
-
-/* RESULT UI */
-.result-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:2rem;margin-top:2rem;display:none;}
-.result-box.active{display:block;}
-.res-card-grid{display:grid;grid-template-columns:1fr;gap:1rem;}
-.res-card{background:var(--white);border:1px solid var(--gray-200);padding:1.5rem;border-radius:8px;display:flex;justify-content:space-between;align-items:center;}
-.res-card.highlight{border-color:var(--green);background:var(--green-light);border-width:2px;}
-.res-lbl{font-size:0.95rem;font-weight:600;color:var(--gray-600);text-transform:uppercase;letter-spacing:1px;}
-.res-val{font-size:1.5rem;font-weight:800;color:var(--gray-900);font-family:'Poppins',sans-serif;}
-.highlight .res-lbl, .highlight .res-val{color:var(--green);}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .calc-grid{grid-template-columns:1fr;} .res-card{flex-direction:column; align-items:flex-start; gap:0.5rem;}}
 </style>
 </head>
-<body>
+<body class="theme-finance">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="compound.html">Compound Interest</a>
-      <a href="cheat.html">Cheat Sheets</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Compound Interest Calculator</h1>
-  <p>Accurately project the power of exponential growth over time.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>₹</span><span>A=P</span><span>%</span><span>SIP</span><span>↗</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Finance</span>
+      <span>/</span>
+      <span>Compound Interest & SIP Calculator</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-chart-line"></i></span> Compound Interest & SIP Calculator</h1>
+    <p>Visualize lump-sum FD and monthly SIP wealth growth with interactive sliders, Rule of 72, and live charts.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="calc-grid">
-      <div class="input-group">
-        <label for="prin">Principal Amount</label>
-        <div class="input-wrap">
-          <input type="number" id="prin" placeholder="e.g., 10000" min="0">
-          <div class="unit-addon">₹</div>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Compound Interest & SIP Calculator interactive workspace">
+
+    <div class="mh-tabs" role="tablist" aria-label="Investment mode">
+      <button type="button" class="mh-tab active" data-cimode="lump"><i class="fas fa-coins"></i> Lump Sum (FD / CI)</button>
+      <button type="button" class="mh-tab" data-cimode="sip"><i class="fas fa-calendar-plus"></i> Monthly SIP</button>
+    </div>
+
+    <div class="mh-grid-2">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="prin" id="prinLbl">Principal Amount (₹)</label><span class="mh-value-badge" id="prinBadge">₹1,00,000</span></div>
+          <input type="range" id="prinRng" class="mh-slider" min="5000" max="1000000" step="5000" value="100000">
+          <input type="number" id="prin" class="mh-input" min="100" value="100000">
+        </div>
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="rate">Annual Interest Rate (%)</label><span class="mh-value-badge" id="rateBadge">10%</span></div>
+          <input type="range" id="rateRng" class="mh-slider" min="1" max="24" step="0.5" value="10">
+          <input type="number" id="rate" class="mh-input" min="0.1" max="50" step="0.1" value="10">
+        </div>
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="time">Time Period (Years)</label><span class="mh-value-badge" id="timeBadge">10 yrs</span></div>
+          <input type="range" id="timeRng" class="mh-slider" min="1" max="30" step="1" value="10">
+          <input type="number" id="time" class="mh-input" min="1" max="50" value="10">
+        </div>
+        <div class="mh-field" id="freqWrap">
+          <label class="mh-label" for="freq">Compounding Frequency</label>
+          <select id="freq" class="mh-select">
+            <option value="1" selected>Annually (1×/year)</option>
+            <option value="2">Semi-Annually (2×/year)</option>
+            <option value="4">Quarterly (4×/year)</option>
+            <option value="12">Monthly (12×/year)</option>
+            <option value="365">Daily (365×/year)</option>
+          </select>
+        </div>
+        <div class="mh-chips">
+          <button type="button" class="mh-chip" data-cip="lump,100000,7,5">FD ₹1L @ 7% / 5y</button>
+          <button type="button" class="mh-chip" data-cip="lump,100000,12,10">₹1L @ 12% / 10y</button>
+          <button type="button" class="mh-chip" data-cip="sip,5000,12,10">SIP ₹5k @ 12% / 10y</button>
+          <button type="button" class="mh-chip" data-cip="sip,10000,12,15">SIP ₹10k @ 12% / 15y</button>
         </div>
       </div>
-      <div class="input-group">
-        <label for="rate">Annual Interest Rate</label>
-        <div class="input-wrap">
-          <input type="number" id="rate" placeholder="e.g., 5" min="0" step="0.1">
-          <div class="unit-addon">%</div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="mh-result-panel">
+          <div class="mh-stat-lbl">Estimated Maturity Value</div>
+          <div class="mh-big-num" id="ciTotal">₹2,59,374</div>
+          <div class="mh-grid-2" style="margin-top:10px;gap:8px">
+            <div class="mh-stat-tile"><div class="mh-stat-lbl">Total Invested</div><div class="mh-stat-val" id="ciInv">₹1,00,000</div></div>
+            <div class="mh-stat-tile"><div class="mh-stat-lbl">Wealth Gained</div><div class="mh-stat-val" style="color:#059669" id="ciGain">₹1,59,374</div></div>
+          </div>
+          <div class="mh-bar-track" style="margin:12px 0 5px">
+            <div class="mh-bar-seg" id="ciBarP" style="width:40%;background:#1d4ed8"></div>
+            <div class="mh-bar-seg" id="ciBarI" style="width:60%;background:#059669"></div>
+          </div>
+          <div id="ciRule72" style="font-size:.8rem;color:var(--text-600)">Rule of 72: Money doubles in ~7.2 years at 10%.</div>
         </div>
-      </div>
-      <div class="input-group">
-        <label for="time">Time Period</label>
-        <div class="input-wrap">
-          <input type="number" id="time" placeholder="e.g., 10" min="0" step="1">
-          <div class="unit-addon">Years</div>
+
+        <div class="mh-visual-box">
+          <div class="mh-stat-lbl" style="margin-bottom:6px">Year-by-Year Growth Chart</div>
+          <svg id="ciChart" viewBox="0 0 360 190" width="360" height="190" aria-label="Compound growth bar chart"></svg>
+          <div style="display:flex;gap:14px;margin-top:6px;font-size:.74rem;font-weight:600;color:var(--text-600)">
+            <span style="color:#1d4ed8">■ Invested</span>
+            <span style="color:#059669">■ Compound Interest</span>
+          </div>
         </div>
-      </div>
-      <div class="input-group">
-        <label for="freq">Compounding Frequency</label>
-        <select id="freq" class="form-select">
-          <option value="1">Annually (1/year)</option>
-          <option value="2">Semi-Annually (2/year)</option>
-          <option value="4">Quarterly (4/year)</option>
-          <option value="12">Monthly (12/year)</option>
-          <option value="365">Daily (365/year)</option>
-        </select>
       </div>
     </div>
 
-    <button class="btn-calc" onclick="calculateCI()">Calculate Wealth Growth</button>
-
-    <div class="result-box" id="resultBox">
-      <div class="res-card-grid">
-        <div class="res-card">
-          <div class="res-lbl">Initial Principal</div>
-          <div class="res-val" id="resPrin">₹0</div>
-        </div>
-        <div class="res-card">
-          <div class="res-lbl">Total Interest Earned</div>
-          <div class="res-val" id="resInt">₹0</div>
-        </div>
-        <div class="res-card highlight">
-          <div class="res-lbl">Total Maturity Amount</div>
-          <div class="res-val" id="resTotal">₹0</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function calculateCI() {
-      const p = parseFloat(document.getElementById('prin').value);
-      const r = parseFloat(document.getElementById('rate').value) / 100;
-      const t = parseFloat(document.getElementById('time').value);
-      const n = parseFloat(document.getElementById('freq').value);
-
-      if (isNaN(p) || isNaN(r) || isNaN(t)) {
-        alert("Please fill in all numeric fields correctly.");
-        return;
-      }
-
-      // Formula: A = P(1 + r/n)^(nt)
-      const amount = p * Math.pow(1 + (r / n), n * t);
-      const interest = amount - p;
-
-      // Formatting currency
-      const formatCurrency = (num) => '₹' + num.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
-
-      document.getElementById('resPrin').innerText = formatCurrency(p);
-      document.getElementById('resInt').innerText = formatCurrency(interest);
-      document.getElementById('resTotal').innerText = formatCurrency(amount);
-
-      document.getElementById('resultBox').classList.add('active');
-    }
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>The Magic of Compound Interest: A Complete Guide for Students and Investors</h2>
     <p>Albert Einstein is frequently (though perhaps apocryphally) quoted as saying, "Compound interest is the eighth wonder of the world. He who understands it, earns it... he who doesn't, pays it." Whether the quote is mathematically accurate or a historical myth, the sentiment rings incredibly true. Compound interest is the mathematical force responsible for exponential wealth generation. The MathHub Pro Compound Interest Calculator gives you the power to instantly project how money grows over time, factoring in complex compounding frequencies that manual arithmetic makes cumbersome.</p>
     
@@ -240,46 +198,166 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>Whether you are an 8th-grade student at a rigorous institution like Carmel Convent High School checking your homework, or a young adult looking to project the future value of a Fixed Deposit (FD) or Mutual Fund, accuracy is non-negotiable. Raising a fraction to the power of 24 or 36 manually is highly prone to arithmetic errors. The MathHub Pro calculator processes these intensive exponents in milliseconds, outputting your precise total interest and maturity amount formatted in standard Indian Rupees (INR).</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="compound.html">Compound Interest</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="gst.html">GST Calculator</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="cheat.html">Cheat Sheets</a></li>
-        <li><a href="ncert.html">NCERT Hub</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('compound');
+
+(function(){
+  let mode = 'lump';
+  const pEl = document.getElementById('prin'), pR = document.getElementById('prinRng');
+  const rEl = document.getElementById('rate'), rR = document.getElementById('rateRng');
+  const tEl = document.getElementById('time'), tR = document.getElementById('timeRng');
+  const fEl = document.getElementById('freq');
+  const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  function calc() {
+    const P = Math.max(0, parseFloat(pEl.value) || 0);
+    const r = Math.max(0, parseFloat(rEl.value) || 0) / 100;
+    const t = Math.max(1, Math.min(50, Math.round(parseFloat(tEl.value) || 1)));
+    const n = parseInt(fEl.value, 10) || 1;
+    document.getElementById('prinBadge').textContent = fmt(P);
+    document.getElementById('rateBadge').textContent = (r*100).toFixed(1).replace(/\.0$/,'') + '%';
+    document.getElementById('timeBadge').textContent = t + (t===1?' yr':' yrs');
+    document.getElementById('freqWrap').style.display = mode === 'lump' ? 'flex' : 'none';
+    document.getElementById('prinLbl').textContent = mode === 'lump' ? 'Principal Amount (₹)' : 'Monthly SIP Amount (₹)';
+
+    const series = [];
+    for (let yr = 1; yr <= t; yr++) {
+      let inv, tot;
+      if (mode === 'lump') {
+        inv = P;
+        tot = P * Math.pow(1 + r / n, n * yr);
+      } else {
+        const i = r / 12, m = yr * 12;
+        inv = P * m;
+        tot = i === 0 ? inv : P * ((Math.pow(1 + i, m) - 1) / i) * (1 + i);
+      }
+      series.push({ yr, inv, tot, gain: Math.max(0, tot - inv) });
+    }
+    const last = series[series.length - 1];
+    document.getElementById('ciTotal').textContent = fmt(last.tot);
+    document.getElementById('ciInv').textContent = fmt(last.inv);
+    document.getElementById('ciGain').textContent = fmt(last.gain);
+    const pPct = last.tot > 0 ? (last.inv / last.tot) * 100 : 100;
+    document.getElementById('ciBarP').style.width = pPct.toFixed(1) + '%';
+    document.getElementById('ciBarI').style.width = (100 - pPct).toFixed(1) + '%';
+    document.getElementById('ciRule72').textContent = r > 0 ? `Rule of 72: Doubles in ~${(72/(r*100)).toFixed(1)} years at ${(r*100).toFixed(1)}% p.a.` : 'Enter a positive interest rate.';
+
+    // Render SVG stacked bars
+    const svg = document.getElementById('ciChart'), W = 360, H = 190;
+    const maxVal = Math.max(1, last.tot);
+    const padL = 10, padR = 10, padT = 12, padB = 24;
+    const cw = W - padL - padR, ch = H - padT - padB;
+    const gap = series.length > 18 ? 1.5 : 3;
+    const bw = Math.max(3, (cw / series.length) - gap);
+    let bars = '';
+    series.forEach((d, idx) => {
+      const x = padL + idx * (cw / series.length);
+      const hTot = (d.tot / maxVal) * ch;
+      const hInv = (d.inv / maxVal) * ch;
+      bars += `<rect x="${x.toFixed(1)}" y="${(padT + ch - hInv).toFixed(1)}" width="${bw.toFixed(1)}" height="${hInv.toFixed(1)}" fill="#1d4ed8" rx="2"/>`;
+      bars += `<rect x="${x.toFixed(1)}" y="${(padT + ch - hTot).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, hTot - hInv).toFixed(1)}" fill="#059669" rx="2"/>`;
+      if (idx === 0 || idx === series.length - 1 || (series.length >= 8 && (idx + 1) === Math.ceil(series.length / 2))) {
+        bars += `<text x="${(x + bw/2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#64748b">Y${d.yr}</text>`;
+      }
+    });
+    svg.innerHTML = `<rect width="${W}" height="${H}" rx="12" fill="#f8fafc"/>` + bars;
+  }
+
+  function syncMode(m) {
+    mode = m;
+    document.querySelectorAll('[data-cimode]').forEach(b => b.classList.toggle('active', b.dataset.cimode === m));
+    if (m === 'sip') { pR.min = 500; pR.max = 100000; pR.step = 500; }
+    else { pR.min = 5000; pR.max = 1000000; pR.step = 5000; }
+  }
+
+  document.querySelectorAll('[data-cimode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      syncMode(btn.dataset.cimode);
+      if (mode === 'sip') { pEl.value = pR.value = 5000; } else { pEl.value = pR.value = 100000; }
+      calc();
+    });
+  });
+  document.querySelectorAll('[data-cip]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [m, p, r, t] = btn.dataset.cip.split(',');
+      syncMode(m); pEl.value = pR.value = p; rEl.value = rR.value = r; tEl.value = tR.value = t; calc();
+    });
+  });
+  [[pEl,pR],[rEl,rR],[tEl,tR]].forEach(([n,r]) => {
+    r.addEventListener('input', () => { n.value = r.value; calc(); });
+    n.addEventListener('input', () => { r.value = n.value; calc(); });
+  });
+  fEl.addEventListener('change', calc);
+
+  window.calculateCI = calc;
+  calc();
+})();
+
+</script>
 </body>
 </html>

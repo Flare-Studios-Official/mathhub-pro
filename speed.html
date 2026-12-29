@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-science">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -39,291 +42,124 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+.road-track{position:relative;height:66px;border-radius:14px;background:linear-gradient(180deg,#e0e7ff 0%,#e0e7ff 52%,#334155 52%,#1e293b 100%);overflow:hidden;border:1px solid var(--border)}
+.road-dash{position:absolute;left:0;right:0;top:76%;height:3px;background:repeating-linear-gradient(90deg,#f8fafc 0 18px,transparent 18px 34px)}
+@keyframes driveAcross{from{left:-48px}to{left:calc(100% + 12px)}}
+.runner-dot{position:absolute;top:24%;font-size:1.55rem;color:#4f46e5;animation:driveAcross var(--drv-spd,4s) linear infinite}
+.runner-dot.paused{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.runner-dot{animation:none;left:45%}}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* TOOL UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:750px;position:relative;z-index:10;}
-.solve-selector{margin-bottom:2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border-bottom:2px solid var(--gray-200);padding-bottom:1.5rem;}
-.solve-selector label{font-weight:700;color:var(--gray-800);font-size:1.1rem;}
-.solve-selector select{flex:1;min-width:200px;padding:0.8rem;font-size:1rem;border:2px solid var(--blue);border-radius:8px;font-family:'Inter',sans-serif;font-weight:600;color:var(--blue-dark);cursor:pointer;}
-
-.calc-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;}
-.input-group label{display:block;font-weight:600;margin-bottom:0.5rem;color:var(--gray-700);font-size:0.95rem;}
-.input-wrap{display:flex;align-items:stretch;border:1.5px solid var(--gray-300);border-radius:8px;overflow:hidden;transition:.2s;}
-.input-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-light);}
-.input-wrap input{flex:1;padding:1rem;border:none;font-size:1.1rem;font-family:'Inter',sans-serif;}
-.input-wrap input:focus{outline:none;}
-.unit-select{background:var(--gray-50);border:none;border-left:1px solid var(--gray-300);padding:0 1rem;font-weight:600;color:var(--gray-700);cursor:pointer;}
-.unit-select:focus{outline:none;}
-
-.btn-calc{background:var(--blue);color:var(--white);border:none;padding:1.2rem;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;margin-top:1.5rem;width:100%;transition:.2s;}
-.btn-calc:hover{background:var(--blue-dark);}
-
-/* RESULT UI */
-.result-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:2rem;margin-top:2rem;display:none;text-align:center;}
-.result-box.active{display:block;}
-.res-title{font-size:1rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;}
-.res-value{font-size:2.5rem;font-weight:800;color:var(--blue-dark);font-family:'Poppins',sans-serif;}
-.res-sub{font-size:0.95rem;color:var(--gray-600);margin-top:0.5rem;font-weight:500;}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .solve-selector{flex-direction:column; align-items:stretch;}}
 </style>
 </head>
-<body>
+<body class="theme-science">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="speed.html">Speed Calc</a>
-      <a href="ncert.html">NCERT Hub</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Speed, Distance & Time Calculator</h1>
-  <p>Instantly solve kinematic equations with automatic unit conversions.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>v</span><span>d</span><span>t</span><span>km/h</span><span>m/s</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Science</span>
+      <span>/</span>
+      <span>Speed, Distance & Time Calculator</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></span> Speed, Distance & Time Calculator</h1>
+    <p>Solve kinematics instantly with automatic unit conversion and an animated live speed track.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="solve-selector">
-      <label for="solveFor">What do you want to calculate?</label>
-      <select id="solveFor" onchange="updateUI()">
-        <option value="s">Speed (v = d / t)</option>
-        <option value="d">Distance (d = v × t)</option>
-        <option value="t">Time (t = d / v)</option>
-      </select>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Speed, Distance & Time Calculator interactive workspace">
+
+    <div class="mh-tabs" role="tablist" aria-label="Solve for">
+      <button type="button" class="mh-tab active" data-ss="speed">Speed (v = d / t)</button>
+      <button type="button" class="mh-tab" data-ss="distance">Distance (d = v × t)</button>
+      <button type="button" class="mh-tab" data-ss="time">Time (t = d / v)</button>
     </div>
 
-    <div class="calc-grid" id="inputGrid">
+    <div class="mh-grid-2">
+      <div class="mh-field">
+        <label class="mh-label" for="spdIn1" id="spdLbl1">Distance</label>
+        <div style="display:flex;gap:8px">
+          <input type="number" id="spdIn1" class="mh-input" value="120" step="any" min="0" style="flex:1">
+          <select id="spdU1" class="mh-select" style="width:120px" aria-label="First unit"></select>
+        </div>
+      </div>
+      <div class="mh-field">
+        <label class="mh-label" for="spdIn2" id="spdLbl2">Time</label>
+        <div style="display:flex;gap:8px">
+          <input type="number" id="spdIn2" class="mh-input" value="2" step="any" min="0.0001" style="flex:1">
+          <select id="spdU2" class="mh-select" style="width:120px" aria-label="Second unit"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="mh-chips" style="margin:12px 0">
+      <button type="button" class="mh-chip" data-sp="speed,5,km,1,hr">Walking (5 km/h)</button>
+      <button type="button" class="mh-chip" data-sp="speed,20,km,1,hr">Cycling (20 km/h)</button>
+      <button type="button" class="mh-chip" data-sp="speed,120,km,2,hr">Highway Car (60 km/h)</button>
+      <button type="button" class="mh-chip" data-sp="speed,160,km,1,hr">Fast Train (160 km/h)</button>
+      <button type="button" class="mh-chip" data-sp="speed,900,km,1,hr">Flight (900 km/h)</button>
+    </div>
+
+    <div class="mh-result-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div>
+          <div class="mh-stat-lbl" id="spdResLbl">Calculated Speed</div>
+          <div class="mh-big-num" id="spdResMain">60 km/h</div>
+        </div>
+        <button type="button" class="mh-btn mh-btn-soft mh-btn-sm" id="toggleAnimBtn"><i class="fas fa-pause"></i> Pause Motion</button>
       </div>
 
-    <button class="btn-calc" onclick="calculateKinematics()">Calculate Result</button>
+      <div class="road-track" style="margin:14px 0" aria-hidden="true">
+        <div class="road-dash"></div>
+        <div class="runner-dot" id="spdRunner"><i class="fas fa-car-side"></i></div>
+      </div>
 
-    <div class="result-box" id="resultBox">
-      <div class="res-title" id="resTitle">Result</div>
-      <div class="res-value" id="resVal">0</div>
-      <div class="res-sub" id="resSub"></div>
+      <div class="mh-grid-4" id="spdAllUnits"></div>
     </div>
-  </div>
 
-  <script>
-    function updateUI() {
-      const mode = document.getElementById('solveFor').value;
-      const grid = document.getElementById('inputGrid');
-      let html = '';
-
-      if (mode === 's') {
-        html = `
-          <div class="input-group">
-            <label>Distance</label>
-            <div class="input-wrap">
-              <input type="number" id="val1" placeholder="e.g., 100" min="0">
-              <select class="unit-select" id="unit1">
-                <option value="km">Kilometers (km)</option>
-                <option value="m">Meters (m)</option>
-                <option value="mi">Miles (mi)</option>
-              </select>
-            </div>
-          </div>
-          <div class="input-group">
-            <label>Time</label>
-            <div class="input-wrap">
-              <input type="number" id="val2" placeholder="e.g., 2" min="0">
-              <select class="unit-select" id="unit2">
-                <option value="h">Hours (h)</option>
-                <option value="m">Minutes (m)</option>
-                <option value="s">Seconds (s)</option>
-              </select>
-            </div>
-          </div>
-        `;
-      } else if (mode === 'd') {
-        html = `
-          <div class="input-group">
-            <label>Speed</label>
-            <div class="input-wrap">
-              <input type="number" id="val1" placeholder="e.g., 60" min="0">
-              <select class="unit-select" id="unit1">
-                <option value="kmh">km/h</option>
-                <option value="ms">m/s</option>
-                <option value="mph">mph</option>
-              </select>
-            </div>
-          </div>
-          <div class="input-group">
-            <label>Time</label>
-            <div class="input-wrap">
-              <input type="number" id="val2" placeholder="e.g., 1.5" min="0">
-              <select class="unit-select" id="unit2">
-                <option value="h">Hours (h)</option>
-                <option value="m">Minutes (m)</option>
-                <option value="s">Seconds (s)</option>
-              </select>
-            </div>
-          </div>
-        `;
-      } else if (mode === 't') {
-        html = `
-          <div class="input-group">
-            <label>Distance</label>
-            <div class="input-wrap">
-              <input type="number" id="val1" placeholder="e.g., 200" min="0">
-              <select class="unit-select" id="unit1">
-                <option value="km">Kilometers (km)</option>
-                <option value="m">Meters (m)</option>
-                <option value="mi">Miles (mi)</option>
-              </select>
-            </div>
-          </div>
-          <div class="input-group">
-            <label>Speed</label>
-            <div class="input-wrap">
-              <input type="number" id="val2" placeholder="e.g., 80" min="0">
-              <select class="unit-select" id="unit2">
-                <option value="kmh">km/h</option>
-                <option value="ms">m/s</option>
-                <option value="mph">mph</option>
-              </select>
-            </div>
-          </div>
-        `;
-      }
-      grid.innerHTML = html;
-      document.getElementById('resultBox').classList.remove('active');
-    }
-
-    // Helper functions for normalization to base units (Meters and Seconds)
-    function getDistanceInMeters(val, unit) {
-      if(unit === 'km') return val * 1000;
-      if(unit === 'mi') return val * 1609.34;
-      return val; // meters
-    }
-    
-    function getTimeInSeconds(val, unit) {
-      if(unit === 'h') return val * 3600;
-      if(unit === 'm') return val * 60;
-      return val; // seconds
-    }
-
-    function getSpeedInMS(val, unit) {
-      if(unit === 'kmh') return val * (5/18);
-      if(unit === 'mph') return val * 0.44704;
-      return val; // m/s
-    }
-
-    function calculateKinematics() {
-      const mode = document.getElementById('solveFor').value;
-      const v1 = parseFloat(document.getElementById('val1').value);
-      const u1 = document.getElementById('unit1').value;
-      const v2 = parseFloat(document.getElementById('val2').value);
-      const u2 = document.getElementById('unit2').value;
-
-      if (isNaN(v1) || isNaN(v2) || v1 < 0 || v2 < 0) {
-        alert("Please enter valid positive numeric values.");
-        return;
-      }
-
-      let resTitle = '';
-      let resPrimary = '';
-      let resSecondary = '';
-
-      if (mode === 's') {
-        if(v2 === 0) { alert("Time cannot be zero."); return; }
-        const dMeters = getDistanceInMeters(v1, u1);
-        const tSeconds = getTimeInSeconds(v2, u2);
-        const speedMS = dMeters / tSeconds;
-        const speedKMH = speedMS * 3.6;
-
-        resTitle = 'Calculated Speed';
-        resPrimary = `${speedKMH.toFixed(2)} km/h`;
-        resSecondary = `Equivalent to ${speedMS.toFixed(2)} m/s`;
-
-      } else if (mode === 'd') {
-        const sMS = getSpeedInMS(v1, u1);
-        const tSeconds = getTimeInSeconds(v2, u2);
-        const dMeters = sMS * tSeconds;
-        const dKilometers = dMeters / 1000;
-
-        resTitle = 'Calculated Distance';
-        resPrimary = `${dKilometers.toFixed(2)} km`;
-        resSecondary = `Equivalent to ${dMeters.toFixed(2)} meters`;
-
-      } else if (mode === 't') {
-        if(v2 === 0) { alert("Speed cannot be zero."); return; }
-        const dMeters = getDistanceInMeters(v1, u1);
-        const sMS = getSpeedInMS(v2, u2);
-        const tSeconds = dMeters / sMS;
-        const tHours = tSeconds / 3600;
-        const tMinutes = tSeconds / 60;
-
-        resTitle = 'Calculated Time';
-        if (tHours >= 1) {
-          const hrs = Math.floor(tHours);
-          const mins = Math.round((tHours - hrs) * 60);
-          resPrimary = `${hrs} hr ${mins} min`;
-          resSecondary = `Total: ${tSeconds.toFixed(2)} seconds`;
-        } else {
-          resPrimary = `${tMinutes.toFixed(2)} Minutes`;
-          resSecondary = `Total: ${tSeconds.toFixed(2)} seconds`;
-        }
-      }
-
-      document.getElementById('resTitle').innerText = resTitle;
-      document.getElementById('resVal').innerText = resPrimary;
-      document.getElementById('resSub').innerText = resSecondary;
-      document.getElementById('resultBox').classList.add('active');
-    }
-
-    // Initialize UI
-    updateUI();
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Mastering Motion: The Speed, Distance, and Time Calculator</h2>
     <p>Whether you are planning a long road trip across India, managing logistics for a delivery business, or simply trying to finish a physics homework assignment, the relationship between speed, distance, and time is a mathematical concept you use every single day. Rooted in the foundational principles of kinematics, these three variables dictate how objects move through physical space. The MathHub Pro Speed Calculator removes the friction of manual arithmetic and unit conversion, allowing you to instantly isolate and solve for any missing variable in the motion triangle.</p>
     
@@ -344,46 +180,184 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>For students studying from home across India, or in busy metropolitan coaching centers, having access to an instant, error-free calculator acts as a perfect study companion. It allows students to quickly verify the answers to complex word problems—such as calculating the time it takes for a train traveling at 75 km/h to pass a 400-meter platform—ensuring they build confidence and mathematical intuition before sitting for crucial board examinations.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="speed.html">Speed Calculator</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="unit.html">Unit Converter</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('speed');
+
+(function(){
+  let solve = 'speed', paused = false;
+  const i1 = document.getElementById('spdIn1'), u1 = document.getElementById('spdU1');
+  const i2 = document.getElementById('spdIn2'), u2 = document.getElementById('spdU2');
+  const DIST = { km:1000, m:1, mi:1609.344 };
+  const TIME = { hr:3600, min:60, s:1 };
+  const SPD  = { 'km/h':1/3.6, 'm/s':1, mph:0.44704, knot:0.514444 };
+
+  function fillSel(sel, obj, def) {
+    sel.innerHTML = '';
+    Object.keys(obj).forEach(k => sel.add(new Option(k, k)));
+    sel.value = def;
+  }
+
+  function setupInputs() {
+    if (solve === 'speed') {
+      document.getElementById('spdLbl1').textContent = 'Distance';
+      document.getElementById('spdLbl2').textContent = 'Time';
+      fillSel(u1, DIST, 'km'); fillSel(u2, TIME, 'hr');
+      i1.value = 120; i2.value = 2;
+    } else if (solve === 'distance') {
+      document.getElementById('spdLbl1').textContent = 'Speed';
+      document.getElementById('spdLbl2').textContent = 'Time';
+      fillSel(u1, SPD, 'km/h'); fillSel(u2, TIME, 'hr');
+      i1.value = 60; i2.value = 2;
+    } else {
+      document.getElementById('spdLbl1').textContent = 'Distance';
+      document.getElementById('spdLbl2').textContent = 'Speed';
+      fillSel(u1, DIST, 'km'); fillSel(u2, SPD, 'km/h');
+      i1.value = 120; i2.value = 60;
+    }
+    calc();
+  }
+
+  function calc() {
+    const v1 = Math.max(0, parseFloat(i1.value) || 0);
+    const v2 = Math.max(0.0001, parseFloat(i2.value) || 0.0001);
+    const grid = document.getElementById('spdAllUnits');
+    let speedMS = 0;
+
+    if (solve === 'speed') {
+      const m = v1 * DIST[u1.value], sec = v2 * TIME[u2.value];
+      speedMS = m / sec;
+      document.getElementById('spdResLbl').textContent = 'Calculated Speed';
+      document.getElementById('spdResMain').textContent = `${(speedMS * 3.6).toFixed(2)} km/h`;
+      grid.innerHTML = [
+        ['m/s', speedMS.toFixed(2)],
+        ['km/h', (speedMS * 3.6).toFixed(2)],
+        ['mph', (speedMS / 0.44704).toFixed(2)],
+        ['knots', (speedMS / 0.514444).toFixed(2)]
+      ].map(([l,v]) => `<div class="mh-stat-tile"><div class="mh-stat-lbl">${l}</div><div class="mh-stat-val">${v}</div></div>`).join('');
+    } else if (solve === 'distance') {
+      speedMS = v1 * SPD[u1.value];
+      const m = speedMS * (v2 * TIME[u2.value]);
+      document.getElementById('spdResLbl').textContent = 'Calculated Distance';
+      document.getElementById('spdResMain').textContent = `${(m / 1000).toFixed(2)} km`;
+      grid.innerHTML = [
+        ['Kilometers', (m / 1000).toFixed(3)],
+        ['Meters', m.toFixed(1)],
+        ['Miles', (m / 1609.344).toFixed(3)],
+        ['Feet', (m / 0.3048).toFixed(0)]
+      ].map(([l,v]) => `<div class="mh-stat-tile"><div class="mh-stat-lbl">${l}</div><div class="mh-stat-val">${v}</div></div>`).join('');
+    } else {
+      speedMS = v2 * SPD[u2.value];
+      const sec = (v1 * DIST[u1.value]) / Math.max(0.0001, speedMS);
+      const hr = Math.floor(sec / 3600), min = Math.floor((sec % 3600) / 60), s = Math.round(sec % 60);
+      document.getElementById('spdResLbl').textContent = 'Calculated Time';
+      document.getElementById('spdResMain').textContent = `${hr}h ${min}m ${s}s`;
+      grid.innerHTML = [
+        ['Hours', (sec / 3600).toFixed(3)],
+        ['Minutes', (sec / 60).toFixed(2)],
+        ['Seconds', sec.toFixed(1)],
+        ['Speed km/h', (speedMS * 3.6).toFixed(1)]
+      ].map(([l,v]) => `<div class="mh-stat-tile"><div class="mh-stat-lbl">${l}</div><div class="mh-stat-val">${v}</div></div>`).join('');
+    }
+
+    const kmh = speedMS * 3.6;
+    const dur = Math.max(0.7, Math.min(8, 120 / Math.max(10, kmh) * 2));
+    document.getElementById('spdRunner').style.setProperty('--drv-spd', dur.toFixed(2) + 's');
+  }
+
+  document.querySelectorAll('[data-ss]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      solve = btn.dataset.ss;
+      document.querySelectorAll('[data-ss]').forEach(b => b.classList.toggle('active', b === btn));
+      setupInputs();
+    });
+  });
+  document.querySelectorAll('[data-sp]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [s, a, au, b, bu] = btn.dataset.sp.split(',');
+      solve = s;
+      document.querySelectorAll('[data-ss]').forEach(x => x.classList.toggle('active', x.dataset.ss === s));
+      setupInputs();
+      i1.value = a; u1.value = au; i2.value = b; u2.value = bu;
+      calc();
+    });
+  });
+  [i1, i2].forEach(el => el.addEventListener('input', calc));
+  [u1, u2].forEach(el => el.addEventListener('change', calc));
+  document.getElementById('toggleAnimBtn').addEventListener('click', (e) => {
+    paused = !paused;
+    document.getElementById('spdRunner').classList.toggle('paused', paused);
+    e.currentTarget.innerHTML = paused ? '<i class="fas fa-play"></i> Resume Motion' : '<i class="fas fa-pause"></i> Pause Motion';
+  });
+
+  window.calculateKinematics = calc;
+  setupInputs();
+})();
+
+</script>
 </body>
 </html>

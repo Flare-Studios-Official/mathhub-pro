@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-science">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -39,185 +42,141 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+.bit-row{display:flex;gap:5px;flex-wrap:wrap}
+.bit-btn{
+  width:34px;height:38px;border-radius:8px;border:1.5px solid var(--border-strong);
+  background:var(--surface);color:var(--text-600);font-weight:800;font-size:.95rem;
+  font-family:ui-monospace,monospace;cursor:pointer;transition:all .14s ease;
+}
+.bit-btn.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 8px -2px rgba(79,70,229,.4)}
+.tt-table{width:100%;border-collapse:collapse;font-size:.82rem;text-align:center}
+.tt-table th,.tt-table td{padding:7px 8px;border:1px solid var(--border)}
+.tt-table th{background:var(--accent-soft);color:var(--accent-dark);font-weight:700}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* TOOL UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:800px;position:relative;z-index:10;}
-
-.input-group{margin-bottom:1.5rem;}
-.input-group label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:0.5rem;color:var(--gray-700);font-size:0.95rem;}
-.input-group input{width:100%;padding:1rem;border:2px solid var(--gray-300);border-radius:8px;font-size:1.2rem;font-family:'JetBrains Mono',monospace;letter-spacing:2px;color:var(--gray-900);transition:.2s;}
-.input-group input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-light);}
-
-.op-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:0.75rem;margin-bottom:1.5rem;}
-.op-btn{background:var(--gray-100);border:1.5px solid var(--gray-300);color:var(--gray-800);padding:0.75rem;border-radius:8px;font-weight:700;cursor:pointer;transition:.2s;}
-.op-btn.active{background:var(--blue);color:var(--white);border-color:var(--blue);}
-.op-btn:hover:not(.active){background:var(--gray-200);}
-
-.btn-calc{background:var(--gray-900);color:var(--white);border:none;padding:1.2rem;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;width:100%;transition:.2s;}
-.btn-calc:hover{background:var(--blue-dark);}
-
-/* RESULT UI */
-.result-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:2rem;margin-top:2rem;display:none;}
-.result-box.active{display:block;}
-.res-line{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--gray-200);}
-.res-line:last-child{border-bottom:none;}
-.res-lbl{font-weight:600;color:var(--gray-600);font-size:0.95rem;text-transform:uppercase;letter-spacing:1px;}
-.res-val{font-size:1.4rem;font-weight:800;color:var(--blue-dark);font-family:'JetBrains Mono',monospace;word-break:break-all;}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .res-line{flex-direction:column; align-items:flex-start; gap:0.5rem;}}
 </style>
 </head>
-<body>
+<body class="theme-science">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="binary.html">Binary Logic</a>
-      <a href="base.html">Base Converter</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Binary Logic & Math Engine</h1>
-  <p>Compute base-2 arithmetic and boolean logic operations flawlessly.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>0</span><span>1</span><span>AND</span><span>XOR</span><span>⊕</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Science</span>
+      <span>/</span>
+      <span>Binary Logic & Math Engine</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-microchip"></i></span> Binary Logic & Math Engine</h1>
+    <p>Interactive 8-bit toggles, binary arithmetic, Boolean logic gates (AND/OR/XOR/NAND/NOR/NOT), and truth tables.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="input-group">
-      <label><span>Binary Input A</span> <span id="decA" style="color:var(--blue); font-weight:400;">Decimal: 0</span></label>
-      <input type="text" id="binA" placeholder="e.g., 1010" oninput="validateBinary(this, 'decA')">
-    </div>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Binary Logic & Math Engine interactive workspace">
 
-    <div class="op-grid">
-      <button class="op-btn active" onclick="setOp(this, 'add')">ADD (+)</button>
-      <button class="op-btn" onclick="setOp(this, 'sub')">SUB (-)</button>
-      <button class="op-btn" onclick="setOp(this, 'mul')">MUL (×)</button>
-      <button class="op-btn" onclick="setOp(this, 'div')">DIV (÷)</button>
-      <button class="op-btn" onclick="setOp(this, 'and')">AND (&)</button>
-      <button class="op-btn" onclick="setOp(this, 'or')">OR (|)</button>
-      <button class="op-btn" onclick="setOp(this, 'xor')">XOR (^)</button>
-    </div>
+    <div class="mh-grid-2">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="binA">Operand A (8-bit toggle or type)</label><span class="mh-value-badge" id="decA">Dec: 12 · Hex: C</span></div>
+          <input type="text" id="binA" class="mh-input" value="00001100" inputmode="numeric" style="font-family:ui-monospace,monospace;font-weight:700">
+          <div class="bit-row" id="bitsA" aria-label="Toggle Operand A bits"></div>
+        </div>
 
-    <div class="input-group">
-      <label><span>Binary Input B</span> <span id="decB" style="color:var(--blue); font-weight:400;">Decimal: 0</span></label>
-      <input type="text" id="binB" placeholder="e.g., 1100" oninput="validateBinary(this, 'decB')">
-    </div>
+        <div class="mh-field">
+          <div class="mh-label-row"><label class="mh-label" for="binB">Operand B (8-bit toggle or type)</label><span class="mh-value-badge" id="decB">Dec: 10 · Hex: A</span></div>
+          <input type="text" id="binB" class="mh-input" value="00001010" inputmode="numeric" style="font-family:ui-monospace,monospace;font-weight:700">
+          <div class="bit-row" id="bitsB" aria-label="Toggle Operand B bits"></div>
+        </div>
 
-    <button class="btn-calc" onclick="calculateBinary()">Execute Operation</button>
-
-    <div class="result-box" id="resultBox">
-      <div class="res-line">
-        <div class="res-lbl">Binary Result</div>
-        <div class="res-val" id="resBin">0</div>
+        <div class="mh-field">
+          <span class="mh-label">Operation / Logic Gate</span>
+          <div class="mh-chips" id="binOps">
+            <button type="button" class="mh-chip active" data-bop="add">A + B</button>
+            <button type="button" class="mh-chip" data-bop="sub">A − B</button>
+            <button type="button" class="mh-chip" data-bop="mul">A × B</button>
+            <button type="button" class="mh-chip" data-bop="div">A ÷ B</button>
+            <button type="button" class="mh-chip" data-bop="and">AND</button>
+            <button type="button" class="mh-chip" data-bop="or">OR</button>
+            <button type="button" class="mh-chip" data-bop="xor">XOR</button>
+            <button type="button" class="mh-chip" data-bop="nand">NAND</button>
+            <button type="button" class="mh-chip" data-bop="nor">NOR</button>
+            <button type="button" class="mh-chip" data-bop="not">NOT A</button>
+          </div>
+        </div>
       </div>
-      <div class="res-line">
-        <div class="res-lbl">Decimal Result</div>
-        <div class="res-val" id="resDecStr" style="color:var(--gray-800);">0</div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="mh-result-panel">
+          <div class="mh-stat-lbl" id="binOpLbl">Result (A + B)</div>
+          <div class="mh-big-num" style="font-family:ui-monospace,monospace;font-size:clamp(1.35rem,3.6vw,1.9rem)" id="resBin">10110</div>
+          <div class="mh-grid-2" style="margin-top:10px;gap:8px">
+            <div class="mh-stat-tile"><div class="mh-stat-lbl">Decimal</div><div class="mh-stat-val" id="resDec">22</div></div>
+            <div class="mh-stat-tile"><div class="mh-stat-lbl">Hexadecimal</div><div class="mh-stat-val" id="resHex">0x16</div></div>
+          </div>
+          <div class="mh-formula-box" id="bitAlign" style="margin-top:10px;white-space:pre"></div>
+          <div class="mh-btn-row" style="margin-top:10px">
+            <button type="button" class="mh-btn mh-btn-primary mh-btn-sm" id="copyBinBtn"><i class="fas fa-copy"></i> Copy Binary</button>
+            <button type="button" class="mh-btn mh-btn-ghost mh-btn-sm" id="resetBinBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+          </div>
+        </div>
+
+        <div class="mh-stat-tile">
+          <div class="mh-stat-lbl" style="margin-bottom:6px">Truth Table Reference (Single Bit)</div>
+          <table class="tt-table">
+            <thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th><th>NAND</th><th>NOR</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
-  </div>
 
-  <script>
-    let currentOp = 'add';
-
-    function setOp(btn, op) {
-      currentOp = op;
-      document.querySelectorAll('.op-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('resultBox').classList.remove('active');
-    }
-
-    function validateBinary(input, decLabelId) {
-      input.value = input.value.replace(/[^01]/g, '');
-      const decStr = input.value ? parseInt(input.value, 2).toString() : "0";
-      document.getElementById(decLabelId).innerText = "Decimal: " + decStr;
-    }
-
-    function calculateBinary() {
-      const valA = document.getElementById('binA').value;
-      const valB = document.getElementById('binB').value;
-
-      if (!valA || !valB) {
-        alert("Please enter both binary numbers.");
-        return;
-      }
-
-      const numA = parseInt(valA, 2);
-      const numB = parseInt(valB, 2);
-      let resNum = 0;
-
-      switch(currentOp) {
-        case 'add': resNum = numA + numB; break;
-        case 'sub': resNum = numA - numB; break;
-        case 'mul': resNum = numA * numB; break;
-        case 'div': 
-          if(numB === 0) { alert("Cannot divide by zero."); return; }
-          resNum = Math.floor(numA / numB); 
-          break;
-        case 'and': resNum = numA & numB; break;
-        case 'or': resNum = numA | numB; break;
-        case 'xor': resNum = numA ^ numB; break;
-      }
-
-      // Handle negative results for subtraction
-      if (resNum < 0) {
-        document.getElementById('resBin').innerText = "-" + Math.abs(resNum).toString(2);
-      } else {
-        document.getElementById('resBin').innerText = resNum.toString(2);
-      }
-      
-      document.getElementById('resDecStr').innerText = resNum.toString();
-      document.getElementById('resultBox').classList.add('active');
-    }
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Decoding the Language of Computers: The Binary Logic Calculator</h2>
     <p>Behind the sleek graphics of modern smartphones and the immense computational power of AI neural networks lies a surprisingly simple foundation: the binary number system. Unlike our everyday decimal system which relies on ten digits (0 through 9), the binary system is a base-2 architecture that utilizes only two digits: 0 and 1. These digits, known as bits, represent the off and on states of electrical transistors within a microchip. The MathHub Pro Binary Logic Calculator serves as a vital bridge between human-readable decimal mathematics and machine-level binary code, allowing students and developers to execute complex base-2 arithmetic and boolean logic operations instantly.</p>
     
@@ -242,46 +201,162 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>The MathHub Pro Binary Logic Engine provides these students with an invaluable study tool. When faced with a 16-bit binary multiplication problem in homework, students can use our engine to find the correct answer instantly, allowing them to reverse-engineer the manual process and understand where their logic may have faltered. Furthermore, for aspiring software engineers preparing for university-level computer architecture courses, an intuitive understanding of bitwise operations is critical for writing highly optimized code in languages like C++, Java, and Python. By combining robust mathematical logic with real-time decimal translation, MathHub Pro ensures you are perfectly prepared for the digital future.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="binary.html">Binary Logic</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="base.html">Base Converter</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('binary');
+
+(function(){
+  let op = 'add';
+  const aEl = document.getElementById('binA'), bEl = document.getElementById('binB');
+
+  function renderBits(containerId, inputEl) {
+    const clean = (inputEl.value.replace(/[^01]/g,'') || '0').slice(-8).padStart(8,'0');
+    const c = document.getElementById(containerId);
+    c.innerHTML = '';
+    clean.split('').forEach((bit, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bit-btn' + (bit === '1' ? ' on' : '');
+      btn.textContent = bit;
+      btn.title = 'Bit ' + (7 - idx) + ' (weight ' + Math.pow(2, 7 - idx) + ')';
+      btn.addEventListener('click', () => {
+        const arr = clean.split('');
+        arr[idx] = arr[idx] === '1' ? '0' : '1';
+        inputEl.value = arr.join('');
+        update();
+      });
+      c.appendChild(btn);
+    });
+  }
+
+  function update() {
+    aEl.value = aEl.value.replace(/[^01]/g,'');
+    bEl.value = bEl.value.replace(/[^01]/g,'');
+    const numA = parseInt(aEl.value || '0', 2);
+    const numB = parseInt(bEl.value || '0', 2);
+    document.getElementById('decA').textContent = `Dec: ${numA} · Hex: ${numA.toString(16).toUpperCase()}`;
+    document.getElementById('decB').textContent = `Dec: ${numB} · Hex: ${numB.toString(16).toUpperCase()}`;
+    renderBits('bitsA', aEl);
+    renderBits('bitsB', bEl);
+
+    let res = 0, label = op.toUpperCase();
+    switch(op) {
+      case 'add': res = numA + numB; label = 'A + B'; break;
+      case 'sub': res = numA - numB; label = 'A − B'; break;
+      case 'mul': res = numA * numB; label = 'A × B'; break;
+      case 'div': res = numB === 0 ? NaN : Math.floor(numA / numB); label = 'A ÷ B'; break;
+      case 'and': res = numA & numB; label = 'A AND B'; break;
+      case 'or': res = numA | numB; label = 'A OR B'; break;
+      case 'xor': res = numA ^ numB; label = 'A XOR B'; break;
+      case 'nand': res = (~(numA & numB)) & 0xFF; label = 'A NAND B (8-bit)'; break;
+      case 'nor': res = (~(numA | numB)) & 0xFF; label = 'A NOR B (8-bit)'; break;
+      case 'not': res = (~numA) & 0xFF; label = 'NOT A (8-bit)'; break;
+    }
+
+    document.getElementById('binOpLbl').textContent = `Result (${label})`;
+    if (isNaN(res)) {
+      document.getElementById('resBin').textContent = 'Div by 0';
+      document.getElementById('resDec').textContent = 'Undefined';
+      document.getElementById('resHex').textContent = '—';
+      document.getElementById('bitAlign').textContent = 'Cannot divide by 0.';
+      return;
+    }
+    const binStr = res < 0 ? '-' + Math.abs(res).toString(2) : res.toString(2);
+    document.getElementById('resBin').textContent = binStr;
+    document.getElementById('resDec').textContent = res;
+    document.getElementById('resHex').textContent = (res < 0 ? '-0x' : '0x') + Math.abs(res).toString(16).toUpperCase();
+
+    const w = Math.max(8, binStr.length);
+    document.getElementById('bitAlign').textContent =
+      `  A: ${numA.toString(2).padStart(w,'0')}  (${numA})
+` +
+      (op === 'not' ? '' : `  B: ${numB.toString(2).padStart(w,'0')}  (${numB})
+`) +
+      `     ${'─'.repeat(w)}
+` +
+      `Res: ${binStr.padStart(w,'0')}  (${res})`;
+  }
+
+  document.querySelectorAll('[data-bop]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      op = btn.dataset.bop;
+      document.querySelectorAll('[data-bop]').forEach(b => b.classList.toggle('active', b === btn));
+      update();
+    });
+  });
+  aEl.addEventListener('input', update);
+  bEl.addEventListener('input', update);
+  document.getElementById('copyBinBtn').addEventListener('click', () => MathHub.copyText(document.getElementById('resBin').textContent, 'Binary result copied!'));
+  document.getElementById('resetBinBtn').addEventListener('click', () => { aEl.value = '00001100'; bEl.value = '00001010'; op = 'add'; document.querySelectorAll('[data-bop]').forEach(b => b.classList.toggle('active', b.dataset.bop === 'add')); update(); });
+
+  window.calculateBinary = update;
+  update();
+})();
+
+</script>
 </body>
 </html>

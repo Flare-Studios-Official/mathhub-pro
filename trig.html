@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-mathematics">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -39,170 +42,143 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
-
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:750px;position:relative;z-index:10;}
-
-/* UI STYLES */
-.trig-header{display:flex;gap:1rem;margin-bottom:1.5rem;}
-.input-group{flex:2;}
-.input-group label{display:block;font-weight:600;margin-bottom:0.5rem;color:var(--gray-700);font-size:0.95rem;}
-.input-group input{width:100%;padding:1rem;border:1.5px solid var(--gray-300);border-radius:8px;font-size:1.2rem;font-family:'Inter',sans-serif;}
-.input-group input:focus{outline:none;border-color:var(--blue);}
-.toggle-group{flex:1;}
-.toggle-group select{width:100%;padding:1rem;border:1.5px solid var(--gray-300);border-radius:8px;font-size:1rem;font-family:'Inter',sans-serif;background:var(--gray-50);cursor:pointer;}
-
-.trig-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1rem;margin-top:2rem;}
-.trig-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:1.25rem;text-align:center;}
-.trig-name{font-size:0.9rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:1px;}
-.trig-value{font-size:1.5rem;font-weight:800;color:var(--blue-dark);margin-top:0.5rem;font-family:'Poppins',sans-serif;word-wrap:break-word;}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:2.5rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.8;margin-bottom:1rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .trig-header{flex-direction:column;}}
 </style>
 </head>
-<body>
+<body class="theme-mathematics">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="trig.html">Trigonometry</a>
-      <a href="gst.html">GST Calculator</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Trigonometry Calculator</h1>
-  <p>Find the six fundamental trigonometric ratios of any angle instantly.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>sin</span><span>cos</span><span>tan</span><span>θ</span><span>π</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Mathematics</span>
+      <span>/</span>
+      <span>Trigonometry Calculator</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-drafting-compass"></i></span> Trigonometry Calculator</h1>
+    <p>Explore all six trigonometric ratios with an interactive live unit circle, angle slider, and exact values.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="trig-header">
-      <div class="input-group">
-        <label for="angleInput">Enter Angle</label>
-        <input type="number" id="angleInput" placeholder="e.g., 45" oninput="calculateTrig()" value="45">
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Trigonometry Calculator interactive workspace">
+
+    <div class="mh-grid-2">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="mh-field">
+          <div class="mh-label-row">
+            <label class="mh-label" for="angleInput">Angle</label>
+            <span class="mh-value-badge" id="angleBadge">45° = 0.7854 rad</span>
+          </div>
+          <input type="range" id="angleRange" class="mh-slider" min="0" max="360" value="45" step="1">
+          <div class="mh-grid-2" style="gap:10px">
+            <input type="number" id="angleInput" class="mh-input" value="45" step="any">
+            <select id="angleUnit" class="mh-select" aria-label="Angle unit">
+              <option value="deg" selected>Degrees (°)</option>
+              <option value="rad">Radians (rad)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mh-field">
+          <span class="mh-label">Special Angles</span>
+          <div class="mh-chips">
+            <button type="button" class="mh-chip" data-ang="0">0°</button>
+            <button type="button" class="mh-chip" data-ang="30">30°</button>
+            <button type="button" class="mh-chip active" data-ang="45">45°</button>
+            <button type="button" class="mh-chip" data-ang="60">60°</button>
+            <button type="button" class="mh-chip" data-ang="90">90°</button>
+            <button type="button" class="mh-chip" data-ang="120">120°</button>
+            <button type="button" class="mh-chip" data-ang="180">180°</button>
+            <button type="button" class="mh-chip" data-ang="270">270°</button>
+          </div>
+        </div>
+
+        <div class="mh-grid-3" style="gap:8px">
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">sin θ</div><div class="mh-stat-val" id="resSin">0.7071</div></div>
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">cos θ</div><div class="mh-stat-val" id="resCos">0.7071</div></div>
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">tan θ</div><div class="mh-stat-val" id="resTan">1</div></div>
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">cosec θ</div><div class="mh-stat-val" id="resCsc">1.4142</div></div>
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">sec θ</div><div class="mh-stat-val" id="resSec">1.4142</div></div>
+          <div class="mh-stat-tile"><div class="mh-stat-lbl">cot θ</div><div class="mh-stat-val" id="resCot">1</div></div>
+        </div>
+
+        <div class="mh-stat-tile" id="trigQuadInfo" style="font-size:.84rem;color:var(--text-600)">Quadrant I · sin &gt; 0, cos &gt; 0, tan &gt; 0</div>
+
+        <div class="mh-btn-row">
+          <button type="button" class="mh-btn mh-btn-primary" id="copyTrigBtn"><i class="fas fa-copy"></i> Copy All 6 Ratios</button>
+          <button type="button" class="mh-btn mh-btn-ghost" id="resetTrigBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+        </div>
       </div>
-      <div class="toggle-group">
-        <label for="angleUnit">Unit</label>
-        <select id="angleUnit" onchange="calculateTrig()">
-          <option value="deg">Degrees (°)</option>
-          <option value="rad">Radians (rad)</option>
-        </select>
+
+      <div class="mh-visual-box">
+        <div class="mh-stat-lbl" style="margin-bottom:8px">Live Unit Circle &amp; Right Triangle</div>
+        <svg id="trigSvg" viewBox="0 0 280 280" width="280" height="280" aria-label="Interactive unit circle diagram">
+          <rect x="0" y="0" width="280" height="280" fill="#f8fafc" rx="14"></rect>
+          <line x1="20" y1="140" x2="260" y2="140" stroke="#cbd5e1" stroke-width="1.5"></line>
+          <line x1="140" y1="20" x2="140" y2="260" stroke="#cbd5e1" stroke-width="1.5"></line>
+          <circle cx="140" cy="140" r="95" fill="none" stroke="#93c5fd" stroke-width="2"></circle>
+          <path id="trigArc" d="" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.5"></path>
+          <line id="trigCosLine" x1="140" y1="140" x2="207" y2="140" stroke="#0891b2" stroke-width="3.5" stroke-linecap="round"></line>
+          <line id="trigSinLine" x1="207" y1="140" x2="207" y2="73" stroke="#059669" stroke-width="3.5" stroke-linecap="round"></line>
+          <line id="trigHypLine" x1="140" y1="140" x2="207" y2="73" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"></line>
+          <circle id="trigPoint" cx="207" cy="73" r="6" fill="#1d4ed8" stroke="#fff" stroke-width="2"></circle>
+          <text id="trigPtLabel" x="215" y="65" font-size="11" font-weight="700" fill="#0f172a">(0.71, 0.71)</text>
+          <text x="246" y="135" font-size="10" fill="#64748b">0°</text>
+          <text x="145" y="34" font-size="10" fill="#64748b">90°</text>
+          <text x="24" y="135" font-size="10" fill="#64748b">180°</text>
+          <text x="145" y="254" font-size="10" fill="#64748b">270°</text>
+        </svg>
+        <div style="display:flex;gap:12px;margin-top:8px;font-size:.75rem;color:var(--text-600);font-weight:600">
+          <span style="color:#0891b2">— cos θ (x)</span>
+          <span style="color:#059669">— sin θ (y)</span>
+          <span style="color:#1d4ed8">— radius = 1</span>
+        </div>
       </div>
     </div>
 
-    <div class="trig-grid">
-      <div class="trig-card">
-        <div class="trig-name">Sine (sin)</div>
-        <div class="trig-value" id="valSin">0.0000</div>
-      </div>
-      <div class="trig-card">
-        <div class="trig-name">Cosine (cos)</div>
-        <div class="trig-value" id="valCos">0.0000</div>
-      </div>
-      <div class="trig-card">
-        <div class="trig-name">Tangent (tan)</div>
-        <div class="trig-value" id="valTan">0.0000</div>
-      </div>
-      <div class="trig-card">
-        <div class="trig-name">Cosecant (csc)</div>
-        <div class="trig-value" id="valCsc">0.0000</div>
-      </div>
-      <div class="trig-card">
-        <div class="trig-name">Secant (sec)</div>
-        <div class="trig-value" id="valSec">0.0000</div>
-      </div>
-      <div class="trig-card">
-        <div class="trig-name">Cotangent (cot)</div>
-        <div class="trig-value" id="valCot">0.0000</div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function calculateTrig() {
-      const input = parseFloat(document.getElementById('angleInput').value);
-      if(isNaN(input)) {
-        resetValues();
-        return;
-      }
-
-      const unit = document.getElementById('angleUnit').value;
-      let rad = unit === 'deg' ? input * (Math.PI / 180) : input;
-      
-      // Fixing precision issues with standard angles like 90 deg, 180 deg
-      const sinVal = Math.sin(rad);
-      const cosVal = Math.cos(rad);
-      const tanVal = Math.tan(rad);
-
-      // Clean up values very close to 0 due to floating point math
-      const cleanSin = Math.abs(sinVal) < 1e-10 ? 0 : sinVal;
-      const cleanCos = Math.abs(cosVal) < 1e-10 ? 0 : cosVal;
-      const cleanTan = Math.abs(tanVal) < 1e-10 ? 0 : tanVal;
-
-      document.getElementById('valSin').innerText = cleanSin.toFixed(4);
-      document.getElementById('valCos').innerText = cleanCos.toFixed(4);
-      
-      // Handling undefined/infinity for Tan and reciprocal functions
-      document.getElementById('valTan').innerText = (cleanCos === 0) ? "Undefined" : cleanTan.toFixed(4);
-      document.getElementById('valCsc').innerText = (cleanSin === 0) ? "Undefined" : (1 / cleanSin).toFixed(4);
-      document.getElementById('valSec').innerText = (cleanCos === 0) ? "Undefined" : (1 / cleanCos).toFixed(4);
-      document.getElementById('valCot').innerText = (cleanSin === 0 || cleanTan === 0) ? "Undefined" : (1 / cleanTan).toFixed(4);
-    }
-
-    function resetValues() {
-      const ids = ['valSin', 'valCos', 'valTan', 'valCsc', 'valSec', 'valCot'];
-      ids.forEach(id => document.getElementById(id).innerText = "—");
-    }
-
-    // Initial calculation on load
-    calculateTrig();
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Mastering the Fundamentals of Trigonometry</h2>
     <p>Trigonometry, derived from the Greek words for "triangle" and "measure," is a foundational branch of mathematics that studies the relationships between the side lengths and angles of triangles. While it often intimidates students when first introduced, understanding these relationships unlocks a powerful toolset used across physics, engineering, astronomy, and architecture. The MathHub Pro Trigonometry Calculator simplifies this subject by computing the exact values of all six trigonometric functions instantly, providing a reliable reference for your studies.</p>
     
@@ -221,46 +197,169 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>As students progress into Class 11, Class 12, and prepare for competitive exams like the JEE, the measurement of angles shifts from Degrees to Radians. Radians are the standard unit of angular measure used in higher mathematics and calculus because they naturally align with the properties of circles and trigonometric derivatives. The MathHub Pro Calculator seamlessly toggles between degrees and radians. Simply use the dropdown menu to input values like <em>3.1415 (π)</em> in radians, and the tool will instantly output the correct corresponding values, correctly noting where specific ratios (like tan(π/2)) hit an undefined asymptote.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="trig.html">Trigonometry</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="unit.html">Unit Converter</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('trig');
+
+(function(){
+  const inp = document.getElementById('angleInput'), rng = document.getElementById('angleRange'), unit = document.getElementById('angleUnit');
+  const fmt = (v) => Math.abs(v) < 1e-10 ? '0' : (Math.abs(v) > 1e8 ? 'Undefined' : Number(v.toFixed(4)).toString());
+  const EXACT = {0:'sin=0, cos=1, tan=0',30:'Exact: sin=½, cos=√3/2, tan=1/√3',45:'Exact: sin=√2/2, cos=√2/2, tan=1',60:'Exact: sin=√3/2, cos=½, tan=√3',90:'Exact: sin=1, cos=0, tan=undefined',180:'Exact: sin=0, cos=-1, tan=0',270:'Exact: sin=-1, cos=0, tan=undefined'};
+
+  function calculateTrig() {
+    const raw = parseFloat(inp.value);
+    if (isNaN(raw)) return;
+    const deg = unit.value === 'deg' ? raw : raw * (180 / Math.PI);
+    const rad = deg * (Math.PI / 180);
+    const normDeg = ((deg % 360) + 360) % 360;
+    rng.value = Math.round(normDeg);
+
+    document.getElementById('angleBadge').textContent = `${Number(deg.toFixed(2))}° = ${rad.toFixed(4)} rad`;
+
+    const s = Math.sin(rad), c = Math.cos(rad);
+    const t = Math.abs(c) < 1e-10 ? Infinity : s / c;
+    const csc = Math.abs(s) < 1e-10 ? Infinity : 1 / s;
+    const sec = Math.abs(c) < 1e-10 ? Infinity : 1 / c;
+    const cot = Math.abs(s) < 1e-10 ? Infinity : c / s;
+
+    document.getElementById('resSin').textContent = fmt(s);
+    document.getElementById('resCos').textContent = fmt(c);
+    document.getElementById('resTan').textContent = fmt(t);
+    document.getElementById('resCsc').textContent = fmt(csc);
+    document.getElementById('resSec').textContent = fmt(sec);
+    document.getElementById('resCot').textContent = fmt(cot);
+
+    let quad = 'Quadrant I (all positive)';
+    if (normDeg > 90 && normDeg < 180) quad = 'Quadrant II (sin & cosec positive)';
+    else if (normDeg > 180 && normDeg < 270) quad = 'Quadrant III (tan & cot positive)';
+    else if (normDeg > 270) quad = 'Quadrant IV (cos & sec positive)';
+    else if (normDeg % 90 === 0) quad = 'Axis angle (' + normDeg + '°)';
+    const exactNote = EXACT[Math.round(normDeg)];
+    document.getElementById('trigQuadInfo').textContent = exactNote && Math.abs(normDeg - Math.round(normDeg)) < 1e-6 ? `${quad} · ${exactNote}` : `${quad} · sin²θ + cos²θ = ${(s*s+c*c).toFixed(4)}`;
+
+    // Draw SVG unit circle
+    const cx = 140, cy = 140, r = 95;
+    const px = cx + c * r, py = cy - s * r;
+    document.getElementById('trigCosLine').setAttribute('x2', px.toFixed(1));
+    document.getElementById('trigSinLine').setAttribute('x1', px.toFixed(1));
+    document.getElementById('trigSinLine').setAttribute('x2', px.toFixed(1));
+    document.getElementById('trigSinLine').setAttribute('y2', py.toFixed(1));
+    document.getElementById('trigHypLine').setAttribute('x2', px.toFixed(1));
+    document.getElementById('trigHypLine').setAttribute('y2', py.toFixed(1));
+    document.getElementById('trigPoint').setAttribute('cx', px.toFixed(1));
+    document.getElementById('trigPoint').setAttribute('cy', py.toFixed(1));
+
+    const lbl = document.getElementById('trigPtLabel');
+    lbl.setAttribute('x', Math.min(206, Math.max(12, px + (c >= 0 ? 8 : -72))).toFixed(1));
+    lbl.setAttribute('y', Math.min(266, Math.max(20, py + (s >= 0 ? -8 : 16))).toFixed(1));
+    lbl.textContent = `(${c.toFixed(2)}, ${s.toFixed(2)})`;
+
+    // Arc sector
+    const ar = 26;
+    const ax = cx + Math.cos(normDeg * Math.PI / 180) * ar;
+    const ay = cy - Math.sin(normDeg * Math.PI / 180) * ar;
+    const largeArc = normDeg > 180 ? 1 : 0;
+    const arcD = normDeg < 1 ? '' : `M ${cx} ${cy} L ${cx+ar} ${cy} A ${ar} ${ar} 0 ${largeArc} 0 ${ax.toFixed(1)} ${ay.toFixed(1)} Z`;
+    document.getElementById('trigArc').setAttribute('d', arcD);
+  }
+
+  rng.addEventListener('input', () => {
+    const d = parseFloat(rng.value);
+    inp.value = unit.value === 'deg' ? d : (d * Math.PI / 180).toFixed(4);
+    document.querySelectorAll('[data-ang]').forEach(b => b.classList.toggle('active', Number(b.dataset.ang) === d));
+    calculateTrig();
+  });
+  inp.addEventListener('input', calculateTrig);
+  unit.addEventListener('change', () => {
+    const v = parseFloat(inp.value) || 0;
+    inp.value = unit.value === 'rad' ? (v * Math.PI / 180).toFixed(4) : (v * 180 / Math.PI).toFixed(2);
+    calculateTrig();
+  });
+  document.querySelectorAll('[data-ang]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = Number(btn.dataset.ang);
+      inp.value = unit.value === 'deg' ? d : (d * Math.PI / 180).toFixed(4);
+      document.querySelectorAll('[data-ang]').forEach(b => b.classList.toggle('active', b === btn));
+      calculateTrig();
+    });
+  });
+  document.getElementById('copyTrigBtn').addEventListener('click', () => {
+    MathHub.copyText(`θ=${document.getElementById('angleBadge').textContent}
+sin=${document.getElementById('resSin').textContent}, cos=${document.getElementById('resCos').textContent}, tan=${document.getElementById('resTan').textContent}
+cosec=${document.getElementById('resCsc').textContent}, sec=${document.getElementById('resSec').textContent}, cot=${document.getElementById('resCot').textContent}`, 'Trig ratios copied!');
+  });
+  document.getElementById('resetTrigBtn').addEventListener('click', () => {
+    unit.value = 'deg'; inp.value = '45'; calculateTrig();
+  });
+
+  window.calculateTrig = calculateTrig;
+  calculateTrig();
+})();
+
+</script>
 </body>
 </html>

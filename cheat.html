@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-study">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -26,199 +29,98 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+.formula-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:680px){.formula-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.f-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:7px}
+.f-eq{background:var(--accent-soft);color:var(--accent-dark);padding:8px 10px;border-radius:9px;font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:.88rem;overflow-x:auto}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* CHEAT SHEET UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:900px;position:relative;z-index:10;}
-.class-filters{display:flex;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap;justify-content:center;border-bottom:2px solid var(--gray-200);padding-bottom:1.5rem;}
-.filter-btn{background:var(--gray-100);border:1.5px solid var(--gray-300);color:var(--gray-700);padding:0.6rem 1.2rem;border-radius:50px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:.2s;}
-.filter-btn.active{background:var(--blue);color:var(--white);border-color:var(--blue);}
-.filter-btn:hover:not(.active){background:var(--gray-200);}
-
-.formula-section{display:none;}
-.formula-section.active{display:block; animation:fadeIn 0.4s ease;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
-
-.formula-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;margin-bottom:1.5rem;overflow:hidden;}
-.formula-header{background:var(--blue-light);padding:1rem 1.5rem;font-weight:700;color:var(--blue-dark);font-family:'Poppins',sans-serif;}
-.formula-body{padding:1.5rem;}
-.formula-list{list-style:none;display:flex;flex-direction:column;gap:1rem;}
-.formula-list li{display:flex;align-items:center;justify-content:space-between;padding-bottom:0.75rem;border-bottom:1px dashed var(--gray-300);}
-.formula-list li:last-child{border-bottom:none;padding-bottom:0;}
-.f-name{font-weight:600;color:var(--gray-700);}
-.f-math{font-family:'Georgia',serif;font-size:1.15rem;font-weight:700;color:var(--gray-900);background:var(--white);padding:0.4rem 0.8rem;border-radius:6px;border:1px solid var(--gray-200);}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .formula-list li{flex-direction:column; align-items:flex-start; gap:0.5rem;}}
 </style>
 </head>
-<body>
+<body class="theme-study">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="cheat.html">Cheat Sheets</a>
-      <a href="ncert.html">NCERT Hub</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Mathematics Cheat Sheets</h1>
-  <p>Instant access to vital formulas from Class 8 to Class 12.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>a²</span><span>sin²</span><span>∫</span><span>Δ</span><span>πr²</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Study resources</span>
+      <span>/</span>
+      <span>Mathematics Cheat Sheets</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-file-alt"></i></span> Mathematics Cheat Sheets</h1>
+    <p>Searchable CBSE Class 8–12 formulas with one-tap copy, saved favourites, and usage notes.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    
-    <div class="class-filters">
-      <button class="filter-btn active" onclick="showClass('class8')">Class 8</button>
-      <button class="filter-btn" onclick="showClass('class9')">Class 9</button>
-      <button class="filter-btn" onclick="showClass('class10')">Class 10</button>
-      <button class="filter-btn" onclick="showClass('class12')">Class 11 & 12</button>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Mathematics Cheat Sheets interactive workspace">
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="mh-grid-2" style="gap:10px;align-items:end">
+        <div class="mh-field">
+          <label class="mh-label" for="cheatSearch">Search Formulas</label>
+          <input type="search" id="cheatSearch" class="mh-input" placeholder="e.g. Quadratic, Sphere, Derivative, sin...">
+        </div>
+        <div class="mh-field">
+          <span class="mh-label">Filter by Class / Saved</span>
+          <div class="mh-chips" id="cheatFilters">
+            <button type="button" class="mh-chip active" data-cf="all">All</button>
+            <button type="button" class="mh-chip" data-cf="8">Class 8</button>
+            <button type="button" class="mh-chip" data-cf="9">Class 9</button>
+            <button type="button" class="mh-chip" data-cf="10">Class 10</button>
+            <button type="button" class="mh-chip" data-cf="11">Class 11</button>
+            <button type="button" class="mh-chip" data-cf="12">Class 12</button>
+            <button type="button" class="mh-chip" data-cf="saved"><i class="fas fa-heart"></i> Saved</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cheatCount" style="font-size:.82rem;font-weight:600;color:var(--text-500)"></div>
+      <div class="formula-grid" id="formulaGrid"></div>
     </div>
 
-    <div id="class8" class="formula-section active">
-      <div class="formula-card">
-        <div class="formula-header">Algebraic Identities</div>
-        <div class="formula-body">
-          <ul class="formula-list">
-            <li><span class="f-name">Square of a Sum</span> <span class="f-math">(a + b)² = a² + 2ab + b²</span></li>
-            <li><span class="f-name">Square of a Difference</span> <span class="f-math">(a - b)² = a² - 2ab + b²</span></li>
-            <li><span class="f-name">Difference of Squares</span> <span class="f-math">a² - b² = (a - b)(a + b)</span></li>
-            <li><span class="f-name">Standard Expansion</span> <span class="f-math">(x + a)(x + b) = x² + (a+b)x + ab</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="formula-card">
-        <div class="formula-header">Mensuration & Geometry</div>
-        <div class="formula-body">
-          <ul class="formula-list">
-            <li><span class="f-name">Area of a Trapezium</span> <span class="f-math">½ × h × (a + b)</span></li>
-            <li><span class="f-name">Area of a Rhombus</span> <span class="f-math">½ × d₁ × d₂</span></li>
-            <li><span class="f-name">Euler's Formula (Polyhedrons)</span> <span class="f-math">F + V - E = 2</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div id="class9" class="formula-section">
-      <div class="formula-card">
-        <div class="formula-header">Surface Areas and Volumes</div>
-        <div class="formula-body">
-          <ul class="formula-list">
-            <li><span class="f-name">Volume of a Cylinder</span> <span class="f-math">πr²h</span></li>
-            <li><span class="f-name">Volume of a Cone</span> <span class="f-math">⅓πr²h</span></li>
-            <li><span class="f-name">Surface Area of a Sphere</span> <span class="f-math">4πr²</span></li>
-            <li><span class="f-name">Volume of a Sphere</span> <span class="f-math">⁴⁄₃πr³</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div id="class10" class="formula-section">
-      <div class="formula-card">
-        <div class="formula-header">Quadratic Equations & Progressions</div>
-        <div class="formula-body">
-          <ul class="formula-list">
-            <li><span class="f-name">Quadratic Formula</span> <span class="f-math">x = (-b ± √(b² - 4ac)) / 2a</span></li>
-            <li><span class="f-name">Discriminant</span> <span class="f-math">Δ = b² - 4ac</span></li>
-            <li><span class="f-name">nth Term of an A.P.</span> <span class="f-math">aₙ = a + (n-1)d</span></li>
-            <li><span class="f-name">Sum of an A.P.</span> <span class="f-math">Sₙ = ⁿ⁄₂[2a + (n-1)d]</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="formula-card">
-        <div class="formula-header">Basic Trigonometry</div>
-        <div class="formula-body">
-          <ul class="formula-list">
-            <li><span class="f-name">Pythagorean Identity</span> <span class="f-math">sin²θ + cos²θ = 1</span></li>
-            <li><span class="f-name">Tangent Ratio</span> <span class="f-math">tan θ = sin θ / cos θ</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div id="class12" class="formula-section">
-      <div class="formula-card">
-        <div class="formula-header">Differential Calculus</div>
-        <div class="formula-body">
-          <ul class="formula-list">
-            <li><span class="f-name">Power Rule</span> <span class="f-math">d/dx(xⁿ) = nxⁿ⁻¹</span></li>
-            <li><span class="f-name">Product Rule</span> <span class="f-math">(uv)' = u'v + uv'</span></li>
-            <li><span class="f-name">Quotient Rule</span> <span class="f-math">(u/v)' = (u'v - uv') / v²</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="formula-card">
-        <div class="formula-header">Integral Calculus</div>
-        <div class="formula-body">
-          <ul class="formula-list">
-            <li><span class="f-name">Power Rule (Integration)</span> <span class="f-math">∫xⁿ dx = (xⁿ⁺¹) / (n+1) + C</span></li>
-            <li><span class="f-name">Exponential Function</span> <span class="f-math">∫eˣ dx = eˣ + C</span></li>
-            <li><span class="f-name">Logarithmic Integration</span> <span class="f-math">∫(1/x) dx = ln|x| + C</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <script>
-    function showClass(classId) {
-      // Update buttons
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-      
-      // Update sections
-      document.querySelectorAll('.formula-section').forEach(sec => sec.classList.remove('active'));
-      document.getElementById(classId).classList.add('active');
-    }
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>The Ultimate CBSE Mathematics Formula Cheat Sheet</h2>
     <p>Mathematics is a subject built on logical progression. Unlike subjects that rely on pure rote memorization of historical dates or vocabulary words, math requires you to understand deeply interconnected systems. However, at the very foundation of these systems are the formulas—the immutable laws and identities that allow you to solve complex problems. Forgetting a single negative sign or confusing a square with a cube in an exam hall can derail an entire 5-mark question. The MathHub Pro Cheat Sheet archives provide an instant, accessible digital repository of every critical formula from Class 8 through Class 12.</p>
     
@@ -237,46 +139,156 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>As students transition into the senior secondary stage (Classes 11 and 12), mathematics shifts from arithmetic and basic algebra to the study of continuous change: Calculus. The volume of formulas a student must memorize triples. Differential calculus requires strict adherence to the Power Rule, the Product Rule, and the Quotient Rule. Integral calculus introduces an entirely different set of inverse rules, complete with the constant of integration. For students aiming to crack the JEE Main or JEE Advanced, these formulas must become second nature. The MathHub Pro platform ensures that whether you are practicing complex integration by parts or solving differential equations, you have a flawless, ad-free reference guide right in your pocket.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="cheat.html">Cheat Sheets</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="compound.html">Compound Interest</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('cheat');
+
+(function(){
+  const FAV_KEY = 'mh_saved_formulas_v1';
+  const FORMULAS = [
+    { id:'a1', cls:'8', topic:'Algebra', name:'Square of a Sum', eq:'(a + b)² = a² + 2ab + b²', note:'Used to expand binomials or compute squares like 103² = (100+3)².' },
+    { id:'a2', cls:'8', topic:'Algebra', name:'Square of a Difference', eq:'(a − b)² = a² − 2ab + b²', note:'Useful for factoring trinomials and mental math like 98².' },
+    { id:'a3', cls:'8', topic:'Algebra', name:'Difference of Squares', eq:'a² − b² = (a − b)(a + b)', note:'Example: 51² − 49² = (51−49)(51+49) = 2×100 = 200.' },
+    { id:'a4', cls:'8', topic:'Algebra', name:'Standard Expansion', eq:'(x + a)(x + b) = x² + (a + b)x + ab', note:'Foundation for splitting the middle term in factoring.' },
+    { id:'m1', cls:'8', topic:'Mensuration', name:'Area of a Trapezium', eq:'A = ½ × h × (a + b)', note:'Average of parallel sides multiplied by perpendicular height.' },
+    { id:'m2', cls:'8', topic:'Mensuration', name:'Area of a Rhombus', eq:'A = ½ × d₁ × d₂', note:'Half the product of its two diagonals.' },
+    { id:'m3', cls:'8', topic:'Geometry', name:"Euler's Formula (Polyhedra)", eq:'F + V − E = 2', note:'Relates Faces, Vertices, and Edges of convex 3D solids.' },
+    { id:'g1', cls:'9', topic:'Mensuration', name:'Volume of a Cylinder', eq:'V = πr²h', note:'Base circle area × height.' },
+    { id:'g2', cls:'9', topic:'Mensuration', name:'Volume of a Cone', eq:'V = ⅓πr²h', note:'One-third the volume of a cylinder with same r and h.' },
+    { id:'g3', cls:'9', topic:'Mensuration', name:'Surface Area of a Sphere', eq:'SA = 4πr²', note:'Four times the area of a great circle.' },
+    { id:'g4', cls:'9', topic:'Mensuration', name:'Volume of a Sphere', eq:'V = (4/3)πr³', note:'Exact capacity of a ball of radius r.' },
+    { id:'q1', cls:'10', topic:'Quadratic', name:'Quadratic Formula', eq:'x = (−b ± √(b² − 4ac)) / 2a', note:'Solves any ax² + bx + c = 0 (a ≠ 0).' },
+    { id:'q2', cls:'10', topic:'Quadratic', name:'Discriminant', eq:'Δ = b² − 4ac', note:'Δ>0: 2 real roots; Δ=0: 1 repeated; Δ<0: complex.' },
+    { id:'q3', cls:'10', topic:'AP', name:'nth Term of an A.P.', eq:'aₙ = a + (n − 1)d', note:'a = first term, d = common difference.' },
+    { id:'q4', cls:'10', topic:'AP', name:'Sum of n Terms (A.P.)', eq:'Sₙ = (n/2)[2a + (n − 1)d]', note:'Also Sₙ = (n/2)(a + l) when last term l is known.' },
+    { id:'t1', cls:'10', topic:'Trigonometry', name:'Pythagorean Identity', eq:'sin²θ + cos²θ = 1', note:'Holds true for every real angle θ.' },
+    { id:'t2', cls:'10', topic:'Trigonometry', name:'Tangent Ratio', eq:'tan θ = sin θ / cos θ', note:'Undefined when cos θ = 0 (90°, 270°).' },
+    { id:'t3', cls:'11', topic:'Trigonometry', name:'Double Angle (sin)', eq:'sin(2θ) = 2 sin θ cos θ', note:'Essential for Class 11 & JEE trig simplification.' },
+    { id:'t4', cls:'11', topic:'Geometry', name:'Distance Formula', eq:'d = √[(x₂−x₁)² + (y₂−y₁)²]', note:'Shortest Euclidean distance between two points.' },
+    { id:'t5', cls:'11', topic:'Counting', name:'Combinations (nCr)', eq:'C(n,r) = n! / [r!(n−r)!]', note:'Ways to choose r items from n ignoring order.' },
+    { id:'c1', cls:'12', topic:'Calculus', name:'Power Rule (Derivative)', eq:'d/dx(xⁿ) = n·xⁿ⁻¹', note:'Multiply by exponent and subtract 1.' },
+    { id:'c2', cls:'12', topic:'Calculus', name:'Product Rule', eq:"(uv)' = u'v + uv'", note:'Differentiate one factor at a time and add.' },
+    { id:'c3', cls:'12', topic:'Calculus', name:'Quotient Rule', eq:"(u/v)' = (u'v − uv') / v²", note:'Remember: low d-high minus high d-low over low².' },
+    { id:'c4', cls:'12', topic:'Calculus', name:'Power Rule (Integral)', eq:'∫xⁿ dx = xⁿ⁺¹ / (n+1) + C  (n≠−1)', note:'Always add constant of integration C.' },
+    { id:'c5', cls:'12', topic:'Calculus', name:'Exponential Integral', eq:'∫eˣ dx = eˣ + C', note:'eˣ is its own derivative and antiderivative.' },
+    { id:'c6', cls:'12', topic:'Calculus', name:'Logarithmic Integral', eq:'∫(1/x) dx = ln|x| + C', note:'Special case when power rule exponent n = −1.' }
+  ];
+
+  let filter = 'all';
+  const getSaved = () => { try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch(_e){ return []; } };
+  const setSaved = (arr) => { try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch(_e){} };
+
+  function render() {
+    const q = document.getElementById('cheatSearch').value.trim().toLowerCase();
+    const saved = getSaved();
+    const items = FORMULAS.filter(f => {
+      const fOk = filter === 'all' || (filter === 'saved' ? saved.includes(f.id) : f.cls === filter);
+      const qOk = !q || f.name.toLowerCase().includes(q) || f.eq.toLowerCase().includes(q) || f.topic.toLowerCase().includes(q) || f.note.toLowerCase().includes(q);
+      return fOk && qOk;
+    });
+    document.getElementById('cheatCount').textContent = `${items.length} formula(s) shown · ${saved.length} saved`;
+    const grid = document.getElementById('formulaGrid');
+    if (!items.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;border:1px dashed var(--border-strong);border-radius:12px;color:var(--text-500)">No formulas matched. Try clearing search or saving a formula first!</div>`;
+      return;
+    }
+    grid.innerHTML = items.map(f => {
+      const isFav = saved.includes(f.id);
+      return `<div class="f-card">
+        <div class="mh-label-row">
+          <span class="mh-stat-lbl" style="margin:0">Class ${f.cls} · ${f.topic}</span>
+          <div style="display:flex;gap:4px">
+            <button type="button" class="mh-icon-btn ${isFav?'is-fav':''}" style="height:28px;min-width:28px;padding:0" data-save="${f.id}" aria-label="Save formula"><i class="${isFav?'fas':'far'} fa-heart"></i></button>
+            <button type="button" class="mh-icon-btn" style="height:28px;min-width:28px;padding:0" data-copyf="${MathHub.escapeHtml(f.eq)}" aria-label="Copy formula"><i class="fas fa-copy"></i></button>
+          </div>
+        </div>
+        <div style="font-weight:700;font-size:.92rem;color:var(--text-900)">${MathHub.escapeHtml(f.name)}</div>
+        <div class="f-eq">${MathHub.escapeHtml(f.eq)}</div>
+        <details><summary style="cursor:pointer;font-size:.76rem;color:var(--text-500);font-weight:600">When to use</summary><p style="font-size:.8rem;color:var(--text-600);margin-top:4px">${MathHub.escapeHtml(f.note)}</p></details>
+      </div>`;
+    }).join('');
+
+    grid.querySelectorAll('[data-save]').forEach(btn => btn.addEventListener('click', () => {
+      const id = btn.dataset.save; let s = getSaved();
+      s = s.includes(id) ? s.filter(x => x !== id) : s.concat(id);
+      setSaved(s); MathHub.toast(s.includes(id) ? 'Formula saved!' : 'Removed from saved'); render();
+    }));
+    grid.querySelectorAll('[data-copyf]').forEach(btn => btn.addEventListener('click', () => MathHub.copyText(btn.dataset.copyf, 'Formula copied!')));
+  }
+
+  document.querySelectorAll('[data-cf]').forEach(btn => btn.addEventListener('click', () => {
+    filter = btn.dataset.cf;
+    document.querySelectorAll('[data-cf]').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  }));
+  document.getElementById('cheatSearch').addEventListener('input', render);
+  render();
+})();
+
+</script>
 </body>
 </html>

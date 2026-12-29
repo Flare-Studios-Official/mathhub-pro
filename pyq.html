@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-study">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -37,180 +40,102 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--green:#059669;--purple:#7c3aed;--orange:#d97706;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+.pyq-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:640px){.pyq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pyq-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:8px}
+.pyq-done{border-color:#86efac;background:#f0fdf4}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* PYQ UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;position:relative;z-index:10;}
-
-.pyq-filter { display:flex; gap:1rem; margin-bottom:2.5rem; flex-wrap:wrap; background:var(--gray-50); padding:1.5rem; border-radius:12px; border:1px solid var(--gray-200); align-items:center; justify-content:space-between; }
-.pyq-filter-title { font-family:'Poppins',sans-serif; font-size:1.1rem; color:var(--gray-800); margin-bottom:0; }
-.filter-options { display:flex; gap:0.5rem; flex-wrap:wrap; }
-.filter-btn { background:var(--white); border:1.5px solid var(--gray-300); color:var(--gray-700); padding:0.6rem 1.2rem; border-radius:50px; font-size:0.95rem; font-weight:600; cursor:pointer; transition:.2s; }
-.filter-btn.active { background:var(--blue); color:var(--white); border-color:var(--blue); }
-.filter-btn:hover:not(.active) { background:var(--gray-100); }
-
-.pyq-section { display:none; animation: fadeIn 0.4s ease; }
-.pyq-section.active { display:block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-.pyq-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.5rem; }
-.pyq-card { border:1px solid var(--gray-200); border-radius:12px; padding:1.5rem; transition:0.3s; background:var(--white); display:flex; flex-direction:column; }
-.pyq-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-md); border-color:var(--blue-light); }
-.pyq-icon { font-size:2.5rem; margin-bottom:1rem; }
-.pyq-class { font-size:0.75rem; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.25rem; display:block; }
-.pyq-title { font-size:1.2rem; font-weight:700; color:var(--gray-900); margin-bottom:0.5rem; font-family:'Poppins', sans-serif; }
-.pyq-desc { font-size:0.9rem; color:var(--gray-600); margin-bottom:1.5rem; flex-grow:1; }
-.download-btn { display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; background:var(--gray-100); color:var(--gray-800); padding:0.8rem; border-radius:8px; font-weight:600; font-size:0.95rem; transition:0.2s; width:100%; border:1px solid var(--gray-200); }
-.download-btn:hover { background:var(--blue); color:var(--white); border-color:var(--blue); }
-.official-link { display:block; text-align:center; margin-top:2rem; padding:1rem; background:var(--blue-light); color:var(--blue-dark); border-radius:8px; font-weight:600; font-size:0.95rem; text-decoration:none; transition:0.2s; border:1px solid rgba(29,78,216,0.2); }
-.official-link:hover { background:var(--blue); color:var(--white); }
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .pyq-filter{flex-direction:column; align-items:flex-start;}}
 </style>
 </head>
-<body>
+<body class="theme-study">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
+      <a href="ncert.html">NCERT</a>
       <a href="pyq.html">PYQ Papers</a>
-      <a href="ncert.html">NCERT Hub</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Previous Year Question Papers</h1>
-  <p>Access official CBSE board papers to master exam patterns and time management.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>PYQ</span><span>X</span><span>XII</span><span>CBSE</span><span>📄</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Study resources</span>
+      <span>/</span>
+      <span>Previous Year Question Papers</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-archive"></i></span> Previous Year Question Papers</h1>
+    <p>Filter official CBSE Class 10 & 12 board archives, search subjects, and track practiced papers locally.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    
-    <div class="pyq-filter">
-      <h3 class="pyq-filter-title"><i class="fas fa-filter"></i> Filter by Class:</h3>
-      <div class="filter-options">
-        <button class="filter-btn active" onclick="showCategory('class10')">Class 10 (SSC)</button>
-        <button class="filter-btn" onclick="showCategory('class12')">Class 12 (HSC)</button>
-      </div>
-    </div>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Previous Year Question Papers interactive workspace">
 
-    <div id="class10" class="pyq-section active">
-      <div class="pyq-grid">
-        <div class="pyq-card">
-          <div class="pyq-icon" style="color:var(--blue);"><i class="fas fa-calculator"></i></div>
-          <span class="pyq-class">Class 10</span>
-          <h3 class="pyq-title">Mathematics (Standard)</h3>
-          <p class="pyq-desc">Comprehensive archives including quadratic equations, trigonometry, and statistics from recent board examinations.</p>
-          <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener" class="download-btn"><i class="fas fa-external-link-alt"></i> Access CBSE Archive</a>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="mh-grid-2" style="gap:10px;align-items:end">
+        <div class="mh-field">
+          <label class="mh-label" for="pyqSearch">Search Papers</label>
+          <input type="search" id="pyqSearch" class="mh-input" placeholder="e.g. Maths, Physics, Science...">
         </div>
-        
-        <div class="pyq-card">
-          <div class="pyq-icon" style="color:var(--green);"><i class="fas fa-flask"></i></div>
-          <span class="pyq-class">Class 10</span>
-          <h3 class="pyq-title">Science</h3>
-          <p class="pyq-desc">Official physics, chemistry, and biology integrated papers. Analyze repeated questions on optics and chemical reactions.</p>
-          <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener" class="download-btn"><i class="fas fa-external-link-alt"></i> Access CBSE Archive</a>
-        </div>
-
-        <div class="pyq-card">
-          <div class="pyq-icon" style="color:var(--orange);"><i class="fas fa-globe-asia"></i></div>
-          <span class="pyq-class">Class 10</span>
-          <h3 class="pyq-title">Social Science</h3>
-          <p class="pyq-desc">History, Geography, Political Science, and Economics. Review map-pointing patterns and long-answer formats.</p>
-          <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener" class="download-btn"><i class="fas fa-external-link-alt"></i> Access CBSE Archive</a>
+        <div class="mh-field">
+          <span class="mh-label">Class</span>
+          <div class="mh-chips" id="pyqClassChips">
+            <button type="button" class="mh-chip active" data-pc="all">All Classes</button>
+            <button type="button" class="mh-chip" data-pc="10">Class 10 (SSC)</button>
+            <button type="button" class="mh-chip" data-pc="12">Class 12 (HSC)</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div id="class12" class="pyq-section">
-      <div class="pyq-grid">
-        <div class="pyq-card">
-          <div class="pyq-icon" style="color:var(--blue);"><i class="fas fa-square-root-variable"></i></div>
-          <span class="pyq-class">Class 12</span>
-          <h3 class="pyq-title">Mathematics</h3>
-          <p class="pyq-desc">Master calculus, 3D geometry, and matrices. Access papers vital for both board scores and JEE main preparation.</p>
-          <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener" class="download-btn"><i class="fas fa-external-link-alt"></i> Access CBSE Archive</a>
-        </div>
-        
-        <div class="pyq-card">
-          <div class="pyq-icon" style="color:var(--purple);"><i class="fas fa-atom"></i></div>
-          <span class="pyq-class">Class 12</span>
-          <h3 class="pyq-title">Physics</h3>
-          <p class="pyq-desc">Review critical derivations, electrostatics, and modern physics numerical problems from past examiners.</p>
-          <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener" class="download-btn"><i class="fas fa-external-link-alt"></i> Access CBSE Archive</a>
-        </div>
-
-        <div class="pyq-card">
-          <div class="pyq-icon" style="color:var(--green);"><i class="fas fa-vial"></i></div>
-          <span class="pyq-class">Class 12</span>
-          <h3 class="pyq-title">Chemistry</h3>
-          <p class="pyq-desc">Analyze trends in organic reaction mechanisms, physical chemistry calculations, and inorganic theory.</p>
-          <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener" class="download-btn"><i class="fas fa-external-link-alt"></i> Access CBSE Archive</a>
-        </div>
+      <div class="mh-label-row" style="flex-wrap:wrap">
+        <span id="pyqCount" style="font-size:.82rem;font-weight:600;color:var(--text-500)"></span>
+        <span id="pyqChecklistStat" class="mh-value-badge">0 / 6 Practiced</span>
       </div>
+
+      <div class="pyq-grid" id="pyqGrid"></div>
+
+      <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener" class="mh-btn mh-btn-soft" style="width:100%">
+        <i class="fas fa-university"></i> Open Official CBSE Question Paper Archive ↗
+      </a>
     </div>
 
-    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener" class="official-link">
-      <i class="fas fa-university" style="margin-right:0.5rem;"></i> Visit the Official CBSE Central Board Archival Portal for all subjects and years.
-    </a>
-
-  </div>
-
-  <script>
-    function showCategory(catId) {
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-      
-      document.querySelectorAll('.pyq-section').forEach(sec => sec.classList.remove('active'));
-      document.getElementById(catId).classList.add('active');
-    }
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Why Previous Year Question Papers (PYQs) Are Your Ultimate CBSE Board Exam Strategy</h2>
     <p>Preparing for the Central Board of Secondary Education (CBSE) Class 10 and Class 12 board examinations is one of the most critical and stress-inducing milestones in an Indian student's academic journey. Students often spend thousands of hours memorizing textbooks, attending coaching classes, and watching tutorial videos. However, one of the most powerful, proven, and absolutely free strategies for securing a 95%+ score is frequently overlooked: the rigorous analysis and solving of Previous Year Question Papers (PYQs). The MathHub Pro PYQ Hub provides direct, organized access to these essential historical documents, allowing students to train exactly the way they will be tested.</p>
     
@@ -230,46 +155,129 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>Students should utilize the papers linked in our MathHub Pro directory to conduct timed mock exams at home. Sit at a clear desk, set a strict three-hour timer, and attempt a full Class 12 Physics or Class 10 Mathematics paper without any external help. This practice forces you to learn how to allocate your minutes—deciding when to push through a tough calculus problem and when to move on to secure easier marks elsewhere. After the simulation, utilize the official CBSE marking schemes (often released alongside the papers) to grade yourself. The marking schemes reveal exactly where examiners award partial credit for formulas and steps, teaching you how to present your answers perfectly.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="pyq.html">PYQ Archives</a></li>
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="cheat.html">Cheat Sheets</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="calculus.html">Calculus Engine</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('pyq');
+
+(function(){
+  const DONE_KEY = 'mh_pyq_done_v1';
+  const PAPERS = [
+    { id:'10-math', cls:'10', subj:'Mathematics (Standard)', icon:'fa-calculator', color:'#1d4ed8', desc:'Quadratic equations, trigonometry, surface areas, and statistics from official board exams.' },
+    { id:'10-sci', cls:'10', subj:'Science', icon:'fa-flask', color:'#059669', desc:'Integrated physics, chemistry, and biology papers highlighting optics, reactions, and electricity.' },
+    { id:'10-sst', cls:'10', subj:'Social Science', icon:'fa-globe-asia', color:'#d97706', desc:'History, Geography, Political Science, and Economics with map-pointing and long-answer patterns.' },
+    { id:'12-math', cls:'12', subj:'Mathematics', icon:'fa-square-root-variable', color:'#1d4ed8', desc:'Calculus, 3D geometry, vectors, and matrices — vital for CBSE boards and JEE Main prep.' },
+    { id:'12-phy', cls:'12', subj:'Physics', icon:'fa-atom', color:'#4f46e5', desc:'Core derivations, electrostatics, optics, and modern physics numerical problems.' },
+    { id:'12-chem', cls:'12', subj:'Chemistry', icon:'fa-vial', color:'#059669', desc:'Organic reaction mechanisms, physical chemistry numericals, and inorganic reasoning.' }
+  ];
+  let clsFilter = 'all';
+  const getDone = () => { try { return JSON.parse(localStorage.getItem(DONE_KEY)||'[]'); } catch(_e){ return []; } };
+  const setDone = (a) => { try { localStorage.setItem(DONE_KEY, JSON.stringify(a)); } catch(_e){} };
+
+  function render() {
+    const q = document.getElementById('pyqSearch').value.trim().toLowerCase();
+    const done = getDone();
+    const list = PAPERS.filter(p => (clsFilter === 'all' || p.cls === clsFilter) && (!q || p.subj.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || ('class '+p.cls).includes(q)));
+    document.getElementById('pyqCount').textContent = `Showing ${list.length} subject archive(s)`;
+    document.getElementById('pyqChecklistStat').textContent = `${done.length} / ${PAPERS.length} Practiced`;
+    const grid = document.getElementById('pyqGrid');
+    if (!list.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;border:1px dashed var(--border-strong);border-radius:12px;color:var(--text-500)">No papers match your search. Reset filters to view all subjects.</div>`;
+      return;
+    }
+    grid.innerHTML = list.map(p => {
+      const isDone = done.includes(p.id);
+      return `<div class="pyq-card ${isDone?'pyq-done':''}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:36px;height:36px;border-radius:10px;background:${p.color}1a;color:${p.color};display:inline-flex;align-items:center;justify-content:center"><i class="fas ${p.icon}"></i></span>
+            <div><div class="mh-stat-lbl" style="margin:0">Class ${p.cls}</div><h3 style="font-size:.96rem">${p.subj}</h3></div>
+          </div>
+          <button type="button" class="mh-chip ${isDone?'active':''}" data-done="${p.id}" style="min-height:28px;font-size:.7rem"><i class="fas fa-check"></i> ${isDone?'Practiced':'Mark'}</button>
+        </div>
+        <p style="font-size:.83rem;color:var(--text-600);line-height:1.5">${p.desc}</p>
+        <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener" class="mh-btn mh-btn-primary mh-btn-sm"><i class="fas fa-external-link-alt"></i> Access CBSE Archive</a>
+      </div>`;
+    }).join('');
+    grid.querySelectorAll('[data-done]').forEach(btn => btn.addEventListener('click', () => {
+      const id = btn.dataset.done; let d = getDone();
+      d = d.includes(id) ? d.filter(x => x !== id) : d.concat(id);
+      setDone(d); MathHub.toast(d.includes(id) ? 'Marked as practiced!' : 'Unmarked'); render();
+    }));
+  }
+
+  document.querySelectorAll('[data-pc]').forEach(btn => btn.addEventListener('click', () => {
+    clsFilter = btn.dataset.pc;
+    document.querySelectorAll('[data-pc]').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  }));
+  document.getElementById('pyqSearch').addEventListener('input', render);
+  render();
+})();
+
+</script>
 </body>
 </html>

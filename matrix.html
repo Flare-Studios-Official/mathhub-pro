@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-mathematics">
 <head>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-9069263337314949">
@@ -39,203 +42,112 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/mh-interactive.css">
 
 <style>
-/* GLOBAL STYLES */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#dbeafe;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow:0 4px 6px rgba(0,0,0,.07);--shadow-md:0 10px 15px rgba(0,0,0,.08);--radius-lg:16px;}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7;}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--gray-900)}
-a{text-decoration:none;color:inherit}
 
-/* NAVIGATION */
-.site-nav{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blue-dark);display:flex;align-items:center;gap:0.5rem;}
-.nav-logo span{color:var(--blue)}
-.nav-links{display:flex;gap:.25rem}
-.nav-links a{padding:.4rem .8rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:.2s}
-.nav-links a:hover{color:var(--blue);background:var(--blue-light)}
+.mat-box{display:inline-grid;gap:6px;padding:10px 14px;border-left:3px solid var(--accent-dark);border-right:3px solid var(--accent-dark);border-radius:10px;background:var(--surface-alt)}
+.mat-cell{width:58px;height:44px;text-align:center;border:1.5px solid var(--border-strong);border-radius:8px;font-weight:700;font-size:.95rem;background:#fff;color:var(--text-900)}
+.mat-cell:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.mat-out-cell{min-width:56px;padding:8px 10px;text-align:center;background:#fff;border:1px solid var(--border);border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent-dark)}
+.mat-pair{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center;margin:14px 0}
 
-/* PAGE SPECIFIC */
-.inner-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);color:var(--white);padding:40px 1.5rem 80px;text-align:center;}
-.inner-hero h1{font-size:2.2rem;margin-bottom:0.5rem;color:var(--white);}
-.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
-
-/* MATRIX UI */
-.tool-container{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;margin:-40px auto 3rem;max-width:800px;position:relative;z-index:10;}
-.matrix-dim-toggle{display:flex;gap:1rem;margin-bottom:1.5rem;border-bottom:2px solid var(--gray-200);padding-bottom:1rem;justify-content:center;}
-.dim-btn{background:none;border:none;font-size:1.1rem;font-weight:600;color:var(--gray-500);cursor:pointer;padding:0.5rem 1rem;border-radius:8px;transition:0.2s;}
-.dim-btn.active{background:var(--blue-light);color:var(--blue);}
-
-.matrix-grid-container{display:flex;justify-content:center;margin-bottom:2rem;}
-.matrix-wrapper{display:inline-grid;gap:0.5rem;padding:1rem;border-left:3px solid var(--gray-800);border-right:3px solid var(--gray-800);border-radius:8px;}
-.grid-2x2{grid-template-columns:repeat(2, 1fr);}
-.grid-3x3{grid-template-columns:repeat(3, 1fr);}
-
-.matrix-input{width:60px;height:60px;text-align:center;font-size:1.2rem;border:1.5px solid var(--gray-300);border-radius:8px;font-family:'Inter',sans-serif;font-weight:600;}
-.matrix-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-light);}
-
-.action-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
-.btn-action{background:var(--gray-800);color:var(--white);border:none;padding:0.8rem 1.5rem;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;transition:.2s;}
-.btn-action:hover{background:var(--blue);}
-
-/* RESULT UI */
-.result-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:2rem;margin-top:2rem;display:none;text-align:center;}
-.result-box.active{display:block;}
-.result-title{font-size:0.9rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;}
-.result-val{font-size:1.5rem;font-weight:800;color:var(--blue-dark);font-family:'Poppins',sans-serif;}
-
-/* SEO & ADS */
-.seo-content{max-width:900px;margin:0 auto 4rem;background:var(--white);padding:3rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
-.seo-content h2, .seo-content h3{color:var(--blue-dark);margin:1.5rem 0 1rem; line-height:1.4;}
-.seo-content p, .seo-content ul{color:var(--gray-600);line-height:1.9;margin-bottom:1.25rem; font-size:1.05rem;}
-.seo-content ul{padding-left:1.5rem;}
-.ad-unit{background:var(--gray-50);border:1px dashed var(--gray-300);border-radius:8px;padding:1rem;text-align:center;margin:2rem auto;max-width:900px;}
-
-/* FOOTER */
-footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1280px;margin:0 auto 2.5rem;}
-.footer-bottom{border-top:1px solid var(--gray-700);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;}
-.footer-bottom a{font-size:0.8rem;margin-left:1rem;color:var(--gray-400);}
-
-@media(max-width:768px){.nav-links{display:none;} .matrix-input{width:50px;height:50px;font-size:1rem;}}
 </style>
 </head>
-<body>
+<body class="theme-mathematics">
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>MathHub</span>Pro</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+<header class="mh-nav">
+  <div class="mh-nav-inner">
+    <a href="index.html" class="mh-nav-logo" aria-label="MathHub Pro Home">
+      <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+      <span>MathHub <span class="brand-accent">Pro</span></span>
+    </a>
+    <nav class="mh-nav-links" aria-label="Primary navigation">
+      <a href="index.html#tools">All Tools</a>
       <a href="solver.html">AI Solver</a>
-      <a href="calculus.html">Calculus Engine</a>
-      <a href="matrix.html">Matrix Engine</a>
+      <a href="ncert.html">NCERT</a>
+      <a href="pyq.html">PYQ Papers</a>
+      <a href="game.html">Games</a>
+    </nav>
+    <div class="mh-nav-actions">
+      <button type="button" class="mh-icon-btn" id="mhFavBtn" aria-pressed="false" aria-label="Save tool to favorites">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span class="mh-btn-label">Save</span>
+      </button>
+      <button type="button" class="mh-icon-btn" id="mhRandomBtn" aria-label="Open a random tool" title="Random Tool">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <a href="index.html#tools" class="mh-back-btn">
+        <i class="fas fa-grid-2 fas fa-grip" aria-hidden="true"></i>
+        <span class="mh-btn-label">Tools</span>
+      </a>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="inner-hero">
-  <h1>Matrix Engine</h1>
-  <p>Calculate determinants, transposes, and solve linear structures.</p>
+<section class="mh-tool-hero">
+  <div class="mh-hero-floats" aria-hidden="true"><span>[A]</span><span>det</span><span>A⁻¹</span><span>×</span><span>I</span></div>
+  <div class="mh-tool-hero-inner">
+    <div class="mh-tool-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Mathematics</span>
+      <span>/</span>
+      <span>Matrix Engine</span>
+    </div>
+    <h1><span class="mh-hero-ico" aria-hidden="true"><i class="fas fa-border-all"></i></span> Matrix Engine</h1>
+    <p>Interactive 2×2 and 3×3 matrix workspace for determinants, inverses, transposes, sums, and multiplication.</p>
+  </div>
 </section>
 
-<div class="container">
-  
-  <div class="tool-container">
-    <div class="matrix-dim-toggle">
-      <button class="dim-btn active" id="btn2x2" onclick="setDim(2)">2x2 Matrix</button>
-      <button class="dim-btn" id="btn3x3" onclick="setDim(3)">3x3 Matrix</button>
+<main class="mh-container mh-main">
+  <section class="mh-workbench" aria-label="Matrix Engine interactive workspace">
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="mh-chips">
+        <button type="button" class="mh-chip active" id="btn2x2" data-dim="2">2 × 2 Matrix</button>
+        <button type="button" class="mh-chip" id="btn3x3" data-dim="3">3 × 3 Matrix</button>
+      </div>
+      <div class="mh-chips">
+        <button type="button" class="mh-chip" id="matIdentityBtn">Identity I</button>
+        <button type="button" class="mh-chip" id="matRandBtn">Random Fill</button>
+        <button type="button" class="mh-chip" id="matClearBtn">Clear</button>
+      </div>
     </div>
 
-    <div class="matrix-grid-container">
-      <div class="matrix-wrapper grid-2x2" id="matrixGrid">
-        </div>
+    <div class="mh-tabs" role="tablist" aria-label="Matrix operations">
+      <button type="button" class="mh-tab active" data-mop="det">Det &amp; Inverse (A)</button>
+      <button type="button" class="mh-tab" data-mop="trans">Transpose (Aᵀ)</button>
+      <button type="button" class="mh-tab" data-mop="add">A + B</button>
+      <button type="button" class="mh-tab" data-mop="sub">A − B</button>
+      <button type="button" class="mh-tab" data-mop="mul">A × B</button>
     </div>
 
-    <div class="action-buttons">
-      <button class="btn-action" onclick="calcDeterminant()">Find Determinant |A|</button>
-      <button class="btn-action" onclick="calcTranspose()">Find Transpose Aᵀ</button>
-      <button class="btn-action" onclick="clearMatrix()">Clear Grid</button>
+    <div class="mat-pair">
+      <div style="text-align:center">
+        <div class="mh-stat-lbl" style="margin-bottom:6px">Matrix A</div>
+        <div class="mat-box" id="matA"></div>
+      </div>
+      <span id="matOpSym" style="display:none;font-size:1.5rem;font-weight:800;color:var(--accent-dark)">+</span>
+      <div id="matBWrap" style="text-align:center;display:none">
+        <div class="mh-stat-lbl" style="margin-bottom:6px">Matrix B</div>
+        <div class="mat-box" id="matB"></div>
+      </div>
     </div>
 
-    <div class="result-box" id="resultBox">
-      <div class="result-title" id="resTitle">Result</div>
-      <div class="result-val" id="resVal"></div>
+    <div class="mh-result-panel" id="matResPanel" style="margin-top:14px;text-align:center">
+      <div class="mh-stat-lbl" id="matResLabel">Determinant &amp; Inverse of A</div>
+      <div id="matResultBody" style="margin-top:10px"></div>
     </div>
-  </div>
 
-  <script>
-    let currentDim = 2;
-
-    function renderGrid() {
-      const grid = document.getElementById('matrixGrid');
-      grid.className = `matrix-wrapper grid-${currentDim}x${currentDim}`;
-      grid.innerHTML = '';
-      for(let i=0; i<currentDim; i++) {
-        for(let j=0; j<currentDim; j++) {
-          const inp = document.createElement('input');
-          inp.type = 'number';
-          inp.className = 'matrix-input';
-          inp.id = `m_${i}_${j}`;
-          inp.value = "0";
-          grid.appendChild(inp);
-        }
-      }
-    }
-
-    function setDim(dim) {
-      currentDim = dim;
-      document.getElementById('btn2x2').classList.remove('active');
-      document.getElementById('btn3x3').classList.remove('active');
-      document.getElementById(`btn${dim}x${dim}`).classList.add('active');
-      renderGrid();
-      document.getElementById('resultBox').classList.remove('active');
-    }
-
-    function getMatrix() {
-      let m = [];
-      for(let i=0; i<currentDim; i++) {
-        let row = [];
-        for(let j=0; j<currentDim; j++) {
-          let val = parseFloat(document.getElementById(`m_${i}_${j}`).value);
-          if(isNaN(val)) val = 0;
-          row.push(val);
-        }
-        m.push(row);
-      }
-      return m;
-    }
-
-    function calcDeterminant() {
-      const m = getMatrix();
-      let det = 0;
-      if(currentDim === 2) {
-        det = (m[0][0]*m[1][1]) - (m[0][1]*m[1][0]);
-      } else if(currentDim === 3) {
-        det = m[0][0]*((m[1][1]*m[2][2]) - (m[1][2]*m[2][1])) -
-              m[0][1]*((m[1][0]*m[2][2]) - (m[1][2]*m[2][0])) +
-              m[0][2]*((m[1][0]*m[2][1]) - (m[1][1]*m[2][0]));
-      }
-      
-      document.getElementById('resTitle').innerText = "Determinant |A|";
-      document.getElementById('resVal').innerHTML = det;
-      document.getElementById('resultBox').classList.add('active');
-    }
-
-    function calcTranspose() {
-      const m = getMatrix();
-      let html = `<div style="display:inline-grid; gap:0.5rem; grid-template-columns:repeat(${currentDim}, 1fr); text-align:center;">`;
-      
-      for(let i=0; i<currentDim; i++) {
-        for(let j=0; j<currentDim; j++) {
-          // Transpose swaps i and j
-          html += `<div style="padding:0.5rem; font-size:1.2rem; border:1px solid var(--gray-300); border-radius:4px; background:var(--white);">${m[j][i]}</div>`;
-        }
-      }
-      html += `</div>`;
-      
-      document.getElementById('resTitle').innerText = "Transpose Matrix Aᵀ";
-      document.getElementById('resVal').innerHTML = html;
-      document.getElementById('resultBox').classList.add('active');
-    }
-
-    function clearMatrix() {
-      renderGrid();
-      document.getElementById('resultBox').classList.remove('active');
-    }
-
-    // Initialize
-    renderGrid();
-  </script>
+  </section>
 
   <div class="ad-unit">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <article class="seo-content">
+<article class="seo-content">
     <h2>Decoding Linear Algebra with the MathHub Pro Matrix Engine</h2>
     <p>In the vast landscape of advanced mathematics, linear algebra holds a place of unique importance. At the core of linear algebra is the concept of a matrix—a rectangular array or grid of numbers, symbols, or expressions arranged in specific rows and columns. While initially developed as a concise way to solve large systems of simultaneous linear equations, matrices have evolved into a foundational mathematical tool used in physics, engineering, computer science, and economics. The MathHub Pro Matrix Engine is specifically designed to handle these complex grids, providing users with instantaneous calculations for determinants, transposes, and other essential grid operations.</p>
     
@@ -256,46 +168,201 @@ footer{background:var(--gray-900);color:var(--gray-300);padding:3rem 1.5rem 1.5r
     <p>Beyond the classroom, matrices are the invisible engines powering modern technology. Every time you play a 3D video game or watch a CGI-heavy movie, your computer's graphics processing unit (GPU) is performing millions of matrix multiplications every second to rotate, scale, and render 3D objects onto a 2D screen. In the realm of data science, machine learning algorithms and neural networks rely almost entirely on matrix operations to process massive datasets. Even the encryption protocols that keep your online banking secure rely on complex mathematical matrices to encode and decrypt sensitive information. By mastering the fundamentals with the MathHub Pro Matrix Engine, you are learning the mathematical language that drives the modern digital world.</p>
   </article>
 
-  <div class="ad-unit">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </div>
+  <section class="mh-related" aria-labelledby="mhRelatedHeading">
+    <div class="mh-related-head">
+      <h2 id="mhRelatedHeading">Explore Related Tools</h2>
+      <a href="index.html#tools">View all 21 tools →</a>
+    </div>
+    <div class="mh-related-grid" id="mhRelatedGrid"></div>
+  </section>
+</main>
 
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3 style="color:#fff;font-size:1.2rem;margin-bottom:1rem;font-family:'Poppins'">MathHub Pro</h3>
-      <p style="font-size:0.85rem;line-height:1.6;">India's most comprehensive free mathematics platform. Built with love in India.</p>
+<footer class="mh-footer">
+  <div class="mh-footer-inner">
+    <div class="mh-footer-grid">
+      <div>
+        <div class="mh-footer-brand">
+          <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
+          MathHub Pro
+        </div>
+        <p>Free, interactive mathematics, science, finance, and study tools built in India for students and everyday problem-solvers.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gst.html">GST Calculator</a></li>
+          <li><a href="age.html">Age Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="unit.html">Unit Converter</a></li>
+          <li><a href="compound.html">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Math &amp; Science</h4>
+        <ul>
+          <li><a href="solver.html">AI Math Solver</a></li>
+          <li><a href="trig.html">Trigonometry</a></li>
+          <li><a href="calculus.html">Calculus Hub</a></li>
+          <li><a href="matrix.html">Matrix Engine</a></li>
+          <li><a href="quadratic.html">Quadratic Solver</a></li>
+          <li><a href="graphs.html">Graph Plotter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Tools</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="solver.html">AI Math Solver</a></li>
-        <li><a href="calculus.html">Calculus Engine</a></li>
-        <li><a href="matrix.html">Matrix Engine</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 style="color:#fff;margin-bottom:1rem;">Resources</h4>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
-        <li><a href="ncert.html">NCERT Hub</a></li>
-        <li><a href="pyq.html">PYQ Papers</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span class="current-year">2026</span> MathHub Pro | All Rights Reserved.</p>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="dmca.html">DMCA Policy</a>
-      <a href="contact.html">Contact Us</a>
+    <div class="mh-footer-bottom">
+      <p>© <span class="current-year">2026</span> MathHub Pro · India · Not affiliated with CBSE or NCERT</p>
+      <div class="mh-footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </div>
 </footer>
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script src="assets/mh-interactive.js"></script>
+<script>
+MathHub.initToolPage('matrix');
+
+(function(){
+  let dim = 2, op = 'det';
+  const defA2 = [[4,7],[2,6]], defB2 = [[1,3],[5,2]];
+  const defA3 = [[2,1,1],[1,3,2],[1,0,0]], defB3 = [[1,0,2],[0,1,1],[2,1,0]];
+
+  function renderMatrices(aVals, bVals) {
+    const mA = document.getElementById('matA'), mB = document.getElementById('matB');
+    mA.style.gridTemplateColumns = `repeat(${dim}, 1fr)`;
+    mB.style.gridTemplateColumns = `repeat(${dim}, 1fr)`;
+    mA.innerHTML = ''; mB.innerHTML = '';
+    for (let r = 0; r < dim; r++) {
+      for (let c = 0; c < dim; c++) {
+        const ia = document.createElement('input');
+        ia.type = 'number'; ia.className = 'mat-cell'; ia.step = 'any'; ia.id = `a_${r}_${c}`;
+        ia.value = aVals ? aVals[r][c] : 0; ia.addEventListener('input', compute);
+        mA.appendChild(ia);
+        const ib = document.createElement('input');
+        ib.type = 'number'; ib.className = 'mat-cell'; ib.step = 'any'; ib.id = `b_${r}_${c}`;
+        ib.value = bVals ? bVals[r][c] : 0; ib.addEventListener('input', compute);
+        mB.appendChild(ib);
+      }
+    }
+    compute();
+  }
+
+  function readMat(prefix) {
+    const m = [];
+    for (let r = 0; r < dim; r++) {
+      const row = [];
+      for (let c = 0; c < dim; c++) row.push(parseFloat(document.getElementById(`${prefix}_${r}_${c}`).value) || 0);
+      m.push(row);
+    }
+    return m;
+  }
+
+  function det(m) {
+    if (m.length === 2) return m[0][0]*m[1][1] - m[0][1]*m[1][0];
+    return m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])
+         - m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])
+         + m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+  }
+
+  function inverse(m) {
+    const d = det(m);
+    if (Math.abs(d) < 1e-12) return null;
+    if (m.length === 2) {
+      return [[m[1][1]/d, -m[0][1]/d], [-m[1][0]/d, m[0][0]/d]];
+    }
+    const cof = [];
+    for (let r = 0; r < 3; r++) {
+      cof.push([]);
+      for (let c = 0; c < 3; c++) {
+        const sub = [];
+        for (let i = 0; i < 3; i++) if (i !== r) {
+          const row = [];
+          for (let j = 0; j < 3; j++) if (j !== c) row.push(m[i][j]);
+          sub.push(row);
+        }
+        cof[r][c] = ((r+c)%2===0 ? 1 : -1) * (sub[0][0]*sub[1][1]-sub[0][1]*sub[1][0]);
+      }
+    }
+    return [0,1,2].map(r => [0,1,2].map(c => cof[c][r]/d));
+  }
+
+  function renderOutGrid(m) {
+    return `<div class="mat-box" style="grid-template-columns:repeat(${m.length},1fr)">` +
+      m.flat().map(v => `<div class="mat-out-cell">${Number(v.toFixed(3))}</div>`).join('') +
+      `</div>`;
+  }
+
+  function compute() {
+    const A = readMat('a'), B = readMat('b');
+    const needB = op === 'add' || op === 'sub' || op === 'mul';
+    document.getElementById('matBWrap').style.display = needB ? 'block' : 'none';
+    document.getElementById('matOpSym').style.display = needB ? 'inline' : 'none';
+    document.getElementById('matOpSym').textContent = op === 'add' ? '+' : (op === 'sub' ? '−' : '×');
+    const body = document.getElementById('matResultBody');
+    const lbl = document.getElementById('matResLabel');
+
+    if (op === 'det') {
+      lbl.textContent = `Determinant & Inverse of A (${dim}×${dim})`;
+      const d = det(A), inv = inverse(A);
+      body.innerHTML = `<div class="mh-big-num" style="margin-bottom:10px">det(A) = ${Number(d.toFixed(4))}</div>` +
+        (inv ? `<div class="mh-stat-lbl" style="margin-bottom:6px">Inverse A⁻¹</div>${renderOutGrid(inv)}`
+             : `<div class="mh-alert mh-alert-err" style="max-width:420px;margin:0 auto"><i class="fas fa-circle-info"></i><span>Singular matrix (det = 0): Inverse does not exist.</span></div>`);
+    } else if (op === 'trans') {
+      lbl.textContent = 'Transpose Aᵀ (Rows swapped with Columns)';
+      const T = A[0].map((_, c) => A.map(row => row[c]));
+      body.innerHTML = renderOutGrid(T);
+    } else if (op === 'add' || op === 'sub') {
+      lbl.textContent = op === 'add' ? 'Sum (A + B)' : 'Difference (A − B)';
+      const R = A.map((row, r) => row.map((v, c) => op === 'add' ? v + B[r][c] : v - B[r][c]));
+      body.innerHTML = renderOutGrid(R);
+    } else {
+      lbl.textContent = 'Product (A × B)';
+      const R = A.map((row, r) => row.map((_, c) => A[r].reduce((sum, _, k) => sum + A[r][k]*B[k][c], 0)));
+      body.innerHTML = renderOutGrid(R);
+    }
+  }
+
+  document.querySelectorAll('[data-dim]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      dim = Number(btn.dataset.dim);
+      document.querySelectorAll('[data-dim]').forEach(b => b.classList.toggle('active', b === btn));
+      renderMatrices(dim === 2 ? defA2 : defA3, dim === 2 ? defB2 : defB3);
+    });
+  });
+  document.querySelectorAll('[data-mop]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      op = btn.dataset.mop;
+      document.querySelectorAll('[data-mop]').forEach(b => b.classList.toggle('active', b === btn));
+      compute();
+    });
+  });
+  document.getElementById('matIdentityBtn').addEventListener('click', () => {
+    const id = Array.from({length:dim}, (_,r) => Array.from({length:dim}, (_,c) => r===c?1:0));
+    renderMatrices(id, id);
+  });
+  document.getElementById('matRandBtn').addEventListener('click', () => {
+    const rnd = () => Array.from({length:dim}, () => Array.from({length:dim}, () => Math.floor(Math.random()*9) - 2));
+    renderMatrices(rnd(), rnd());
+  });
+  document.getElementById('matClearBtn').addEventListener('click', () => renderMatrices());
+
+  renderMatrices(defA2, defB2);
+})();
+
+</script>
 </body>
 </html>
