@@ -40,9 +40,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/mh-interactive.css">
+<script>try{if(localStorage.getItem("mh_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(_e){}</script>
 
 <style>
 
@@ -169,6 +170,22 @@
       </div>
     </div>
 
+    <div class="mh-divider"></div>
+    <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:8px">Interactive Single-Bit Logic Gate Schematic</h2>
+    <div class="mh-visual-box" style="flex-direction:row;flex-wrap:wrap;gap:14px;padding:16px">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button type="button" class="mh-btn mh-btn-sm" id="gateInA" style="min-width:96px;background:#059669;color:#fff">Input A = 1</button>
+        <button type="button" class="mh-btn mh-btn-sm" id="gateInB" style="min-width:96px;background:#64748b;color:#fff">Input B = 0</button>
+      </div>
+      <svg id="gateSvg" viewBox="0 0 274 96" width="274" height="96" aria-label="Interactive logic gate diagram"></svg>
+      <div class="mh-chips" id="gateTypeChips">
+        <button type="button" class="mh-chip active" data-gt="AND">AND</button>
+        <button type="button" class="mh-chip" data-gt="OR">OR</button>
+        <button type="button" class="mh-chip" data-gt="XOR">XOR</button>
+        <button type="button" class="mh-chip" data-gt="NAND">NAND</button>
+        <button type="button" class="mh-chip" data-gt="NOR">NOR</button>
+      </div>
+    </div>
   </section>
 
   <div class="ad-unit">
@@ -265,6 +282,7 @@
   </div>
 </footer>
 
+<script src="assets/mh-webgl.js"></script>
 <script src="assets/mh-interactive.js"></script>
 <script>
 MathHub.initToolPage('binary');
@@ -357,6 +375,36 @@ MathHub.initToolPage('binary');
   update();
 })();
 
+</script>
+<script>
+(function(){
+  let A = 1, B = 0, G = 'AND';
+  const btnA = document.getElementById('gateInA'), btnB = document.getElementById('gateInB'), svg = document.getElementById('gateSvg');
+  function outVal(){
+    if(G==='AND') return A&B; if(G==='OR') return A|B; if(G==='XOR') return A^B;
+    if(G==='NAND') return (A&B)^1; return (A|B)^1;
+  }
+  function render(){
+    const O = outVal();
+    const cA = A?'#059669':'#94a3b8', cB = B?'#059669':'#94a3b8', cO = O?'#059669':'#94a3b8';
+    btnA.textContent = 'Input A = ' + A; btnA.style.background = A?'#059669':'#64748b';
+    btnB.textContent = 'Input B = ' + B; btnB.style.background = B?'#059669':'#64748b';
+    svg.innerHTML =
+      `<line x1="10" y1="30" x2="88" y2="30" stroke="${cA}" stroke-width="5" stroke-linecap="round"/>`+
+      `<line x1="10" y1="66" x2="88" y2="66" stroke="${cB}" stroke-width="5" stroke-linecap="round"/>`+
+      `<rect x="88" y="14" width="88" height="68" rx="16" fill="var(--surface)" stroke="#059669" stroke-width="2.5"/>`+
+      `<text x="132" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text-900)">${G}</text>`+
+      `<line x1="176" y1="48" x2="232" y2="48" stroke="${cO}" stroke-width="5" stroke-linecap="round"/>`+
+      `<circle cx="242" cy="48" r="13" fill="${O?'#10b981':'#cbd5e1'}" stroke="#fff" stroke-width="2"/>`+
+      `<text x="242" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="${O?'#fff':'#334155'}">${O}</text>`;
+  }
+  btnA.addEventListener('click', ()=>{A=A^1; render();});
+  btnB.addEventListener('click', ()=>{B=B^1; render();});
+  document.querySelectorAll('[data-gt]').forEach(b=>b.addEventListener('click',()=>{
+    G=b.dataset.gt; document.querySelectorAll('[data-gt]').forEach(x=>x.classList.toggle('active',x===b)); render();
+  }));
+  render();
+})();
 </script>
 </body>
 </html>

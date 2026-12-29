@@ -40,9 +40,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/mh-interactive.css">
+<script>try{if(localStorage.getItem("mh_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(_e){}</script>
 
 <style>
 
@@ -140,6 +141,30 @@
       <div id="matResultBody" style="margin-top:10px"></div>
     </div>
 
+    <div class="mh-divider"></div>
+    <div style="margin-bottom:10px">
+      <h2 style="font-size:1.05rem;font-weight:700">Live Geometric Transformation of Matrix A (2×2 View)</h2>
+      <p style="font-size:.82rem;color:var(--text-500)">Watch the unit square and basis vectors î = (1,0) &amp; ĵ = (0,1) deform live. The shaded area equals |det(A)|.</p>
+    </div>
+    <div class="mh-grid-2" style="align-items:center">
+      <div class="mh-visual-box" style="padding:10px">
+        <svg id="matGeoSvg" viewBox="0 0 280 240" width="280" height="240" aria-label="2D linear transformation visualization"></svg>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="mh-stat-tile">
+          <div class="mh-stat-lbl">Transformed Area Scaling |det(A)|</div>
+          <div class="mh-stat-val" id="matGeoArea">10.00×</div>
+          <p id="matGeoNote" style="font-size:.82rem;color:var(--text-600);margin-top:4px"></p>
+        </div>
+        <div class="mh-chips">
+          <button type="button" class="mh-chip" data-presetm="1,0,0,1">Identity</button>
+          <button type="button" class="mh-chip" data-presetm="0,-1,1,0">Rotate 90°</button>
+          <button type="button" class="mh-chip" data-presetm="1,0.8,0,1">Shear X</button>
+          <button type="button" class="mh-chip" data-presetm="2,0,0,1.5">Scale 2×1.5</button>
+          <button type="button" class="mh-chip" data-presetm="-1,0,0,1">Mirror Flip</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div class="ad-unit">
@@ -232,6 +257,7 @@
   </div>
 </footer>
 
+<script src="assets/mh-webgl.js"></script>
 <script src="assets/mh-interactive.js"></script>
 <script>
 MathHub.initToolPage('matrix');
@@ -363,6 +389,48 @@ MathHub.initToolPage('matrix');
   renderMatrices(defA2, defB2);
 })();
 
+</script>
+<script>
+(function(){
+  const svg = document.getElementById('matGeoSvg');
+  function drawGeo() {
+    const a = parseFloat((document.getElementById('a_0_0')||{value:1}).value) || 0;
+    const b = parseFloat((document.getElementById('a_0_1')||{value:0}).value) || 0;
+    const c = parseFloat((document.getElementById('a_1_0')||{value:0}).value) || 0;
+    const d = parseFloat((document.getElementById('a_1_1')||{value:1}).value) || 0;
+    const det = a*d - b*c;
+    const maxCoord = Math.max(2.5, Math.abs(a)+Math.abs(b), Math.abs(c)+Math.abs(d)) * 1.15;
+    const W=280, H=240, ox=W/2, oy=H/2, sc = 96 / maxCoord;
+    const tx = x => ox + x*sc, ty = y => oy - y*sc;
+    const p1 = [tx(0),ty(0)], p2 = [tx(a),ty(c)], p3 = [tx(a+b),ty(c+d)], p4 = [tx(b),ty(d)];
+    svg.innerHTML = `<rect width="${W}" height="${H}" rx="12" fill="var(--surface)"/>` +
+      `<line x1="12" y1="${oy}" x2="${W-12}" y2="${oy}" stroke="var(--border-strong)" stroke-width="1.2"/>` +
+      `<line x1="${ox}" y1="12" x2="${ox}" y2="${H-12}" stroke="var(--border-strong)" stroke-width="1.2"/>` +
+      `<polygon points="${tx(0)},${ty(0)} ${tx(1)},${ty(0)} ${tx(1)},${ty(1)} ${tx(0)},${ty(1)}" fill="none" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.4"/>` +
+      `<polygon points="${p1} ${p2} ${p3} ${p4}" fill="rgba(79,70,229,0.22)" stroke="#4f46e5" stroke-width="2"/>` +
+      `<line x1="${ox}" y1="${oy}" x2="${p2[0]}" y2="${p2[1]}" stroke="#059669" stroke-width="3" stroke-linecap="round"/>` +
+      `<line x1="${ox}" y1="${oy}" x2="${p4[0]}" y2="${p4[1]}" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>` +
+      `<text x="${p2[0]+4}" y="${p2[1]-4}" font-size="11" font-weight="700" fill="#059669" stroke="var(--surface)" stroke-width="3.5" paint-order="stroke">î'(${a},${c})</text>` +
+      `<text x="${p4[0]+4}" y="${p4[1]+12}" font-size="11" font-weight="700" fill="#e11d48" stroke="var(--surface)" stroke-width="3.5" paint-order="stroke">ĵ'(${b},${d})</text>`;
+    document.getElementById('matGeoArea').textContent = Math.abs(det).toFixed(2) + '×';
+    document.getElementById('matGeoNote').textContent = det === 0 ? 'Collapsed onto a line/point (singular).' : (det < 0 ? 'Negative determinant flips orientation (mirror).' : 'Positive determinant preserves orientation.');
+  }
+  document.getElementById('matA').addEventListener('input', drawGeo);
+  document.querySelectorAll('[data-dim],[id^=mat]').forEach(el => el.addEventListener('click', () => setTimeout(drawGeo, 30)));
+  document.querySelectorAll('[data-presetm]').forEach(btn => btn.addEventListener('click', () => {
+    const [a,b,c,d] = btn.dataset.presetm.split(',');
+    const f = document.getElementById('btn2x2'); if (f) f.click();
+    setTimeout(() => {
+      document.getElementById('a_0_0').value = a;
+      document.getElementById('a_0_1').value = b;
+      document.getElementById('a_1_0').value = c;
+      document.getElementById('a_1_1').value = d;
+      document.getElementById('a_0_0').dispatchEvent(new Event('input', {bubbles:true}));
+      drawGeo();
+    }, 30);
+  }));
+  drawGeo();
+})();
 </script>
 </body>
 </html>

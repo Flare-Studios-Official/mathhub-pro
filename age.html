@@ -40,9 +40,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/mh-interactive.css">
+<script>try{if(localStorage.getItem("mh_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(_e){}</script>
 
 <style>
 
@@ -159,6 +160,9 @@
       </div>
     </div>
 
+    <div class="mh-divider"></div>
+    <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:10px">Life &amp; Academic Milestones Timeline</h2>
+    <div id="ageTimeline" class="mh-grid-4"></div>
   </section>
 
   <div class="ad-unit">
@@ -250,6 +254,7 @@
   </div>
 </footer>
 
+<script src="assets/mh-webgl.js"></script>
 <script src="assets/mh-interactive.js"></script>
 <script>
 MathHub.initToolPage('age');
@@ -357,6 +362,28 @@ MathHub.initToolPage('age');
   calculateAge(false);
 })();
 
+</script>
+<script>
+(function(){
+  const MILESTONES = [{y:5,lbl:'Primary School'},{y:15,lbl:'Class 10 Boards'},{y:18,lbl:'Voting & Adult'},{y:21,lbl:'Graduation Age'},{y:25,lbl:'Career Milestone'},{y:30,lbl:'Decade 3'},{y:50,lbl:'Golden 50'},{y:60,lbl:'Senior Citizen'}];
+  function syncTimeline(){
+    const dob = document.getElementById('dob').value;
+    if(!dob) return;
+    const [by,bm,bd] = dob.split('-').map(Number);
+    const nowY = new Date().getFullYear();
+    document.getElementById('ageTimeline').innerHTML = MILESTONES.map(m => {
+      const yr = by + m.y, past = yr <= nowY;
+      return `<div class="mh-stat-tile" style="border-color:${past?'#6ee7b7':'var(--border)'};background:${past?'var(--green-soft)':'var(--surface)'}">
+        <div class="mh-stat-lbl">Age ${m.y}</div>
+        <div class="mh-stat-val" style="font-size:.98rem">${yr}</div>
+        <div style="font-size:.74rem;color:var(--text-600)">${m.lbl}</div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('dob').addEventListener('change', syncTimeline);
+  document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>setTimeout(syncTimeline,15)));
+  syncTimeline();
+})();
 </script>
 </body>
 </html>

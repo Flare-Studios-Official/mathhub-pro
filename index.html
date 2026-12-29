@@ -34,1099 +34,531 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MathHub Pro","url":"https://www.mathhub.pro/","description":"Free online calculators, AI Math Solver and NCERT study materials for Indian students and professionals.","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android, iOS","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"MathHub Pro","location":"India"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is MathHub Pro free?","acceptedAnswer":{"@type":"Answer","text":"Yes, MathHub Pro is completely free. All 20+ calculators, NCERT PDFs and study materials are accessible at no cost."}},{"@type":"Question","name":"Can I use MathHub Pro on mobile?","acceptedAnswer":{"@type":"Answer","text":"Absolutely. MathHub Pro is fully responsive and optimized for smartphones, tablets and desktop computers."}},{"@type":"Question","name":"Does MathHub Pro have NCERT solutions for 2026?","acceptedAnswer":{"@type":"Answer","text":"Yes, our NCERT Hub provides direct PDF links for the rationalised 2026-27 CBSE curriculum for Class 6 to 12."}}]}</script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+<link rel="stylesheet" href="assets/mh-interactive.css">
+<script>
+try{if(localStorage.getItem('mh_theme_v1')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(_e){}
+</script>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-:root{
-  /* Core Brand */
-  --blue:#1d4ed8;
-  --blue-dark:#1e3a8a;
-  --blue-deep:#0f2a6b;
-  --blue-mid:#2563eb;
-  --blue-soft:#eff6ff;
-  --blue-light:#dbeafe;
-  --gold:#f59e0b;
-
-  /* Neutrals */
-  --bg:#f4f7fb;
-  --surface:#ffffff;
-  --border:#e2e8f0;
-  --border-strong:#cbd5e1;
-  --text-900:#0f172a;
-  --text-800:#1e293b;
-  --text-600:#475569;
-  --text-500:#64748b;
-  --text-400:#94a3b8;
-
-  /* Category Palettes */
-  --cat-accent:#1d4ed8;
-  --cat-accent-2:#1e40af;
-  --cat-tint:#f8fbff;
-  --cat-badge-bg:#dbeafe;
-  --cat-badge-fg:#1e40af;
-  --cat-border:#bfdbfe;
-
-  /* Elevation & Shape */
-  --shadow-xs:0 1px 2px rgba(15,23,42,.04);
-  --shadow-sm:0 2px 6px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.03);
-  --shadow-md:0 12px 24px -8px rgba(30,58,138,.13),0 4px 10px -4px rgba(15,23,42,.06);
-  --shadow-lg:0 20px 40px -12px rgba(15,23,42,.18);
-  --radius-sm:8px;
-  --radius:12px;
-  --radius-lg:16px;
-  --radius-xl:20px;
-  --nav-h:56px;
-}
-
-/* Category accent tokens */
-.cat-mathematics{--cat-accent:#2563eb;--cat-accent-2:#1e40af;--cat-tint:#f5f9ff;--cat-badge-bg:#dbeafe;--cat-badge-fg:#1e40af;--cat-border:#93c5fd}
-.cat-calculators{--cat-accent:#0891b2;--cat-accent-2:#0e7490;--cat-tint:#f3fbfd;--cat-badge-bg:#cffafe;--cat-badge-fg:#155e75;--cat-border:#67e8f9}
-.cat-science{--cat-accent:#4f46e5;--cat-accent-2:#3730a3;--cat-tint:#f6f6ff;--cat-badge-bg:#e0e7ff;--cat-badge-fg:#3730a3;--cat-border:#a5b4fc}
-.cat-finance{--cat-accent:#059669;--cat-accent-2:#047857;--cat-tint:#f2fcf7;--cat-badge-bg:#d1fae5;--cat-badge-fg:#065f46;--cat-border:#6ee7b7}
-.cat-study{--cat-accent:#d97706;--cat-accent-2:#b45309;--cat-tint:#fffbf2;--cat-badge-bg:#fef3c7;--cat-badge-fg:#92400e;--cat-border:#fcd34d}
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:76px;
-  -webkit-text-size-adjust:100%;
-}
-body{
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  background:var(--bg);
-  color:var(--text-800);
-  line-height:1.6;
-  font-size:15px;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3,h4,h5,h6{
-  font-family:'Poppins','Inter',sans-serif;
-  line-height:1.25;
-  color:var(--text-900);
-}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit}
-img{max-width:100%;display:block}
-
-.skip-link{
-  position:absolute;left:-9999px;top:0;z-index:3000;
-  background:var(--blue-dark);color:#fff;padding:.6rem 1rem;
-  font-size:.875rem;font-weight:600;border-radius:0 0 8px 0;
-}
+/* ===== HOMEPAGE QUANTUM LAB STYLES ===== */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:3000;background:#4f46e5;color:#fff;padding:.6rem 1rem;font-size:.875rem;font-weight:600;border-radius:0 0 8px 0}
 .skip-link:focus{left:0}
 
-.container{
-  width:100%;max-width:1180px;margin:0 auto;padding:0 12px;
-}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 14px}
+@media(min-width:640px){.container{padding:0 22px}}
+@media(min-width:1024px){.container{padding:0 28px}}
 
-/* ===== SECTION A: COMPACT NAVIGATION ===== */
+/* Navbar */
 .site-nav{
   position:sticky;top:0;z-index:1000;
-  background:rgba(255,255,255,.94);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
+  background:var(--surface-glass);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid var(--border);
 }
 .nav-inner{
-  max-width:1180px;margin:0 auto;padding:0 12px;
-  height:var(--nav-h);
-  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  max-width:1200px;margin:0 auto;padding:0 12px;
+  height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:.6rem;
 }
 .nav-logo{
   display:inline-flex;align-items:center;gap:.55rem;
-  font-family:'Poppins',sans-serif;font-weight:700;font-size:1.08rem;
-  letter-spacing:-.02em;color:var(--text-900);white-space:nowrap;flex-shrink:0;
+  font-family:var(--font-display);font-weight:700;font-size:1.08rem;
+  letter-spacing:-.03em;color:var(--text-900);white-space:nowrap;flex-shrink:0;
 }
-.brand-mark{width:32px;height:32px;border-radius:8px;object-fit:cover;flex-shrink:0;display:block}
-.nav-logo .brand-mark{width:30px;height:30px}
-.nav-logo .brand-accent{color:var(--blue)}
-.nav-logo:focus-visible{outline:2px solid var(--blue-mid);outline-offset:3px;border-radius:8px}
-
-.nav-links{
-  display:none;align-items:center;gap:.2rem;
+.nav-logo .brand-accent{
+  background:linear-gradient(120deg,#6366f1,#06b6d4);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
+.nav-links{display:none;align-items:center;gap:.16rem}
 .nav-links a{
-  padding:.4rem .72rem;border-radius:8px;
-  font-size:.86rem;font-weight:500;color:var(--text-600);
-  transition:background .18s ease,color .18s ease;white-space:nowrap;
+  padding:.4rem .7rem;border-radius:9px;font-size:.85rem;font-weight:500;
+  color:var(--text-600);transition:all .16s ease;white-space:nowrap;
 }
-.nav-links a:hover{background:var(--blue-soft);color:var(--blue)}
-.nav-links a:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px}
-
-.nav-right{
-  display:flex;align-items:center;gap:.5rem;flex-shrink:0;
-}
+.nav-links a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:.45rem;flex-shrink:0}
 .nav-signin{
-  display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
-  height:34px;padding:0 .85rem;border-radius:8px;
-  background:var(--blue);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  height:34px;padding:0 .9rem;border-radius:9px;
+  background:linear-gradient(135deg,#4f46e5,#0891b2);color:#fff;
   font-size:.82rem;font-weight:600;white-space:nowrap;
-  box-shadow:0 1px 2px rgba(29,78,216,.25);
-  transition:background .18s ease,transform .15s ease;
+  box-shadow:0 4px 12px -3px rgba(79,70,229,.45);
+  transition:transform .14s ease,box-shadow .16s ease;
 }
-.nav-signin:hover{background:var(--blue-dark)}
-.nav-signin:active{transform:scale(.97)}
-.nav-signin:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px}
-
-#user-profile{
-  display:none;align-items:center;gap:.5rem;
-}
-#user-name{
-  font-weight:600;font-size:.82rem;color:var(--blue-dark);
-  max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-#user-logo{
-  width:32px;height:32px;border-radius:50%;
-  border:2px solid var(--blue);object-fit:cover;cursor:pointer;
-  transition:transform .15s ease,box-shadow .15s ease;
-}
-#user-logo:hover{transform:scale(1.05);box-shadow:0 0 0 3px var(--blue-light)}
-#user-logo:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px}
-
+.nav-signin:hover{transform:translateY(-1px);box-shadow:0 6px 18px -4px rgba(79,70,229,.55)}
+#user-profile{display:none;align-items:center;gap:.5rem}
+#user-name{font-weight:600;font-size:.82rem;color:var(--text-900);max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#user-logo{width:32px;height:32px;border-radius:50%;border:2px solid var(--accent);object-fit:cover;cursor:pointer}
 #menuToggle{
   display:inline-flex;align-items:center;justify-content:center;
-  width:36px;height:36px;border-radius:8px;
+  width:36px;height:36px;border-radius:9px;
   background:var(--surface);border:1px solid var(--border-strong);
   color:var(--text-800);font-size:1rem;cursor:pointer;
-  transition:background .18s ease,border-color .18s ease;
 }
-#menuToggle:hover{background:var(--blue-soft);border-color:var(--blue-light);color:var(--blue)}
-#menuToggle:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px}
+@media(min-width:860px){.nav-links{display:flex}#menuToggle{display:none}}
 
-/* ===== MOBILE SIDEBAR ===== */
-.overlay{
-  position:fixed;inset:0;background:rgba(15,23,42,.45);
-  backdrop-filter:blur(2px);z-index:1999;
-  opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease;
-}
+/* Mobile Sidebar */
+.overlay{position:fixed;inset:0;background:rgba(6,9,20,.58);backdrop-filter:blur(3px);z-index:1999;opacity:0;visibility:hidden;transition:all .24s ease}
 .overlay.show{opacity:1;visibility:visible}
 .sidebar{
-  position:fixed;top:0;right:0;width:min(300px,86vw);height:100vh;height:100dvh;
-  background:var(--surface);z-index:2000;
-  transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
-  box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden;
+  position:fixed;top:0;right:0;width:min(310px,86vw);height:100vh;height:100dvh;
+  background:var(--surface);z-index:2000;transform:translateX(100%);
+  transition:transform .28s cubic-bezier(.22,1,.36,1);box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;border-left:1px solid var(--border);
 }
 .sidebar.open{transform:translateX(0)}
-.sidebar-head{
-  padding:14px 16px;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
-}
-.sidebar-brand{display:flex;align-items:center;gap:.5rem;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;color:var(--text-900)}
-.sidebar-close{
-  width:34px;height:34px;border-radius:8px;border:1px solid var(--border);
-  background:var(--bg);color:var(--text-600);cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;font-size:1rem;
-}
-.sidebar-close:hover{background:var(--blue-soft);color:var(--blue)}
-.sidebar-close:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px}
+.sidebar-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.sidebar-brand{display:flex;align-items:center;gap:.5rem;font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--text-900)}
+.sidebar-close{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text-600);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .sidebar-scroll{flex:1;overflow-y:auto;padding:12px}
-.sidebar-group-label{
-  font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
-  color:var(--text-400);padding:10px 10px 4px;
-}
+.sidebar-group-label{font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-400);padding:10px 10px 4px}
 .sidebar-links{display:flex;flex-direction:column;gap:2px}
-.sidebar-links a{
-  display:flex;align-items:center;gap:.65rem;
-  padding:.58rem .75rem;border-radius:8px;
-  font-size:.88rem;font-weight:500;color:var(--text-800);
-  transition:background .15s ease,color .15s ease;
-}
-.sidebar-links a:hover,.sidebar-links a:active{background:var(--blue-soft);color:var(--blue)}
-.sidebar-links a i{width:18px;text-align:center;color:var(--blue);font-size:.85rem}
-.sidebar-auth-box{
-  padding:8px;background:var(--bg);border-radius:10px;border:1px solid var(--border);margin-bottom:8px;
-}
-.sidebar-auth-box a{font-weight:600}
-.sidebar-logout{color:#b91c1c !important}
-.sidebar-logout i{color:#dc2626 !important}
+.sidebar-links a{display:flex;align-items:center;gap:.65rem;padding:.56rem .75rem;border-radius:9px;font-size:.87rem;font-weight:500;color:var(--text-800);transition:background .15s ease}
+.sidebar-links a:hover{background:var(--accent-soft);color:var(--accent)}
+.sidebar-links a i{width:18px;text-align:center;color:var(--accent);font-size:.84rem}
+.sidebar-auth-box{padding:8px;background:var(--bg);border-radius:11px;border:1px solid var(--border);margin-bottom:8px}
+.sidebar-logout{color:#e11d48 !important}
+.sidebar-logout i{color:#e11d48 !important}
 
-/* ===== SECTION B: COMPACT HERO ===== */
+/* ===== IMMERSIVE WEBGL 2 MORPHING UNIVERSE HERO ===== */
 .hero{
   position:relative;overflow:hidden;
+  min-height:420px;
   background:
-    radial-gradient(620px 240px at 85% -10%, rgba(96,165,250,.32), transparent 65%),
-    radial-gradient(480px 220px at 10% 110%, rgba(56,189,248,.18), transparent 65%),
-    linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-dark) 48%, var(--blue) 100%);
+    radial-gradient(640px 280px at 80% 18%, rgba(6,182,212,.32), transparent 65%),
+    radial-gradient(520px 280px at 18% 82%, rgba(99,102,241,.42), transparent 65%),
+    linear-gradient(135deg, #060914 0%, #0e1330 50%, #0a1f36 100%);
   color:#fff;
-  padding:20px 12px 18px;
+  display:flex;align-items:center;
+  padding:28px 14px 26px;
+  touch-action:pan-y;
+}
+@media(min-width:900px){.hero{min-height:460px;padding:38px 28px 34px}}
+#heroWebGL{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#heroWebGL:active{cursor:grabbing}
+.hero-vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 26% 50%, rgba(6,9,20,.64) 0%, rgba(6,9,20,.22) 55%, rgba(6,9,20,.45) 100%);
 }
 .hero-inner{
-  max-width:740px;margin:0 auto;text-align:center;position:relative;
+  width:100%;max-width:1200px;margin:0 auto;position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr;gap:18px;align-items:center;
+  pointer-events:none;
+}
+.hero-copy{pointer-events:auto;max-width:600px;margin:0 auto;text-align:center}
+@media(min-width:900px){
+  .hero-inner{grid-template-columns:1.15fr .85fr}
+  .hero-copy{margin:0;text-align:left}
 }
 .hero h1{
-  color:#fff;
-  font-size:clamp(1.5rem, 4.6vw, 2.3rem);
-  font-weight:800;
-  letter-spacing:-.025em;
-  line-height:1.15;
-  margin-bottom:.38rem;
+  color:#fff;font-family:var(--font-display);
+  font-size:clamp(2.1rem,6vw,3.65rem);font-weight:700;
+  letter-spacing:-.04em;line-height:1.06;margin-bottom:.65rem;
+  text-shadow:0 8px 36px rgba(0,0,0,.45);
 }
+.kinetic-word{
+  display:inline-block;
+  background:linear-gradient(110deg,#67e8f9 0%,#a5b4fc 50%,#fcd34d 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:opacity .28s ease,transform .28s ease;
+}
+.kinetic-word.swap{opacity:0;transform:translateY(10px)}
 .hero-sub{
-  color:rgba(241,245,249,.92);
-  font-size:clamp(.86rem, 1.8vw, 1rem);
-  line-height:1.45;
-  max-width:540px;
-  margin:0 auto .95rem;
+  color:rgba(226,232,240,.9);font-size:clamp(.92rem,1.8vw,1.08rem);
+  line-height:1.58;margin-bottom:1.15rem;max-width:500px;margin-left:auto;margin-right:auto;
 }
+@media(min-width:900px){.hero-sub{margin-left:0;margin-right:0}}
+
 .search-box{
-  position:relative;
-  max-width:580px;margin:0 auto;
+  position:relative;max-width:520px;margin:0 auto;
   display:flex;align-items:center;
-  background:#fff;border-radius:13px;
-  box-shadow:0 10px 28px -8px rgba(15,23,42,.38), 0 0 0 1px rgba(255,255,255,.2);
-  transition:box-shadow .2s ease;
+  background:rgba(255,255,255,.96);border-radius:14px;
+  box-shadow:0 16px 40px -10px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.28);
 }
-.search-box:focus-within{
-  box-shadow:0 12px 32px -8px rgba(15,23,42,.42), 0 0 0 3px rgba(147,197,253,.85);
-}
-.search-icon{
-  position:absolute;left:13px;color:var(--text-400);font-size:.9rem;pointer-events:none;
-}
+@media(min-width:900px){.search-box{margin:0}}
+.search-box:focus-within{box-shadow:0 18px 42px -10px rgba(0,0,0,.5),0 0 0 3px rgba(103,232,249,.75)}
+.search-icon{position:absolute;left:14px;color:#64748b;font-size:.94rem;pointer-events:none}
 .search-box input{
-  width:100%;height:46px;
-  border:none;outline:none;background:transparent;
-  padding:0 12px 0 34px;
-  font-size:.8rem;font-family:inherit;color:var(--text-900);
-  border-radius:13px;
+  width:100%;height:48px;border:none;outline:none;background:transparent;
+  padding:0 14px 0 40px;font-size:.88rem;color:#0f172a;border-radius:14px;
 }
-.search-box.has-query input{padding-right:38px}
-.search-box input::placeholder{color:var(--text-400)}
-@media (min-width: 390px){
-  .search-box input{font-size:.88rem;padding:0 14px 0 39px}
-  .search-box.has-query input{padding-right:42px}
-  .search-icon{left:14px;font-size:.95rem}
-}
-@media (min-width: 640px){
-  .search-box input{font-size:.94rem;height:48px}
-}
-/* Hide native webkit clear X so our styled clear button is consistent */
+.search-box.has-query input{padding-right:42px}
+.search-box input::placeholder{color:#64748b}
 .search-box input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
 .search-clear{
-  position:absolute;right:8px;
-  width:30px;height:30px;border-radius:50%;border:none;
-  background:var(--bg);color:var(--text-600);
-  display:none;align-items:center;justify-content:center;
-  font-size:.82rem;cursor:pointer;
-  transition:background .15s ease,color .15s ease;
+  position:absolute;right:8px;width:30px;height:30px;border-radius:50%;border:none;
+  background:#e2e8f0;color:#334155;display:none;align-items:center;justify-content:center;cursor:pointer;
 }
 .search-clear.visible{display:inline-flex}
-.search-clear:hover{background:var(--blue-light);color:var(--blue-dark)}
-.search-clear:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px}
 
-.hero-quick{
-  display:none;margin-top:.75rem;align-items:center;justify-content:center;gap:.4rem;flex-wrap:wrap;
-  font-size:.78rem;color:rgba(219,234,254,.9);
-}
-.hero-quick a{
-  padding:.18rem .58rem;border-radius:999px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
-  color:#fff;font-weight:500;transition:background .15s ease;
-}
-.hero-quick a:hover{background:rgba(255,255,255,.26)}
-
-/* ===== SECTION C & D: TOOL DIRECTORY & DISCOVERY ===== */
-.tools-section{
-  padding:14px 0 28px;
-}
-.filter-bar{
-  display:flex;flex-direction:column;gap:.55rem;
-  margin-bottom:12px;
-}
-.cat-scroll{
-  display:flex;align-items:center;gap:6px;
-  overflow-x:auto;padding:2px 2px 4px;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-}
-.cat-scroll::-webkit-scrollbar{display:none}
-.cat-chip{
-  flex:0 0 auto;
-  display:inline-flex;align-items:center;gap:5px;
-  height:34px;padding:0 11px;
-  border-radius:999px;
-  border:1px solid var(--border-strong);
-  background:var(--surface);
-  color:var(--text-600);
-  font-size:.78rem;font-weight:600;
-  cursor:pointer;white-space:nowrap;
-  box-shadow:var(--shadow-xs);
-  transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease;
-}
-.cat-chip i{font-size:.72rem;opacity:.85}
-.cat-chip .cat-count{
-  font-size:.69rem;font-weight:700;
-  background:var(--bg);color:var(--text-500);
-  padding:1px 6px;border-radius:999px;line-height:1.35;
-  transition:background .18s ease,color .18s ease;
-}
-.cat-chip:hover{border-color:var(--blue-light);color:var(--blue);background:var(--blue-soft)}
-.cat-chip:active{transform:scale(.97)}
-.cat-chip:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px}
-.cat-chip.active{
-  background:var(--blue);border-color:var(--blue);color:#fff;
-  box-shadow:0 4px 12px -2px rgba(29,78,216,.35);
-}
-.cat-chip.active .cat-count{
-  background:rgba(255,255,255,.22);color:#fff;
-}
-
-.directory-meta{
-  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  padding:0 2px;
-}
-.directory-heading{
-  font-size:1.02rem;font-weight:700;color:var(--text-900);letter-spacing:-.01em;
-}
-.results-count{
-  font-size:.78rem;font-weight:600;color:var(--text-500);white-space:nowrap;
-}
-
-/* ALWAYS EXACTLY TWO CARDS PER HORIZONTAL ROW (320px through 1440px+) */
-.tools-grid{
-  display:grid;
-  grid-template-columns:repeat(2, minmax(0, 1fr));
-  gap:10px;
-}
-
-.tool-card{
-  position:relative;
-  display:flex;flex-direction:column;
-  min-width:0;
-  padding:12px;
-  border-radius:14px;
-  background:linear-gradient(180deg, #ffffff 0%, var(--cat-tint) 100%);
-  border:1px solid var(--border);
-  box-shadow:var(--shadow-sm);
-  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .2s ease;
-  -webkit-tap-highlight-color:transparent;
-}
-.tool-card:active{
-  transform:scale(.982);
-  border-color:var(--cat-border);
-}
-.tool-card:focus-visible{
-  outline:2px solid var(--blue-mid);
-  outline-offset:2px;
-  border-color:var(--cat-border);
-}
-.tool-card.is-hidden{display:none}
-
-@media (hover: hover){
-  .tool-card:hover{
-    transform:translateY(-3px);
-    box-shadow:var(--shadow-md);
-    border-color:var(--cat-border);
-  }
-  .tool-card:hover .tool-icon-box{
-    transform:scale(1.06);
-  }
-  .tool-card:hover .tool-open-indicator{
-    background:var(--cat-accent);color:#fff;border-color:var(--cat-accent);
-  }
-  .tool-card:hover .tool-card-cta{
-    color:var(--cat-accent);
-  }
-  .tool-card:hover .tool-card-cta i{
-    transform:translateX(3px);
-  }
-}
-
-.tool-card-head{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
-  margin-bottom:9px;
-}
-.tool-icon-box{
-  width:38px;height:38px;flex-shrink:0;
-  border-radius:11px;
-  background:linear-gradient(135deg, var(--cat-accent), var(--cat-accent-2));
-  color:#fff;
-  display:inline-flex;align-items:center;justify-content:center;
-  font-size:1rem;
-  box-shadow:0 4px 10px -3px rgba(15,23,42,.28);
-  transition:transform .22s cubic-bezier(.22,1,.36,1);
-}
-.tool-open-indicator{
-  width:26px;height:26px;flex-shrink:0;
-  border-radius:50%;
-  border:1px solid var(--border);
-  background:rgba(255,255,255,.9);
-  color:var(--text-400);
-  display:inline-flex;align-items:center;justify-content:center;
-  font-size:.66rem;
-  transition:background .2s ease,color .2s ease,border-color .2s ease;
-}
-
-.tool-card-body{
-  flex:1;min-width:0;
-}
-.tool-card-title{
-  font-family:'Poppins','Inter',sans-serif;
-  font-size:.88rem;font-weight:700;line-height:1.25;
-  color:var(--text-900);
-  margin-bottom:4px;
-  overflow-wrap:break-word;
-}
-.tool-card-desc{
-  font-size:.75rem;line-height:1.42;color:var(--text-600);
-  overflow-wrap:break-word;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
-}
-
-.tool-card-foot{
-  margin-top:10px;
-  padding-top:8px;
-  border-top:1px solid rgba(226,232,240,.7);
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-}
-.tool-card-tags{
-  display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;
-}
-.card-tag{
-  display:inline-flex;align-items:center;
-  font-size:.59rem;font-weight:600;line-height:1.2;
-  padding:2.5px 5.5px;border-radius:999px;
-  white-space:nowrap;
-}
-.tag-cat{
-  background:var(--cat-badge-bg);color:var(--cat-badge-fg);
-}
-.tag-special{
-  background:#f1f5f9;color:#334155;
-}
-.tag-ai{background:#ede9fe;color:#6d28d9}
-.tag-free{background:#fef3c7;color:#92400e}
-.tag-finance{background:#d1fae5;color:#065f46}
-.tag-study{background:#fef3c7;color:#92400e}
-
-.tool-card-cta{
-  display:none;align-items:center;gap:4px;
-  font-size:.78rem;font-weight:600;color:var(--text-500);
-  white-space:nowrap;flex-shrink:0;
-  transition:color .2s ease;
-}
-.tool-card-cta i{font-size:.7rem;transition:transform .2s ease}
-
-/* Empty State */
-.empty-state{
-  display:none;
-  text-align:center;
-  background:var(--surface);
-  border:1px dashed var(--border-strong);
-  border-radius:var(--radius-lg);
-  padding:36px 20px;
-  margin-top:8px;
-}
-.empty-state.visible{display:block}
-.empty-icon{
-  width:52px;height:52px;margin:0 auto 12px;
-  border-radius:14px;background:var(--blue-soft);color:var(--blue);
-  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
-}
-.empty-state h3{font-size:1.05rem;margin-bottom:4px}
-.empty-state p{font-size:.88rem;color:var(--text-500);max-width:380px;margin:0 auto 16px}
-.empty-reset-btn{
-  display:inline-flex;align-items:center;gap:.4rem;
-  height:38px;padding:0 16px;border-radius:9px;
-  border:none;background:var(--blue);color:#fff;
-  font-size:.86rem;font-weight:600;cursor:pointer;
-  transition:background .18s ease;
-}
-.empty-reset-btn:hover{background:var(--blue-dark)}
-.empty-reset-btn:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px}
-
-/* ===== AD UNIT ===== */
-.ad-unit{
-  margin:14px 0;
-  min-height:0;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
-  border-radius:var(--radius);
-}
-.ad-unit ins{width:100%}
-.ad-unit:has(ins[data-ad-status="filled"]){
-  margin:22px 0;
-  padding:8px;
-  background:var(--surface);
-  border:1px solid var(--border);
-}
-.ad-unit:has(ins[data-ad-status="unfilled"]){
-  display:none;
-}
-
-/* ===== SHARED SECTION HEADERS ===== */
-.section-block{padding:28px 0}
-.section-head{
-  text-align:center;margin-bottom:22px;
-}
-.section-kicker{
-  display:inline-block;
-  font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--blue-dark);background:var(--blue-light);
-  padding:4px 11px;border-radius:999px;margin-bottom:8px;
-}
-.section-head h2{
-  font-size:clamp(1.3rem, 3vw, 1.85rem);
-  font-weight:700;letter-spacing:-.02em;margin-bottom:6px;
-}
-.section-head p{
-  font-size:.9rem;color:var(--text-500);max-width:580px;margin:0 auto;
-}
-
-/* ===== SECTION E: DETAILED GUIDES ACCORDION ===== */
-.guides-toolbar{
-  display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
-  margin-bottom:14px;
-}
-.guides-note{font-size:.84rem;color:var(--text-500)}
-.guides-actions{display:flex;gap:8px}
-.btn-subtle{
-  height:34px;padding:0 12px;border-radius:8px;
-  border:1px solid var(--border-strong);background:var(--surface);
-  color:var(--text-600);font-size:.78rem;font-weight:600;cursor:pointer;
-  display:inline-flex;align-items:center;gap:5px;
-  transition:background .15s ease,border-color .15s ease,color .15s ease;
-}
-.btn-subtle:hover{background:var(--blue-soft);border-color:var(--blue-light);color:var(--blue)}
-.btn-subtle:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px}
-
-.guides-list{
-  display:flex;flex-direction:column;gap:10px;
-}
-.guide-item{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-xs);
-  overflow:hidden;
-  transition:border-color .2s ease,box-shadow .2s ease;
-}
-.guide-item[open]{
-  border-color:var(--cat-border);
-  box-shadow:var(--shadow-sm);
-}
-.guide-summary{
-  list-style:none;cursor:pointer;
-  padding:13px 15px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:var(--surface);
-  transition:background .18s ease;
-}
-.guide-summary::-webkit-details-marker{display:none}
-.guide-summary:hover{background:var(--cat-tint)}
-.guide-summary:focus-visible{outline:2px solid var(--blue-mid);outline-offset:-2px}
-.guide-item[open] .guide-summary{
-  background:var(--cat-tint);
-  border-bottom:1px solid var(--border);
-}
-.guide-summary-left{
-  display:flex;align-items:center;gap:11px;min-width:0;
-}
-.guide-icon{
-  width:36px;height:36px;flex-shrink:0;border-radius:10px;
-  background:linear-gradient(135deg, var(--cat-accent), var(--cat-accent-2));
-  color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;
-}
-.guide-summary-text{display:flex;flex-direction:column;min-width:0}
-.guide-name{
-  font-family:'Poppins','Inter',sans-serif;
-  font-size:.95rem;font-weight:700;color:var(--text-900);line-height:1.25;
-}
-.guide-sub{
-  font-size:.78rem;color:var(--text-500);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.guide-chevron{
-  width:28px;height:28px;flex-shrink:0;border-radius:50%;
-  background:var(--bg);color:var(--text-500);
-  display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;
-  transition:transform .22s ease,background .18s ease,color .18s ease;
-}
-.guide-item[open] .guide-chevron{
-  transform:rotate(180deg);background:var(--cat-accent);color:#fff;
-}
-
-.guide-content{
-  padding:16px 15px 18px;
-}
-.guide-highlights{
-  display:grid;grid-template-columns:1fr;gap:10px;
-  margin-bottom:16px;
-}
-.guide-hl{
-  background:var(--bg);border:1px solid var(--border);
-  border-radius:12px;padding:12px 13px;
-}
-.guide-hl h4{
-  font-family:'Inter',sans-serif;font-size:.78rem;font-weight:700;
-  color:var(--cat-accent-2);margin-bottom:4px;
-  display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.03em;
-}
-.guide-hl p{font-size:.86rem;line-height:1.55;color:var(--text-600)}
-
-.guide-article{
-  max-width:82ch;
-}
-.guide-article h3{
-  font-size:1.08rem;color:var(--blue-dark);
-  margin-bottom:10px;padding-bottom:8px;
-  border-bottom:2px solid var(--blue-light);
-}
-.guide-article p{
-  font-size:.92rem;line-height:1.78;color:var(--text-600);margin-bottom:11px;
-}
-.guide-article p:last-child{margin-bottom:0}
-.guide-article strong{color:var(--text-900);font-weight:600}
-
-.guide-footer{
-  margin-top:16px;padding-top:12px;border-top:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-}
-.tool-tags{display:flex;flex-wrap:wrap;gap:5px}
-.tool-tag{
-  background:var(--bg);color:var(--text-600);border:1px solid var(--border);
-  padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:500;
-}
-.guide-open-btn{
-  display:inline-flex;align-items:center;gap:6px;
-  height:36px;padding:0 14px;border-radius:8px;
-  background:var(--cat-accent);color:#fff;
-  font-size:.82rem;font-weight:600;white-space:nowrap;
-  transition:opacity .18s ease,transform .15s ease;
-}
-.guide-open-btn:hover{opacity:.9;transform:translateY(-1px)}
-.guide-open-btn:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px}
-
-/* ===== SECTION F: EDUCATIONAL ARTICLES, FAQ, KEYWORDS, FOOTER ===== */
-.about-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-left:4px solid var(--blue);
-  border-radius:var(--radius-lg);padding:20px 18px;
-  box-shadow:var(--shadow-xs);margin-bottom:16px;
-}
-.about-card h2{font-size:1.22rem;color:var(--blue-dark);margin-bottom:10px}
-.about-card p{font-size:.92rem;line-height:1.78;color:var(--text-600);margin-bottom:10px;max-width:85ch}
-.about-card p:last-child{margin-bottom:0}
-
-.edu-grid{display:flex;flex-direction:column;gap:14px}
-.edu-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-top:3px solid var(--blue);
-  border-radius:var(--radius-lg);padding:20px 18px;
-  box-shadow:var(--shadow-xs);
-}
-.edu-card h2{font-size:1.18rem;color:var(--blue-dark);margin-bottom:10px}
-.edu-card h3{font-family:'Inter',sans-serif;font-size:.96rem;font-weight:700;color:var(--text-900);margin:14px 0 5px}
-.edu-card p{font-size:.92rem;line-height:1.78;color:var(--text-600);margin-bottom:10px;max-width:85ch}
-.edu-card p:last-child{margin-bottom:0}
-.edu-card ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin:8px 0 12px}
-.edu-card ul li{
-  display:flex;align-items:flex-start;gap:8px;
-  font-size:.9rem;line-height:1.6;color:var(--text-600);
-}
-.edu-card ul li::before{
-  content:"✓";color:#059669;font-weight:800;flex-shrink:0;margin-top:1px;
-}
-
-/* FAQ */
-.faq-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius-lg);padding:22px 16px;
-  box-shadow:var(--shadow-xs);
-}
-.faq-list{display:flex;flex-direction:column;gap:8px;max-width:860px;margin:0 auto}
-.faq-item{
-  border:1px solid var(--border);border-radius:12px;
-  background:var(--surface);overflow:hidden;
-  transition:border-color .18s ease;
-}
-.faq-item.open{border-color:var(--blue-light);background:#fafcff}
-.faq-question{
-  width:100%;background:transparent;border:none;text-align:left;
-  padding:14px 16px;cursor:pointer;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  font-size:.92rem;font-weight:600;color:var(--text-900);line-height:1.4;
-}
-.faq-question:hover{color:var(--blue)}
-.faq-question:focus-visible{outline:2px solid var(--blue-mid);outline-offset:-2px}
-.faq-question i{
-  color:var(--blue);font-size:.78rem;flex-shrink:0;
-  transition:transform .24s ease;
-}
-.faq-item.open .faq-question i{transform:rotate(180deg)}
-.faq-answer{
-  display:grid;grid-template-rows:0fr;
-  transition:grid-template-rows .26s ease;
-}
-.faq-item.open .faq-answer{grid-template-rows:1fr}
-.faq-answer-inner{overflow:hidden}
-.faq-answer p{
-  padding:0 16px 14px;
-  font-size:.89rem;line-height:1.72;color:var(--text-600);
-}
-
-/* Keyword Cloud */
-.keyword-cloud{padding:20px 8px 8px;text-align:center}
-.keyword-cloud h3{
-  font-family:'Inter',sans-serif;font-size:.74rem;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--text-500);margin-bottom:10px;
-}
-.kw-wrap{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.kw-tag{
-  padding:4px 10px;border-radius:999px;
-  background:var(--surface);border:1px solid var(--border);
-  font-size:.73rem;color:var(--text-600);
-}
-
-/* Footer */
-footer{
-  background:#0f172a;color:#cbd5e1;
-  padding:36px 14px 20px;margin-top:24px;
-}
-.footer-inner{max-width:1180px;margin:0 auto}
-.footer-grid{
-  display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:26px;
-}
-.footer-brand-head{
-  display:flex;align-items:center;gap:.55rem;margin-bottom:10px;
-  font-family:'Poppins',sans-serif;font-weight:700;font-size:1.1rem;color:#fff;
-}
-.footer-brand p{font-size:.85rem;line-height:1.68;color:#94a3b8;max-width:340px}
-.footer-col h4{
-  font-family:'Inter',sans-serif;font-size:.84rem;font-weight:700;
-  color:#f8fafc;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;
-}
-.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:7px}
-.footer-col ul a{
-  font-size:.85rem;color:#94a3b8;transition:color .16s ease;
-}
-.footer-col ul a:hover{color:#fff}
-.footer-col ul a:focus-visible{outline:2px solid #60a5fa;outline-offset:2px;border-radius:3px}
-.footer-bottom{
-  border-top:1px solid #1e293b;padding-top:16px;
-  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
-}
-.footer-bottom p{font-size:.78rem;color:#94a3b8}
-.footer-bottom-links{display:flex;flex-wrap:wrap;gap:14px}
-.footer-bottom-links a{font-size:.78rem;color:#94a3b8;transition:color .16s ease}
-.footer-bottom-links a:hover{color:#fff}
-
-/* ===== LIGHTWEIGHT REVEAL ANIMATION ===== */
-.reveal-ready .reveal{
-  opacity:0;transform:translateY(12px);
-  transition:opacity .32s ease,transform .32s ease;
-}
-.reveal-ready .reveal.active{
-  opacity:1;transform:translateY(0);
-}
-
-/* ===== RESPONSIVE BREAKPOINTS ===== */
-@media (min-width: 480px){
-  .container{padding:0 16px}
-  .nav-inner{padding:0 16px}
-  .hero{padding:24px 16px 22px}
-  .tools-grid{gap:12px}
-  .tool-card{padding:14px 15px;border-radius:15px}
-  .tool-icon-box{width:42px;height:42px;font-size:1.08rem;border-radius:12px}
-  .tool-card-title{font-size:.94rem}
-  .tool-card-desc{font-size:.8rem}
-  .card-tag{font-size:.66rem;padding:3px 7px}
-}
-
-@media (min-width: 640px){
-  .hero-quick{display:flex}
-  .guide-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tool-card-cta{display:inline-flex}
-  .guide-content{padding:20px 22px 22px}
-  .guide-summary{padding:15px 20px}
-  .about-card,.edu-card{padding:26px 28px}
-  .faq-card{padding:28px 28px}
-}
-
-@media (min-width: 768px){
-  :root{--nav-h:62px}
-  .nav-links{display:flex}
-  #menuToggle{display:none}
-  .hero{padding:30px 24px 28px}
-  .tools-section{padding:20px 0 32px}
-  .filter-bar{
-    flex-direction:row;align-items:center;justify-content:space-between;
-    gap:.5rem;margin-bottom:14px;
-  }
-  .cat-scroll{flex-wrap:nowrap;overflow-x:visible;padding:2px 0}
-  .cat-chip{height:33px;padding:0 10px;font-size:.76rem;gap:5px}
-  .cat-chip .cat-count{font-size:.66rem;padding:1px 5px}
-  .directory-meta{justify-content:flex-end;flex-shrink:0}
-  .directory-heading{display:none}
-  .tools-grid{gap:16px}
-  .tool-card{padding:18px 20px;border-radius:16px}
-  .tool-icon-box{width:46px;height:46px;font-size:1.15rem}
-  .tool-card-title{font-size:1.04rem;margin-bottom:5px}
-  .tool-card-desc{font-size:.86rem;-webkit-line-clamp:2}
-  .tool-card-foot{margin-top:14px;padding-top:10px}
-  .card-tag{font-size:.7rem;padding:3px 8px}
-  .footer-bottom{flex-direction:row;align-items:center;justify-content:space-between}
-}
-
-@media (min-width: 768px) and (max-width: 939px){
-  .cat-chip i{display:none}
-}
-
-@media (min-width: 1024px){
-  .container{padding:0 24px}
-  .nav-inner{padding:0 24px}
-  .cat-scroll{flex-wrap:wrap;overflow-x:visible;padding:0}
-  .cat-chip{height:35px;padding:0 12px;font-size:.79rem;gap:6px}
-  .cat-chip .cat-count{font-size:.69rem;padding:1px 6px}
-  .footer-grid{grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:28px}
-  .tools-grid{gap:18px}
-  .tool-card{padding:20px 22px}
-  .tool-card-title{font-size:1.08rem}
-  .tool-card-desc{font-size:.88rem}
-  .guide-highlights{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{
-    animation-duration:.01ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.01ms !important;
-  }
-  .reveal-ready .reveal{opacity:1;transform:none}
-}
-
-/* ===== INTERACTIVE UPGRADE STYLES ===== */
-@keyframes heroGradientShift{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
-}
-.hero{
-  background:
-    radial-gradient(640px 260px at 85% -15%, rgba(96,165,250,.38), transparent 65%),
-    radial-gradient(500px 220px at 12% 115%, rgba(56,189,248,.22), transparent 65%),
-    linear-gradient(125deg, #0f2a6b 0%, #1e3a8a 42%, #1d4ed8 72%, #0e7490 100%);
-  background-size:180% 180%;
-  animation:heroGradientShift 16s ease infinite;
-}
-#heroCanvas{
-  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;
-}
-.hero-floats{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.hero-floats span{
-  position:absolute;color:rgba(255,255,255,.11);font-family:'Poppins',serif;
-  font-weight:700;user-select:none;animation:floatSym 12s ease-in-out infinite;
-}
-.hero-floats span:nth-child(1){left:4%;top:16%;font-size:2rem;animation-delay:0s}
-.hero-floats span:nth-child(2){right:6%;top:14%;font-size:2.3rem;animation-delay:-2s}
-.hero-floats span:nth-child(3){left:12%;bottom:14%;font-size:1.7rem;animation-delay:-5s}
-.hero-floats span:nth-child(4){right:12%;bottom:18%;font-size:1.9rem;animation-delay:-7s}
-.hero-floats span:nth-child(5){left:28%;top:10%;font-size:1.3rem;animation-delay:-3s}
-.hero-floats span:nth-child(6){right:27%;top:12%;font-size:1.4rem;animation-delay:-9s}
-@keyframes floatSym{
-  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
-  50%{transform:translate3d(0,-14px,0) rotate(8deg)}
-}
 .hero-actions-row{
-  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:.72rem;
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:.9rem;
 }
+@media(min-width:900px){.hero-actions-row{justify-content:flex-start}}
 .hero-action-pill{
   display:inline-flex;align-items:center;gap:6px;
-  height:32px;padding:0 12px;border-radius:999px;
-  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
-  color:#fff;font-size:.76rem;font-weight:600;cursor:pointer;
-  transition:background .16s ease,transform .14s ease;
+  height:36px;padding:0 14px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(10px);color:#fff;font-size:.79rem;font-weight:600;cursor:pointer;
+  transition:all .18s ease;
 }
-.hero-action-pill:hover{background:rgba(255,255,255,.28);transform:translateY(-1px)}
-.hero-action-pill:active{transform:scale(.96)}
-
-/* Card Favorite Button */
-.card-head-right{display:flex;align-items:center;gap:5px}
-.card-fav-btn{
-  width:26px;height:26px;border-radius:50%;border:1px solid var(--border);
-  background:rgba(255,255,255,.92);color:var(--text-400);
-  display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;
-  cursor:pointer;transition:all .16s ease;
+.hero-action-pill:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+.hero-action-pill.primary{
+  background:linear-gradient(135deg,#06b6d4,#6366f1);border-color:transparent;
+  box-shadow:0 8px 22px -6px rgba(6,182,212,.55);
 }
-.card-fav-btn:hover{border-color:#fda4af;color:#e11d48;background:#fff1f2}
-.card-fav-btn.is-fav{border-color:#fecdd3;color:#e11d48;background:#fff1f2}
 
-/* Recent tools strip */
+/* Interactive Morph Shape Control Dock */
+.morph-dock{
+  pointer-events:auto;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  margin-top:8px;
+}
+@media(min-width:900px){.morph-dock{align-items:flex-end;align-self:end;margin-top:0}}
+.morph-label{
+  font-family:var(--font-mono);font-size:.72rem;color:rgba(226,232,240,.8);
+  background:rgba(6,9,20,.55);border:1px solid rgba(255,255,255,.14);
+  padding:4px 11px;border-radius:999px;backdrop-filter:blur(8px);
+}
+.morph-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+@media(min-width:900px){.morph-pills{justify-content:flex-end}}
+.morph-pill{
+  height:29px;padding:0 11px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(6,9,20,.46);
+  color:rgba(226,232,240,.86);font-size:.72rem;font-weight:600;cursor:pointer;
+  backdrop-filter:blur(8px);transition:all .16s ease;
+}
+.morph-pill:hover{background:rgba(255,255,255,.2);color:#fff}
+.morph-pill.active{background:#fff;color:#0f172a;border-color:#fff;box-shadow:0 4px 14px rgba(255,255,255,.32)}
+
+/* ===== SECTION C & D: 2-COLUMN INTERACTIVE DIRECTORY ===== */
+.tools-section{padding:22px 0 30px}
+.filter-bar{display:flex;flex-direction:column;gap:.65rem;margin-bottom:14px}
+@media(min-width:900px){.filter-bar{flex-direction:row;align-items:center;justify-content:space-between}}
+.cat-scroll{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.cat-scroll::-webkit-scrollbar{display:none}
+@media(min-width:900px){.cat-scroll{flex-wrap:wrap;overflow-x:visible}}
+.cat-chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+  height:35px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--border-strong);background:var(--surface);
+  color:var(--text-600);font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;
+  transition:all .16s ease;
+}
+.cat-chip .cat-count{
+  font-size:.67rem;font-weight:700;background:var(--bg-subtle);color:var(--text-500);
+  padding:1px 6px;border-radius:999px;font-family:var(--font-mono);
+}
+.cat-chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.cat-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 5px 14px -3px var(--accent-glow)}
+.cat-chip.active .cat-count{background:rgba(255,255,255,.22);color:#fff}
+.directory-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:0 2px}
+.directory-heading{font-size:1.05rem;font-weight:700}
+@media(min-width:900px){.directory-heading{display:none}}
+.results-count{font-size:.78rem;font-weight:600;color:var(--text-500);font-family:var(--font-mono);white-space:nowrap}
+
 .recent-strip{
   display:none;align-items:center;gap:8px;flex-wrap:wrap;
-  background:var(--surface);border:1px solid var(--border);border-radius:12px;
-  padding:8px 12px;margin-bottom:10px;
+  background:var(--surface);border:1px solid var(--border);border-radius:13px;
+  padding:8px 12px;margin-bottom:12px;
 }
 .recent-strip.visible{display:flex}
-.recent-lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-500);display:inline-flex;align-items:center;gap:5px}
+.recent-lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-500);display:inline-flex;align-items:center;gap:5px}
 .recent-items{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
 .recent-link{
   display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;
-  background:var(--blue-soft);color:var(--blue-dark);font-size:.75rem;font-weight:600;
-  transition:background .15s ease,color .15s ease;
+  background:var(--accent-soft);color:var(--accent-dark);font-size:.74rem;font-weight:600;
+  transition:all .15s ease;
 }
-.recent-link:hover{background:var(--blue);color:#fff}
-.recent-clear{
-  border:none;background:none;color:var(--text-400);font-size:.73rem;font-weight:600;
-  cursor:pointer;padding:3px 6px;border-radius:6px;
-}
-.recent-clear:hover{color:#dc2626;background:#fef2f2}
+.recent-link:hover{background:var(--accent);color:#fff}
+.recent-clear{border:none;background:none;color:var(--text-400);font-size:.73rem;font-weight:600;cursor:pointer;padding:3px 7px;border-radius:6px}
+.recent-clear:hover{color:#e11d48;background:var(--red-soft)}
 
-/* ===== INTERACTIVE PLAYGROUND HUB ===== */
+/* Strict 2-column grid on ALL screens */
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.tools-grid{gap:14px}}
+@media(min-width:1024px){.tools-grid{gap:18px}}
+
+.tool-card{
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  padding:13px;border-radius:16px;
+  background:linear-gradient(175deg,var(--surface) 0%,var(--cat-tint) 100%);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .2s ease;
+}
+@media(min-width:640px){.tool-card{padding:19px 21px;border-radius:18px}}
+.tool-card.is-hidden{display:none}
+.tool-card:active{transform:scale(.982)}
+@media(hover:hover){
+  .tool-card:hover{box-shadow:var(--shadow-md);border-color:var(--cat-border)}
+  .tool-card:hover .tool-icon-box{transform:scale(1.07) rotate(-3deg)}
+  .tool-card:hover .tool-open-indicator{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .tool-card:hover .tool-card-cta{color:var(--accent)}
+  .tool-card:hover .tool-card-cta i{transform:translateX(3px)}
+}
+.tool-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:10px}
+.tool-icon-box{
+  width:40px;height:40px;flex-shrink:0;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+  color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;
+  box-shadow:0 6px 14px -4px var(--accent-glow);
+  transition:transform .22s cubic-bezier(.22,1,.36,1);
+}
+@media(min-width:640px){.tool-icon-box{width:46px;height:46px;font-size:1.18rem;border-radius:13px}}
+.card-head-right{display:flex;align-items:center;gap:5px}
+.card-fav-btn,.tool-open-indicator{
+  width:27px;height:27px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);color:var(--text-400);
+  display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;
+  transition:all .16s ease;
+}
+.card-fav-btn{cursor:pointer}
+.card-fav-btn:hover,.card-fav-btn.is-fav{border-color:#fda4af;color:#e11d48;background:#fff1f2}
+[data-theme="dark"] .card-fav-btn.is-fav{background:rgba(244,63,94,.2);color:#fda4af}
+.tool-card-body{flex:1;min-width:0}
+.tool-card-title{font-family:var(--font-display);font-size:.9rem;font-weight:700;color:var(--text-900);margin-bottom:4px;overflow-wrap:break-word}
+@media(min-width:640px){.tool-card-title{font-size:1.08rem}}
+.tool-card-desc{font-size:.75rem;line-height:1.45;color:var(--text-600);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:640px){.tool-card-desc{font-size:.87rem;-webkit-line-clamp:2}}
+.tool-card-foot{
+  margin-top:11px;padding-top:9px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.tool-card-tags{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.card-tag{display:inline-flex;align-items:center;font-size:.6rem;font-weight:600;padding:2.5px 6px;border-radius:999px;white-space:nowrap}
+@media(min-width:640px){.card-tag{font-size:.69rem;padding:3px 8px}}
+.tag-cat{background:var(--cat-badge-bg);color:var(--cat-badge-fg)}
+.tag-special{background:var(--bg-subtle);color:var(--text-800)}
+.tag-ai{background:#ede9fe;color:#5b21b6}
+.tag-free,.tag-study{background:#ffe4e6;color:#9f1239}
+.tag-finance{background:#fef3c7;color:#92400e}
+.tool-card-cta{display:none;align-items:center;gap:4px;font-size:.79rem;font-weight:600;color:var(--text-500);white-space:nowrap}
+.tool-card-cta i{font-size:.7rem;transition:transform .2s ease}
+@media(min-width:640px){.tool-card-cta{display:inline-flex}}
+
+/* Empty State */
+.empty-state{display:none;text-align:center;background:var(--surface);border:1.5px dashed var(--border-strong);border-radius:18px;padding:36px 20px;margin-top:10px}
+.empty-state.visible{display:block}
+.empty-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.empty-reset-btn{margin-top:12px;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+
+/* ===== SECTION HEADERS ===== */
+.section-block{padding:32px 0}
+.section-head{text-align:center;margin-bottom:22px}
+.section-kicker{
+  display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent-dark);background:var(--accent-soft);
+  padding:4px 12px;border-radius:999px;margin-bottom:8px;
+}
+.section-head h2{font-size:clamp(1.4rem,3.4vw,2.05rem);font-weight:700;margin-bottom:6px}
+.section-head p{font-size:.92rem;color:var(--text-500);max-width:600px;margin:0 auto}
+
+/* ===== INTERACTIVE PLAYGROUND & 3D SURFACE STUDIO ===== */
 .play-card{
   background:var(--surface);border:1px solid var(--border);
-  border-radius:20px;box-shadow:var(--shadow-sm);padding:18px 15px;
+  border-radius:22px;box-shadow:var(--shadow-md);padding:18px 14px;
 }
-@media(min-width:640px){.play-card{padding:24px 26px}}
+@media(min-width:640px){.play-card{padding:26px 28px}}
 .play-tabs{
-  display:flex;gap:6px;overflow-x:auto;padding:5px;background:var(--bg);
-  border-radius:12px;border:1px solid var(--border);margin-bottom:16px;scrollbar-width:none;
+  display:flex;gap:5px;overflow-x:auto;padding:5px;background:var(--bg-subtle);
+  border-radius:13px;border:1px solid var(--border);margin-bottom:18px;scrollbar-width:none;
 }
 .play-tabs::-webkit-scrollbar{display:none}
 .play-tab{
-  flex:1 0 auto;min-height:38px;padding:0 13px;border:none;border-radius:9px;
+  flex:1 0 auto;min-height:40px;padding:0 13px;border:none;border-radius:10px;
   background:transparent;color:var(--text-600);font-size:.82rem;font-weight:600;
-  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  white-space:nowrap;transition:all .16s ease;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+  transition:all .16s ease;
 }
-.play-tab:hover{color:var(--blue);background:rgba(255,255,255,.7)}
-.play-tab.active{background:var(--blue);color:#fff;box-shadow:0 4px 10px -2px rgba(29,78,216,.35)}
-.play-pane{display:none;animation:fadeInPane .24s ease}
+.play-tab.active{background:linear-gradient(135deg,#4f46e5,#0891b2);color:#fff;box-shadow:0 6px 14px -4px rgba(79,70,229,.45)}
+.play-pane{display:none;animation:mhFadeUp .25s ease}
 .play-pane.active{display:block}
-@keyframes fadeInPane{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
 .quiz-opts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
-@media(min-width:540px){.quiz-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:560px){.quiz-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .quiz-opt{
-  text-align:left;padding:11px 14px;border-radius:11px;
-  border:1.5px solid var(--border-strong);background:var(--surface);
-  color:var(--text-800);font-size:.89rem;font-weight:600;cursor:pointer;
-  transition:border-color .15s ease,background .15s ease,transform .12s ease;
+  text-align:left;padding:12px 14px;border-radius:12px;
+  border:1.5px solid var(--border-strong);background:var(--surface-alt);
+  color:var(--text-900);font-size:.9rem;font-weight:600;cursor:pointer;transition:all .15s ease;
 }
-.quiz-opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft);color:var(--blue-dark)}
-.quiz-opt.correct{border-color:#059669;background:#ecfdf5;color:#065f46}
-.quiz-opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b}
-.quiz-opt:disabled{cursor:default}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.quiz-opt.correct{border-color:#059669;background:var(--green-soft);color:#065f46}
+[data-theme="dark"] .quiz-opt.correct{color:#a7f3d0}
+.quiz-opt.wrong{border-color:#e11d48;background:var(--red-soft);color:#9f1239}
+[data-theme="dark"] .quiz-opt.wrong{color:#fecdd3}
 
-/* Quick Calculator */
+/* Quick Calc */
 .qcalc-wrap{max-width:360px;margin:0 auto}
-.qcalc-screen{
-  background:#0f172a;color:#f8fafc;border-radius:14px;padding:14px 16px;
-  text-align:right;margin-bottom:10px;
-}
-.qcalc-expr{font-size:.8rem;color:#94a3b8;min-height:18px;font-family:ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qcalc-val{font-family:Poppins,sans-serif;font-size:1.85rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qcalc-screen{background:#060914;color:#f8fafc;border-radius:14px;padding:14px 16px;text-align:right;margin-bottom:10px;border:1px solid #1e2942}
+.qcalc-expr{font-size:.78rem;color:#94a3b8;min-height:18px;font-family:var(--font-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qcalc-val{font-family:var(--font-mono);font-size:1.8rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qcalc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.qcalc-key{
-  height:46px;border-radius:11px;border:1px solid var(--border);
-  background:var(--surface);color:var(--text-900);font-size:1rem;font-weight:700;
-  cursor:pointer;transition:background .12s ease,transform .08s ease;
-}
-.qcalc-key:hover{background:var(--blue-soft)}
-.qcalc-key:active{transform:scale(.95)}
-.qcalc-key.op{background:var(--blue-light);color:var(--blue-dark);border-color:#bfdbfe}
-.qcalc-key.eq{background:var(--blue);color:#fff;border-color:var(--blue)}
-.qcalc-key.eq:hover{background:var(--blue-dark)}
-.qcalc-key.fn{background:#f1f5f9;color:var(--text-600);font-size:.86rem}
+.qcalc-key{height:46px;border-radius:11px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text-900);font-size:1rem;font-weight:700;cursor:pointer;transition:all .1s ease}
+.qcalc-key:hover{background:var(--accent-soft)}
+.qcalc-key:active{transform:scale(.94)}
+.qcalc-key.op{background:var(--accent-soft);color:var(--accent-dark);border-color:var(--cat-border)}
+.qcalc-key.eq{background:linear-gradient(135deg,#4f46e5,#0891b2);color:#fff;border-color:transparent}
+.qcalc-key.fn{background:var(--bg-subtle);color:var(--text-600);font-size:.86rem}
 
-/* Progress strip */
-.progress-strip{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;
-}
+/* Learning Space + Achievements */
+.progress-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 @media(min-width:680px){.progress-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.prog-tile{
-  background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;
-  padding:11px 13px;text-align:center;
+.prog-tile{background:var(--surface-alt);border:1px solid var(--border);border-radius:13px;padding:12px;text-align:center}
+.prog-num{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.prog-lbl{font-size:.72rem;font-weight:600;color:var(--text-500)}
+.badges-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.ach-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  font-size:.72rem;font-weight:600;border:1px solid var(--border);
+  background:var(--bg-subtle);color:var(--text-400);
 }
-.prog-num{font-family:Poppins,sans-serif;font-size:1.3rem;font-weight:800;color:var(--blue-dark);font-variant-numeric:tabular-nums}
-.prog-lbl{font-size:.73rem;font-weight:600;color:var(--text-500)}
+.ach-badge.unlocked{background:linear-gradient(135deg,rgba(79,70,229,.12),rgba(6,182,212,.14));border-color:var(--cat-border);color:var(--accent-dark)}
 
-/* Category Explorer Grid */
-.cat-explore-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;
-}
-@media(min-width:768px){.cat-explore-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
+/* Category Explorer */
+.cat-explore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(min-width:768px){.cat-explore-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}}
 .cat-explore-card{
-  border:1px solid var(--border);border-radius:14px;padding:14px 12px;text-align:center;
-  background:linear-gradient(180deg,#fff 0%,var(--cat-tint) 100%);
-  cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  border:1px solid var(--border);border-radius:16px;padding:16px 12px;text-align:center;
+  background:linear-gradient(180deg,var(--surface) 0%,var(--cat-tint) 100%);
+  cursor:pointer;transition:transform .18s ease,box-shadow .2s ease,border-color .18s ease;
 }
-.cat-explore-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--cat-border)}
+.cat-explore-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--cat-border)}
 .cat-explore-ico{
-  width:40px;height:40px;border-radius:12px;margin:0 auto 8px;color:#fff;
-  background:linear-gradient(135deg,var(--cat-accent),var(--cat-accent-2));
-  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  width:42px;height:42px;border-radius:12px;margin:0 auto 9px;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+  display:flex;align-items:center;justify-content:center;font-size:1.05rem;
 }
-.cat-explore-card h3{font-size:.86rem;font-weight:700;margin-bottom:2px}
-.cat-explore-card span{font-size:.72rem;color:var(--text-500);font-weight:600}
+.cat-explore-card h3{font-size:.88rem;font-weight:700;margin-bottom:2px;color:var(--text-900)}
+.cat-explore-card span{font-size:.73rem;color:var(--text-500);font-weight:600}
 
-/* Fun fact card */
+.btn-subtle{
+  height:34px;padding:0 12px;border-radius:9px;
+  border:1px solid var(--border-strong);background:var(--surface);
+  color:var(--text-600);font-size:.78rem;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:all .15s ease;
+}
+.btn-subtle:hover{background:var(--accent-soft);border-color:var(--cat-border);color:var(--accent)}
+
+/* Fun Fact */
 .fact-box{
-  background:linear-gradient(135deg,#eff6ff 0%,#f0fdf4 100%);
-  border:1px solid #bfdbfe;border-radius:16px;padding:20px;text-align:center;
+  background:linear-gradient(135deg,var(--accent-soft) 0%,var(--green-soft) 100%);
+  border:1px solid var(--cat-border);border-radius:16px;padding:24px 18px;text-align:center;
 }
-.fact-tag{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:#dbeafe;color:#1e40af;padding:3px 10px;border-radius:999px;margin-bottom:8px}
-.fact-text{font-size:1rem;line-height:1.65;color:var(--text-900);max-width:600px;margin:0 auto;font-weight:500}
+.fact-tag{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--surface);color:var(--accent-dark);padding:3px 10px;border-radius:999px;margin-bottom:8px;border:1px solid var(--border)}
+.fact-text{font-size:1rem;line-height:1.68;color:var(--text-900);max-width:620px;margin:0 auto;font-weight:500}
 
-/* Toast (for index.html using mh-interactive.js) */
-.mh-toast{
-  position:fixed;left:50%;bottom:20px;z-index:3500;
-  transform:translate(-50%,20px);opacity:0;pointer-events:none;
-  background:#0f172a;color:#fff;padding:9px 16px;border-radius:999px;
-  font-size:.82rem;font-weight:600;box-shadow:0 12px 28px rgba(15,23,42,.35);
-  display:inline-flex;align-items:center;gap:7px;transition:opacity .22s ease,transform .22s ease;
-}
-.mh-toast.show{opacity:1;transform:translate(-50%,0)}
-.mh-toast i{color:#34d399}
+/* ===== DETAILED GUIDES (Section E) ===== */
+.guides-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:14px}
+.guides-note{font-size:.84rem;color:var(--text-500)}
+.guides-actions{display:flex;gap:8px}
+.guides-list{display:flex;flex-direction:column;gap:10px}
+.guide-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-xs)}
+.guide-item[open]{border-color:var(--cat-border);box-shadow:var(--shadow-sm)}
+.guide-summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:background .16s ease}
+.guide-summary::-webkit-details-marker{display:none}
+.guide-summary:hover,.guide-item[open] .guide-summary{background:var(--cat-tint)}
+.guide-item[open] .guide-summary{border-bottom:1px solid var(--border)}
+.guide-summary-left{display:flex;align-items:center;gap:11px;min-width:0}
+.guide-icon{width:36px;height:36px;flex-shrink:0;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+.guide-summary-text{display:flex;flex-direction:column;min-width:0}
+.guide-name{font-family:var(--font-display);font-size:.96rem;font-weight:700;color:var(--text-900)}
+.guide-sub{font-size:.78rem;color:var(--text-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.guide-chevron{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--bg-subtle);color:var(--text-500);display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;transition:transform .22s ease}
+.guide-item[open] .guide-chevron{transform:rotate(180deg);background:var(--accent);color:#fff}
+.guide-content{padding:18px 16px 20px}
+.guide-highlights{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+@media(min-width:640px){.guide-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.guide-highlights{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.guide-hl{background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px}
+.guide-hl h4{font-family:var(--font-sans);font-size:.76rem;font-weight:700;color:var(--accent-dark);margin-bottom:4px;display:flex;align-items:center;gap:6px;text-transform:uppercase}
+.guide-hl p{font-size:.85rem;line-height:1.55;color:var(--text-600)}
+.guide-article{max-width:80ch}
+.guide-article h3{font-size:1.1rem;color:var(--accent-dark);margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--accent-soft)}
+.guide-article p{font-size:.93rem;line-height:1.8;color:var(--text-600);margin-bottom:11px}
+.guide-article strong{color:var(--text-900)}
+.guide-footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tool-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tool-tag{background:var(--bg-subtle);color:var(--text-600);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:500}
+.guide-open-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:9px;background:var(--accent);color:#fff;font-size:.82rem;font-weight:600}
 
-@media (prefers-reduced-motion: reduce){
-  .hero{animation:none !important}
-  .hero-floats span{animation:none !important}
-  #heroCanvas{display:none !important}
-}
+/* ===== SECTION F: EDU, FAQ, KEYWORDS, FOOTER ===== */
+.about-card,.edu-card,.faq-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px 18px;box-shadow:var(--shadow-xs);margin-bottom:16px}
+@media(min-width:640px){.about-card,.edu-card,.faq-card{padding:28px 32px}}
+.about-card{border-left:4px solid var(--accent)}
+.edu-card{border-top:3px solid var(--accent)}
+.about-card h2,.edu-card h2{font-size:1.25rem;color:var(--text-900);margin-bottom:10px}
+.about-card p,.edu-card p{font-size:.93rem;line-height:1.8;color:var(--text-600);margin-bottom:10px;max-width:82ch}
+.edu-card h3{font-family:var(--font-display);font-size:.98rem;margin:14px 0 6px}
+.edu-card ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin:8px 0 12px}
+.edu-card ul li{display:flex;gap:8px;font-size:.91rem;color:var(--text-600)}
+.edu-card ul li::before{content:"✓";color:#059669;font-weight:800;flex-shrink:0}
+.edu-grid{display:flex;flex-direction:column;gap:14px}
+.faq-list{display:flex;flex-direction:column;gap:8px;max-width:860px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:12px;background:var(--surface-alt);overflow:hidden}
+.faq-item.open{border-color:var(--cat-border)}
+.faq-question{width:100%;background:transparent;border:none;text-align:left;padding:14px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.92rem;font-weight:600;color:var(--text-900)}
+.faq-question i{color:var(--accent);font-size:.78rem;transition:transform .24s ease}
+.faq-item.open .faq-question i{transform:rotate(180deg)}
+.faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s ease}
+.faq-item.open .faq-answer{grid-template-rows:1fr}
+.faq-answer-inner{overflow:hidden}
+.faq-answer p{padding:0 16px 14px;font-size:.89rem;line-height:1.72;color:var(--text-600)}
+.keyword-cloud{padding:22px 8px 8px;text-align:center}
+.keyword-cloud h3{font-family:var(--font-sans);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-500);margin-bottom:10px}
+.kw-wrap{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.kw-tag{padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:.73rem;color:var(--text-600)}
 
+footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;padding:40px 14px 22px;margin-top:32px;border-top:1px solid rgba(148,163,184,.12)}
+.footer-inner{max-width:1180px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:26px}
+@media(min-width:640px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.footer-grid{grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:28px}}
+.footer-brand-head{display:flex;align-items:center;gap:.55rem;margin-bottom:10px;font-family:var(--font-display);font-weight:700;font-size:1.12rem;color:#fff}
+.footer-brand p{font-size:.85rem;line-height:1.68;color:#94a3b8;max-width:340px}
+.footer-col h4{font-family:var(--font-sans);font-size:.8rem;font-weight:700;color:#f8fafc;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.footer-col ul a{font-size:.84rem;color:#94a3b8;transition:color .15s ease}
+.footer-col ul a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(148,163,184,.14);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+@media(min-width:640px){.footer-bottom{flex-direction:row;align-items:center;justify-content:space-between}}
+.footer-bottom p{font-size:.78rem;color:#94a3b8}
+.footer-bottom-links{display:flex;flex-wrap:wrap;gap:14px}
+.footer-bottom-links a{font-size:.78rem;color:#94a3b8}
+.footer-bottom-links a:hover{color:#fff}
 </style>
 </head>
 <body>
 
 <a class="skip-link" href="#tools">Skip to tools</a>
 
-<!-- ======================== MOBILE OVERLAY & SIDEBAR ======================== -->
 <div class="overlay" id="overlay" onclick="closeSidebar()" aria-hidden="true"></div>
-
 <aside class="sidebar" id="mobileSidebar" role="dialog" aria-modal="true" aria-label="Site navigation menu" aria-hidden="true">
   <div class="sidebar-head">
     <span class="sidebar-brand"><img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32"> MathHub Pro</span>
-    <button type="button" class="sidebar-close" onclick="closeSidebar()" aria-label="Close navigation menu"><i class="fas fa-times" aria-hidden="true"></i></button>
+    <button type="button" class="sidebar-close" onclick="closeSidebar()" aria-label="Close navigation menu"><i class="fas fa-times"></i></button>
   </div>
   <div class="sidebar-scroll">
     <div class="sidebar-auth-box">
       <div class="sidebar-links" id="auth-links">
-        <a href="auth.html"><i class="fas fa-user-circle" aria-hidden="true"></i> Sign In / Sign Up</a>
+        <a href="auth.html"><i class="fas fa-user-circle"></i> Sign In / Sign Up</a>
       </div>
       <div class="sidebar-links" id="user-links" style="display:none">
-        <a href="#tools" onclick="closeSidebar()"><i class="fas fa-user" aria-hidden="true"></i> <span id="user-display">User</span></a>
-        <a href="#" class="sidebar-logout" onclick="event.preventDefault();logout()"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Log Out</a>
+        <a href="#tools" onclick="closeSidebar()"><i class="fas fa-user"></i> <span id="user-display">User</span></a>
+        <a href="#" class="sidebar-logout" onclick="event.preventDefault();logout()"><i class="fas fa-sign-out-alt"></i> Log Out</a>
       </div>
     </div>
-
-    <div class="sidebar-group-label">Sections</div>
+    <div class="sidebar-group-label">Explore</div>
     <div class="sidebar-links">
-      <a href="#tools" onclick="closeSidebar()"><i class="fas fa-grip" aria-hidden="true"></i> All 21 Tools</a>
-      <a href="#guides" onclick="closeSidebar()"><i class="fas fa-book" aria-hidden="true"></i> Detailed Guides</a>
-      <a href="#faq" onclick="closeSidebar()"><i class="fas fa-circle-question" aria-hidden="true"></i> FAQ</a>
+      <a href="#tools" onclick="closeSidebar()"><i class="fas fa-grip"></i> All 21 Tools</a>
+      <a href="#playground" onclick="closeSidebar()"><i class="fas fa-cubes"></i> 3D Lab &amp; Challenges</a>
+      <a href="#guides" onclick="closeSidebar()"><i class="fas fa-book"></i> Detailed Guides</a>
+      <a href="#faq" onclick="closeSidebar()"><i class="fas fa-circle-question"></i> FAQ</a>
     </div>
-
     <div class="sidebar-group-label">Tools &amp; Calculators</div>
     <div class="sidebar-links">
-      <a href="solver.html"><i class="fas fa-robot" aria-hidden="true"></i> AI Math Solver</a>
+<a href="solver.html"><i class="fas fa-robot" aria-hidden="true"></i> AI Math Solver</a>
       <a href="ncert.html"><i class="fas fa-book-open" aria-hidden="true"></i> NCERT Hub</a>
       <a href="gst.html"><i class="fas fa-receipt" aria-hidden="true"></i> GST Calculator</a>
       <a href="age.html"><i class="fas fa-calendar-check" aria-hidden="true"></i> Age Calculator</a>
@@ -1149,90 +581,92 @@ footer{
       <a href="timetable.html"><i class="fas fa-clock" aria-hidden="true"></i> Study Timer</a>
       <a href="game.html"><i class="fas fa-gamepad" aria-hidden="true"></i> Math Games</a>
     </div>
-
     <div class="sidebar-group-label">About</div>
     <div class="sidebar-links">
-      <a href="about.html"><i class="fas fa-info-circle" aria-hidden="true"></i> About Us</a>
-      <a href="contact.html"><i class="fas fa-envelope" aria-hidden="true"></i> Contact Us</a>
-      <a href="privacy.html"><i class="fas fa-shield-halved" aria-hidden="true"></i> Privacy Policy</a>
-      <a href="terms.html"><i class="fas fa-scale-balanced" aria-hidden="true"></i> Terms of Service</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+      <a href="privacy.html"><i class="fas fa-shield-halved"></i> Privacy Policy</a>
+      <a href="terms.html"><i class="fas fa-scale-balanced"></i> Terms of Service</a>
     </div>
   </div>
 </aside>
 
-<!-- ======================== SECTION A: COMPACT NAVIGATION ======================== -->
+<!-- ======================== SECTION A: NAVIGATION ======================== -->
 <header class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo" aria-label="MathHub Pro Home">
       <img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32">
       <span>MathHub <span class="brand-accent">Pro</span></span>
     </a>
-
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="#tools">Tools</a>
+      <a href="#playground">3D Lab</a>
       <a href="#guides">Guides</a>
       <a href="solver.html">AI Solver</a>
       <a href="ncert.html">NCERT</a>
-      <a href="pyq.html">PYQ Papers</a>
       <a href="game.html">Games</a>
       <a href="#faq">FAQ</a>
     </nav>
-
     <div class="nav-right">
+      <button type="button" class="mh-icon-btn" data-theme-toggle="1" aria-label="Switch to midnight study mode" title="Midnight Study Mode"><i class="fas fa-moon"></i></button>
       <div id="user-profile" style="display:none;align-items:center;gap:8px;">
         <span id="user-name"></span>
         <img id="user-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23dbeafe'/%3E%3Ccircle cx='20' cy='15' r='6.5' fill='%231d4ed8'/%3E%3Cpath d='M8.5 34c1.6-6.2 6.2-9.5 11.5-9.5s9.9 3.3 11.5 9.5' fill='%231d4ed8'/%3E%3C/svg%3E" alt="Account profile picture — click to sign out" role="button" tabindex="0" onclick="logout()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();logout();}" title="Click to Sign Out">
       </div>
       <a href="auth.html" class="nav-signin" id="nav-auth-link">Sign In</a>
-      <button type="button" id="menuToggle" onclick="openSidebar()" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSidebar"><i class="fas fa-bars" aria-hidden="true"></i></button>
+      <button type="button" id="menuToggle" onclick="openSidebar()" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSidebar"><i class="fas fa-bars"></i></button>
     </div>
   </div>
 </header>
 
 <main id="main-content">
 
-  <!-- ======================== SECTION B: COMPACT HERO ======================== -->
+  <!-- ======================== SECTION B: IMMERSIVE WEBGL 2 HERO ======================== -->
   <section class="hero" aria-labelledby="hero-title">
-    <canvas id="heroCanvas" aria-hidden="true"></canvas>
-    <div class="hero-floats" aria-hidden="true">
-      <span>∑</span><span>π</span><span>∫</span><span>√</span><span>Δ</span><span>∞</span>
-    </div>
+    <canvas id="heroWebGL" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
     <div class="hero-inner">
-      <h1 id="hero-title">Math made easier.</h1>
-      <p class="hero-sub">Calculate, learn and solve — everything you need in one place.</p>
-      <div class="search-box" role="search">
-        <i class="fas fa-search search-icon" aria-hidden="true"></i>
-        <input type="search" id="toolSearch" placeholder="Find a tool, calculator or study resource..." aria-label="Find a tool, calculator or study resource" autocomplete="off">
-        <button type="button" class="search-clear" id="clearSearchBtn" aria-label="Clear search"><i class="fas fa-times" aria-hidden="true"></i></button>
+      <div class="hero-copy">
+        <h1 id="hero-title">Make math<br><span class="kinetic-word" id="kineticWord">interactive.</span></h1>
+        <p class="hero-sub">21 interactive calculators, live 3D visual labs, AI step-by-step solving, and CBSE study resources — built to make learning genuinely enjoyable.</p>
+        <div class="search-box" role="search">
+          <i class="fas fa-search search-icon" aria-hidden="true"></i>
+          <input type="search" id="toolSearch" placeholder="Find a tool, calculator or study resource..." aria-label="Find a tool, calculator or study resource" autocomplete="off">
+          <button type="button" class="search-clear" id="clearSearchBtn" aria-label="Clear search"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="hero-actions-row">
+          <a href="#tools" class="hero-action-pill primary"><i class="fas fa-compass"></i> Explore 21 Tools</a>
+          <button type="button" class="hero-action-pill" id="hero3DBtn"><i class="fas fa-cubes"></i> 3D Surface Lab</button>
+          <button type="button" class="hero-action-pill" id="heroRandomBtn"><i class="fas fa-shuffle"></i> Surprise Me</button>
+        </div>
       </div>
-      <div class="hero-actions-row">
-        <a href="#playground" class="hero-action-pill"><i class="fas fa-bolt" aria-hidden="true"></i> Daily Challenge</a>
-        <button type="button" class="hero-action-pill" id="heroQuickCalcBtn"><i class="fas fa-calculator" aria-hidden="true"></i> Quick Calc</button>
-        <button type="button" class="hero-action-pill" id="heroRandomBtn"><i class="fas fa-shuffle" aria-hidden="true"></i> Random Tool</button>
-      </div>
-      <div class="hero-quick" aria-label="Quick links">
-        <span>Popular:</span>
-        <a href="solver.html">AI Solver</a>
-        <a href="ncert.html">NCERT Hub</a>
-        <a href="gst.html">GST</a>
-        <a href="graphs.html">Graphs</a>
-        <a href="pyq.html">PYQ Papers</a>
+
+      <div class="morph-dock" aria-label="3D Mathematical Manifold Controls">
+        <span class="morph-label" id="morphStatus">Drag to orbit · 3D Sphere</span>
+        <div class="morph-pills" id="morphPills">
+          <button type="button" class="morph-pill active" data-shape="0">Sphere</button>
+          <button type="button" class="morph-pill" data-shape="1">Torus</button>
+          <button type="button" class="morph-pill" data-shape="2">Cube</button>
+          <button type="button" class="morph-pill" data-shape="3">Trefoil</button>
+          <button type="button" class="morph-pill" data-shape="4">Helix</button>
+          <button type="button" class="morph-pill" data-shape="5">Wave</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ======================== SECTIONS C & D: TOOL DIRECTORY ======================== -->
+  <!-- ======================== SECTIONS C & D: 21-TOOL INTERACTIVE DIRECTORY ======================== -->
   <section id="tools" class="tools-section" aria-labelledby="tools-heading">
     <div class="container">
       <div class="filter-bar">
         <div class="cat-scroll" role="group" aria-label="Filter tools by category">
-          <button type="button" class="cat-chip active" data-cat="all" aria-pressed="true"><i class="fas fa-grip" aria-hidden="true"></i><span>All tools</span><span class="cat-count">21</span></button>
-        <button type="button" class="cat-chip" data-cat="mathematics" aria-pressed="false"><i class="fas fa-square-root-variable" aria-hidden="true"></i><span>Mathematics</span><span class="cat-count">7</span></button>
-        <button type="button" class="cat-chip" data-cat="calculators" aria-pressed="false"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span><span class="cat-count">4</span></button>
-        <button type="button" class="cat-chip" data-cat="science" aria-pressed="false"><i class="fas fa-flask" aria-hidden="true"></i><span>Science</span><span class="cat-count">4</span></button>
-        <button type="button" class="cat-chip" data-cat="finance" aria-pressed="false"><i class="fas fa-indian-rupee-sign" aria-hidden="true"></i><span>Finance</span><span class="cat-count">2</span></button>
-        <button type="button" class="cat-chip" data-cat="study" aria-pressed="false"><i class="fas fa-book-open" aria-hidden="true"></i><span>Study resources</span><span class="cat-count">4</span></button>
-        <button type="button" class="cat-chip" data-cat="saved" aria-pressed="false"><i class="fas fa-heart" aria-hidden="true"></i><span>Saved</span><span class="cat-count" id="savedChipCount">0</span></button>
+          <button type="button" class="cat-chip active" data-cat="all" aria-pressed="true"><i class="fas fa-grip"></i><span>All tools</span><span class="cat-count">21</span></button>
+          <button type="button" class="cat-chip" data-cat="mathematics" aria-pressed="false"><i class="fas fa-square-root-variable"></i><span>Mathematics</span><span class="cat-count">7</span></button>
+          <button type="button" class="cat-chip" data-cat="calculators" aria-pressed="false"><i class="fas fa-calculator"></i><span>Calculators</span><span class="cat-count">4</span></button>
+          <button type="button" class="cat-chip" data-cat="science" aria-pressed="false"><i class="fas fa-flask"></i><span>Science</span><span class="cat-count">4</span></button>
+          <button type="button" class="cat-chip" data-cat="finance" aria-pressed="false"><i class="fas fa-indian-rupee-sign"></i><span>Finance</span><span class="cat-count">2</span></button>
+          <button type="button" class="cat-chip" data-cat="study" aria-pressed="false"><i class="fas fa-book-open"></i><span>Study resources</span><span class="cat-count">4</span></button>
+          <button type="button" class="cat-chip" data-cat="saved" aria-pressed="false"><i class="fas fa-heart"></i><span>Saved</span><span class="cat-count" id="savedChipCount">0</span></button>
         </div>
         <div class="directory-meta">
           <h2 id="tools-heading" class="directory-heading">All Tools</h2>
@@ -1241,13 +675,13 @@ footer{
       </div>
 
       <div class="recent-strip" id="recentStrip" aria-label="Recently used tools">
-        <span class="recent-lbl"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Recent</span>
+        <span class="recent-lbl"><i class="fas fa-clock-rotate-left"></i> Recent</span>
         <div class="recent-items" id="recentItems"></div>
         <button type="button" class="recent-clear" id="clearRecentBtn">Clear</button>
       </div>
 
-      <div class="tools-grid" id="toolsGrid">
-      <a href="solver.html" data-tool-id="solver" class="tool-card cat-mathematics" data-category="mathematics" data-search="ai math solver type or upload a math problem for instant step-by-step solutions. mathematics ai ai math solver photo image scanner step by step algebra calculus cbse jee tutor" aria-label="Open AI Math Solver — Mathematics">
+<div class="tools-grid" id="toolsGrid">
+      <a href="solver.html" data-tool-id="solver" data-tilt class="tool-card cat-mathematics" data-category="mathematics" data-search="ai math solver type or upload a math problem for instant step-by-step solutions. mathematics ai ai math solver photo image scanner step by step algebra calculus cbse jee tutor" aria-label="Open AI Math Solver — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-robot"></i>
@@ -1273,7 +707,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="ncert.html" data-tool-id="ncert" class="tool-card cat-study" data-category="study" data-search="ncert hub direct access to ncert textbooks and solutions for the 2026 syllabus. study resources class 1–12 ncert hub books pdf solutions cbse class 1 6 10 12 textbooks exemplar 2026" aria-label="Open NCERT Hub — Study resources">
+      <a href="ncert.html" data-tool-id="ncert" data-tilt class="tool-card cat-study" data-category="study" data-search="ncert hub direct access to ncert textbooks and solutions for the 2026 syllabus. study resources class 1–12 ncert hub books pdf solutions cbse class 1 6 10 12 textbooks exemplar 2026" aria-label="Open NCERT Hub — Study resources">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-book-open"></i>
@@ -1299,7 +733,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="gst.html" data-tool-id="gst" class="tool-card cat-finance" data-category="finance" data-search="gst calculator inclusive &amp; exclusive gst with cgst, sgst, and igst breakdowns. finance 2026 slabs gst calculator india cgst sgst igst tax slab 3 5 12 18 28 invoice business commerce" aria-label="Open GST Calculator — Finance">
+      <a href="gst.html" data-tool-id="gst" data-tilt class="tool-card cat-finance" data-category="finance" data-search="gst calculator inclusive &amp; exclusive gst with cgst, sgst, and igst breakdowns. finance 2026 slabs gst calculator india cgst sgst igst tax slab 3 5 12 18 28 invoice business commerce" aria-label="Open GST Calculator — Finance">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-receipt"></i>
@@ -1325,7 +759,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="age.html" data-tool-id="age" class="tool-card cat-calculators" data-category="calculators" data-search="age calculator exact age in years, months, and days from any date of birth. calculators  age calculator date of birth dob years months days upsc ssc eligibility birthday" aria-label="Open Age Calculator — Calculators">
+      <a href="age.html" data-tool-id="age" data-tilt class="tool-card cat-calculators" data-category="calculators" data-search="age calculator exact age in years, months, and days from any date of birth. calculators  age calculator date of birth dob years months days upsc ssc eligibility birthday" aria-label="Open Age Calculator — Calculators">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-calendar-check"></i>
@@ -1351,7 +785,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="bmi.html" data-tool-id="bmi" class="tool-card cat-calculators" data-category="calculators" data-search="bmi calculator check body mass index and healthy weight range for indian standards. calculators  bmi calculator body mass index weight height health fitness who icmr india" aria-label="Open BMI Calculator — Calculators">
+      <a href="bmi.html" data-tool-id="bmi" data-tilt class="tool-card cat-calculators" data-category="calculators" data-search="bmi calculator check body mass index and healthy weight range for indian standards. calculators  bmi calculator body mass index weight height health fitness who icmr india" aria-label="Open BMI Calculator — Calculators">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-heartbeat"></i>
@@ -1377,7 +811,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="percentage.html" data-tool-id="percentage" class="tool-card cat-calculators" data-category="calculators" data-search="percentage calculator find x% of y, percentage changes, exam marks, and discounts. calculators  percentage calculator marks score discount increase decrease profit loss finance math" aria-label="Open Percentage Calculator — Calculators">
+      <a href="percentage.html" data-tool-id="percentage" data-tilt class="tool-card cat-calculators" data-category="calculators" data-search="percentage calculator find x% of y, percentage changes, exam marks, and discounts. calculators  percentage calculator marks score discount increase decrease profit loss finance math" aria-label="Open Percentage Calculator — Calculators">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-percent"></i>
@@ -1403,7 +837,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="unit.html" data-tool-id="unit" class="tool-card cat-calculators" data-category="calculators" data-search="unit converter convert length, weight, and temperature units accurately. calculators  unit converter length weight mass temperature si metric imperial celsius fahrenheit kelvin" aria-label="Open Unit Converter — Calculators">
+      <a href="unit.html" data-tool-id="unit" data-tilt class="tool-card cat-calculators" data-category="calculators" data-search="unit converter convert length, weight, and temperature units accurately. calculators  unit converter length weight mass temperature si metric imperial celsius fahrenheit kelvin" aria-label="Open Unit Converter — Calculators">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-ruler-combined"></i>
@@ -1429,7 +863,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="trig.html" data-tool-id="trig" class="tool-card cat-mathematics" data-category="mathematics" data-search="trigonometry compute sin, cos, tan, cosec, sec, and cot in degrees or radians. mathematics  trigonometry calculator sin cos tan cosec sec cot angles degrees radians cbse jee" aria-label="Open Trigonometry — Mathematics">
+      <a href="trig.html" data-tool-id="trig" data-tilt class="tool-card cat-mathematics" data-category="mathematics" data-search="trigonometry compute sin, cos, tan, cosec, sec, and cot in degrees or radians. mathematics  trigonometry calculator sin cos tan cosec sec cot angles degrees radians cbse jee" aria-label="Open Trigonometry — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-drafting-compass"></i>
@@ -1455,7 +889,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="calculus.html" data-tool-id="calculus" class="tool-card cat-mathematics" data-category="mathematics" data-search="calculus hub compute derivatives of polynomial functions and calculus results. mathematics  calculus hub derivative integral differentiation limits polynomial cbse class 12 jee" aria-label="Open Calculus Hub — Mathematics">
+      <a href="calculus.html" data-tool-id="calculus" data-tilt class="tool-card cat-mathematics" data-category="mathematics" data-search="calculus hub compute derivatives of polynomial functions and calculus results. mathematics  calculus hub derivative integral differentiation limits polynomial cbse class 12 jee" aria-label="Open Calculus Hub — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-infinity"></i>
@@ -1481,7 +915,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="matrix.html" data-tool-id="matrix" class="tool-card cat-mathematics" data-category="mathematics" data-search="matrix engine calculate matrix determinants, transposes, and inverses. mathematics  matrix engine determinant transpose inverse linear algebra cbse class 12 jee" aria-label="Open Matrix Engine — Mathematics">
+      <a href="matrix.html" data-tool-id="matrix" data-tilt class="tool-card cat-mathematics" data-category="mathematics" data-search="matrix engine calculate matrix determinants, transposes, and inverses. mathematics  matrix engine determinant transpose inverse linear algebra cbse class 12 jee" aria-label="Open Matrix Engine — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-border-all"></i>
@@ -1507,7 +941,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="probability.html" data-tool-id="probability" class="tool-card cat-mathematics" data-category="mathematics" data-search="probability calculator find single and complementary event likelihoods and percentages. mathematics  probability calculator statistics chance events complementary odds bayes cbse" aria-label="Open Probability Calculator — Mathematics">
+      <a href="probability.html" data-tool-id="probability" data-tilt class="tool-card cat-mathematics" data-category="mathematics" data-search="probability calculator find single and complementary event likelihoods and percentages. mathematics  probability calculator statistics chance events complementary odds bayes cbse" aria-label="Open Probability Calculator — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-dice"></i>
@@ -1533,7 +967,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="quadratic.html" data-tool-id="quadratic" class="tool-card cat-mathematics" data-category="mathematics" data-search="quadratic solver find real &amp; complex roots, discriminant, and nature of equations. mathematics  quadratic equation solver roots discriminant algebra parabola ax2 bx c cbse class 10" aria-label="Open Quadratic Solver — Mathematics">
+      <a href="quadratic.html" data-tool-id="quadratic" data-tilt class="tool-card cat-mathematics" data-category="mathematics" data-search="quadratic solver find real &amp; complex roots, discriminant, and nature of equations. mathematics  quadratic equation solver roots discriminant algebra parabola ax2 bx c cbse class 10" aria-label="Open Quadratic Solver — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-square-root-variable"></i>
@@ -1559,7 +993,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="physics.html" data-tool-id="physics" class="tool-card cat-science" data-category="science" data-search="ohm's law calculate voltage (v), current (i), resistance (r), and power (p). science  ohms law physics calculator voltage current resistance power watts electricity circuit" aria-label="Open Ohm's Law — Science">
+      <a href="physics.html" data-tool-id="physics" data-tilt class="tool-card cat-science" data-category="science" data-search="ohm's law calculate voltage (v), current (i), resistance (r), and power (p). science  ohms law physics calculator voltage current resistance power watts electricity circuit" aria-label="Open Ohm's Law — Science">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-bolt"></i>
@@ -1585,7 +1019,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="binary.html" data-tool-id="binary" class="tool-card cat-science" data-category="science" data-search="binary logic binary arithmetic and boolean logic gates (and, or, xor). science  binary logic calculator boolean and or xor arithmetic bits computer science cbse cs" aria-label="Open Binary Logic — Science">
+      <a href="binary.html" data-tool-id="binary" data-tilt class="tool-card cat-science" data-category="science" data-search="binary logic binary arithmetic and boolean logic gates (and, or, xor). science  binary logic calculator boolean and or xor arithmetic bits computer science cbse cs" aria-label="Open Binary Logic — Science">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-microchip"></i>
@@ -1611,7 +1045,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="base.html" data-tool-id="base" class="tool-card cat-science" data-category="science" data-search="base switcher convert values across binary, decimal, octal, and hexadecimal. science  base switcher converter binary decimal octal hexadecimal radix number system cs" aria-label="Open Base Switcher — Science">
+      <a href="base.html" data-tool-id="base" data-tilt class="tool-card cat-science" data-category="science" data-search="base switcher convert values across binary, decimal, octal, and hexadecimal. science  base switcher converter binary decimal octal hexadecimal radix number system cs" aria-label="Open Base Switcher — Science">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-code"></i>
@@ -1637,7 +1071,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="speed.html" data-tool-id="speed" class="tool-card cat-science" data-category="science" data-search="speed calculator solve speed, distance, or time with automatic unit conversion. science  speed distance time calculator kinematics physics km h m s miles travel aptitude" aria-label="Open Speed Calculator — Science">
+      <a href="speed.html" data-tool-id="speed" data-tilt class="tool-card cat-science" data-category="science" data-search="speed calculator solve speed, distance, or time with automatic unit conversion. science  speed distance time calculator kinematics physics km h m s miles travel aptitude" aria-label="Open Speed Calculator — Science">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-tachometer-alt"></i>
@@ -1663,7 +1097,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="compound.html" data-tool-id="compound" class="tool-card cat-finance" data-category="finance" data-search="compound interest project exponential growth with custom compounding frequency. finance  compound interest calculator finance investment fd sip growth annual monthly quarterly daily" aria-label="Open Compound Interest — Finance">
+      <a href="compound.html" data-tool-id="compound" data-tilt class="tool-card cat-finance" data-category="finance" data-search="compound interest project exponential growth with custom compounding frequency. finance  compound interest calculator finance investment fd sip growth annual monthly quarterly daily" aria-label="Open Compound Interest — Finance">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-chart-line"></i>
@@ -1689,7 +1123,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="cheat.html" data-tool-id="cheat" class="tool-card cat-study" data-category="study" data-search="formula cheat sheet quick revision formulas for cbse class 8 to 12 exams. study resources  formula cheat sheet quick revision algebra trigonometry calculus mensuration cbse class 8 10 12" aria-label="Open Formula Cheat Sheet — Study resources">
+      <a href="cheat.html" data-tool-id="cheat" data-tilt class="tool-card cat-study" data-category="study" data-search="formula cheat sheet quick revision formulas for cbse class 8 to 12 exams. study resources  formula cheat sheet quick revision algebra trigonometry calculus mensuration cbse class 8 10 12" aria-label="Open Formula Cheat Sheet — Study resources">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-file-alt"></i>
@@ -1715,7 +1149,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="pyq.html" data-tool-id="pyq" class="tool-card cat-study" data-category="study" data-search="previous year papers official cbse board question papers for class 10 &amp; class 12. study resources cbse previous year question papers pyq cbse board class 10 12 sample papers exam prep" aria-label="Open Previous Year Papers — Study resources">
+      <a href="pyq.html" data-tool-id="pyq" data-tilt class="tool-card cat-study" data-category="study" data-search="previous year papers official cbse board question papers for class 10 &amp; class 12. study resources cbse previous year question papers pyq cbse board class 10 12 sample papers exam prep" aria-label="Open Previous Year Papers — Study resources">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-archive"></i>
@@ -1741,7 +1175,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="graphs.html" data-tool-id="graphs" class="tool-card cat-mathematics" data-category="mathematics" data-search="graph plotter plot algebraic and trigonometric functions visually. mathematics  graph plotter coordinate geometry functions linear quadratic sine cosine visualize" aria-label="Open Graph Plotter — Mathematics">
+      <a href="graphs.html" data-tool-id="graphs" data-tilt class="tool-card cat-mathematics" data-category="mathematics" data-search="graph plotter plot algebraic and trigonometric functions visually. mathematics  graph plotter coordinate geometry functions linear quadratic sine cosine visualize" aria-label="Open Graph Plotter — Mathematics">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-chart-area"></i>
@@ -1767,7 +1201,7 @@ footer{
           <span class="tool-card-cta" aria-hidden="true">Open <i class="fas fa-arrow-right"></i></span>
         </div>
       </a>
-      <a href="timetable.html" data-tool-id="timetable" class="tool-card cat-study" data-category="study" data-search="study timer stay focused with pomodoro study sessions and break tracking. study resources pomodoro study timer pomodoro timetable focus productivity break tracker exam prep cbse jee" aria-label="Open Study Timer — Study resources">
+      <a href="timetable.html" data-tool-id="timetable" data-tilt class="tool-card cat-study" data-category="study" data-search="study timer stay focused with pomodoro study sessions and break tracking. study resources pomodoro study timer pomodoro timetable focus productivity break tracker exam prep cbse jee" aria-label="Open Study Timer — Study resources">
         <div class="tool-card-head">
           <div class="tool-icon-box" aria-hidden="true">
             <i class="fas fa-clock"></i>
@@ -1796,15 +1230,12 @@ footer{
       </div>
 
       <div class="empty-state" id="emptyState" role="status" aria-live="polite">
-        <div class="empty-icon" aria-hidden="true"><i class="fas fa-magnifying-glass"></i></div>
+        <div class="empty-icon"><i class="fas fa-magnifying-glass"></i></div>
         <h3>No matching tools found</h3>
         <p id="emptyStateText">Try another search term or switch back to all tools.</p>
-        <button type="button" class="empty-reset-btn" id="resetFiltersBtn">
-          <i class="fas fa-rotate-left" aria-hidden="true"></i> Clear search &amp; filters
-        </button>
+        <button type="button" class="empty-reset-btn" id="resetFiltersBtn"><i class="fas fa-rotate-left"></i> Clear search &amp; filters</button>
       </div>
 
-      <!-- Ad Unit 1 (after complete tool directory) -->
       <div class="ad-unit">
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9069263337314949" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
         <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
@@ -1812,33 +1243,68 @@ footer{
     </div>
   </section>
 
-
-  <!-- ======================== INTERACTIVE PLAYGROUND HUB ======================== -->
+  <!-- ======================== INTERACTIVE PLAYGROUND & 3D LAB ======================== -->
   <section id="playground" class="section-block" aria-labelledby="play-heading">
     <div class="container">
       <div class="section-head">
-        <span class="section-kicker">Interactive Hub</span>
-        <h2 id="play-heading">Play, Practice &amp; Explore Right Here</h2>
-        <p>Solve today's math challenge, crunch quick numbers, take a 3-question quiz, or discover a surprising math fact.</p>
+        <span class="section-kicker">Interactive Universe</span>
+        <h2 id="play-heading">Experiment, Play &amp; Discover</h2>
+        <p>Sculpt real-time WebGL 3D surfaces, tackle today's challenge, calculate quickly, test yourself, or explore surprising discoveries.</p>
       </div>
 
       <div class="play-card">
-        <div class="play-tabs" role="tablist" aria-label="Interactive learning tools">
-          <button type="button" class="play-tab active" data-play="challenge"><i class="fas fa-trophy" aria-hidden="true"></i> Daily Challenge</button>
-          <button type="button" class="play-tab" data-play="calc"><i class="fas fa-calculator" aria-hidden="true"></i> Quick Calculator</button>
-          <button type="button" class="play-tab" data-play="quiz"><i class="fas fa-bolt" aria-hidden="true"></i> 3-Question Quiz</button>
-          <button type="button" class="play-tab" data-play="facts"><i class="fas fa-lightbulb" aria-hidden="true"></i> Fun Facts</button>
+        <div class="play-tabs" role="tablist" aria-label="Interactive lab tabs">
+          <button type="button" class="play-tab active" data-play="surface3d"><i class="fas fa-cubes"></i> 3D Surface Lab</button>
+          <button type="button" class="play-tab" data-play="challenge"><i class="fas fa-trophy"></i> Daily Challenge</button>
+          <button type="button" class="play-tab" data-play="calc"><i class="fas fa-calculator"></i> Quick Calc</button>
+          <button type="button" class="play-tab" data-play="quiz"><i class="fas fa-bolt"></i> Mini Quiz</button>
+          <button type="button" class="play-tab" data-play="facts"><i class="fas fa-lightbulb"></i> Discoveries</button>
+        </div>
+
+        <!-- 3D Surface Lab (WebGL 2) -->
+        <div class="play-pane active" id="pane-surface3d">
+          <div class="mh-grid-2" style="align-items:center">
+            <div class="mh-3d-stage" style="height:310px">
+              <canvas id="homeSurfaceCanvas" aria-label="Interactive 3D mathematical surface"></canvas>
+              <span class="mh-3d-hint">Drag / touch to orbit 3D surface</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:13px">
+              <div>
+                <div class="mh-stat-lbl" style="margin-bottom:6px">Choose Equation Surface z = f(x, y)</div>
+                <div class="mh-chips" id="surfPresets">
+                  <button type="button" class="mh-chip active" data-surf="ripple">sin(r) / r Ripple</button>
+                  <button type="button" class="mh-chip" data-surf="saddle">x² − y² Saddle</button>
+                  <button type="button" class="mh-chip" data-surf="wave">sin(x)·cos(y)</button>
+                  <button type="button" class="mh-chip" data-surf="bowl">Paraboloid Bowl</button>
+                  <button type="button" class="mh-chip" data-surf="diag">Diagonal Wave</button>
+                </div>
+              </div>
+              <div class="mh-field">
+                <div class="mh-label-row"><label class="mh-label" for="surfAmp">Amplitude</label><span class="mh-value-badge" id="surfAmpLbl">1.0</span></div>
+                <input type="range" id="surfAmp" class="mh-slider" min="0.2" max="1.6" step="0.05" value="1.0">
+              </div>
+              <div class="mh-field">
+                <div class="mh-label-row"><label class="mh-label" for="surfFreq">Frequency</label><span class="mh-value-badge" id="surfFreqLbl">1.8</span></div>
+                <input type="range" id="surfFreq" class="mh-slider" min="0.8" max="3.4" step="0.1" value="1.8">
+              </div>
+              <div class="mh-formula-box" id="surfEq">z = sin(1.8·√(x² + y²)) / (1.8·√(x² + y²))</div>
+              <div class="mh-btn-row">
+                <a href="graphs.html" class="mh-btn mh-btn-primary mh-btn-sm"><i class="fas fa-chart-area"></i> Open Full Grapher</a>
+                <a href="calculus.html" class="mh-btn mh-btn-soft mh-btn-sm"><i class="fas fa-infinity"></i> Calculus Lab</a>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Daily Challenge -->
-        <div class="play-pane active" id="pane-challenge">
+        <div class="play-pane" id="pane-challenge">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
             <span class="section-kicker" style="margin:0" id="dcMeta">Today's Challenge</span>
-            <button type="button" class="btn-subtle" id="dcNextBtn"><i class="fas fa-shuffle" aria-hidden="true"></i> Practice Another</button>
+            <button type="button" class="btn-subtle" id="dcNextBtn"><i class="fas fa-shuffle"></i> Practice Another</button>
           </div>
-          <h3 id="dcQuestion" style="font-size:1.1rem;line-height:1.45;color:var(--text-900)"></h3>
+          <h3 id="dcQuestion" style="font-size:1.15rem;line-height:1.45"></h3>
           <div class="quiz-opts" id="dcOptions"></div>
-          <div id="dcFeedback" style="display:none;margin-top:12px;padding:12px 14px;border-radius:11px;font-size:.88rem;line-height:1.55"></div>
+          <div id="dcFeedback" style="display:none;margin-top:12px;padding:12px 14px;border-radius:11px;font-size:.89rem"></div>
         </div>
 
         <!-- Quick Calculator -->
@@ -1874,81 +1340,80 @@ footer{
               <button type="button" class="qcalc-key eq" data-k="=">=</button>
             </div>
             <div style="text-align:center;margin-top:8px">
-              <button type="button" class="btn-subtle" id="qcCopyBtn"><i class="fas fa-copy" aria-hidden="true"></i> Copy Result</button>
+              <button type="button" class="btn-subtle" id="qcCopyBtn"><i class="fas fa-copy"></i> Copy Result</button>
             </div>
           </div>
         </div>
 
-        <!-- 3-Question Quiz -->
+        <!-- Mini Quiz -->
         <div class="play-pane" id="pane-quiz">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-            <span id="qzProgress" style="font-size:.8rem;font-weight:700;color:var(--blue-dark)">Question 1 of 3</span>
+            <span id="qzProgress" style="font-size:.82rem;font-weight:700;color:var(--accent)">Question 1 of 3</span>
             <span id="qzScoreBadge" class="section-kicker" style="margin:0">Score: 0</span>
           </div>
-          <div id="qzBody">
-            <h3 id="qzQuestion" style="font-size:1.08rem;line-height:1.45"></h3>
-            <div class="quiz-opts" id="qzOptions"></div>
-            <div id="qzFeedback" style="display:none;margin-top:12px;padding:12px 14px;border-radius:11px;font-size:.87rem"></div>
-            <div style="margin-top:12px;display:flex;gap:8px">
-              <button type="button" class="btn-subtle" id="qzNextBtn" style="display:none;background:var(--blue);color:#fff;border-color:var(--blue)">Next Question →</button>
-              <button type="button" class="btn-subtle" id="qzRestartBtn"><i class="fas fa-rotate-left" aria-hidden="true"></i> New Quiz</button>
-            </div>
+          <h3 id="qzQuestion" style="font-size:1.12rem;line-height:1.45"></h3>
+          <div class="quiz-opts" id="qzOptions"></div>
+          <div id="qzFeedback" style="display:none;margin-top:12px;padding:12px 14px;border-radius:11px;font-size:.88rem"></div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button type="button" class="btn-subtle" id="qzNextBtn" style="display:none;background:var(--accent);color:#fff;border-color:var(--accent)">Next Question →</button>
+            <button type="button" class="btn-subtle" id="qzRestartBtn"><i class="fas fa-rotate-left"></i> New Quiz</button>
           </div>
         </div>
 
-        <!-- Fun Facts -->
+        <!-- Discoveries -->
         <div class="play-pane" id="pane-facts">
           <div class="fact-box">
-            <span class="fact-tag" id="factTag">Number Theory</span>
+            <span class="fact-tag" id="factTag">Number Magic</span>
             <p class="fact-text" id="factText"></p>
             <div style="display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap">
               <button type="button" class="btn-subtle" id="factPrevBtn">← Prev</button>
-              <button type="button" class="btn-subtle" id="factRandBtn"><i class="fas fa-shuffle" aria-hidden="true"></i> Random</button>
+              <button type="button" class="btn-subtle" id="factRandBtn"><i class="fas fa-shuffle"></i> Random</button>
               <button type="button" class="btn-subtle" id="factNextBtn">Next →</button>
             </div>
           </div>
         </div>
 
-        <!-- Honest Local Progress Strip -->
+        <!-- Honest Local Progress & Achievements -->
         <div class="progress-strip" aria-label="Your local browser learning progress">
           <div class="prog-tile"><div class="prog-num" id="progExplored">0 / 21</div><div class="prog-lbl">Tools Explored</div></div>
           <div class="prog-tile"><div class="prog-num" id="progSaved">0</div><div class="prog-lbl">Saved Favorites</div></div>
           <div class="prog-tile"><div class="prog-num" id="progChallenges">0</div><div class="prog-lbl">Challenges Solved</div></div>
           <div class="prog-tile"><div class="prog-num" id="progStreak">0 days</div><div class="prog-lbl">Active Streak</div></div>
         </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:8px">
-          <span style="font-size:.73rem;color:var(--text-500)"><i class="fas fa-lock" aria-hidden="true"></i> Stored privately in this browser only — no account required.</span>
+        <div class="badges-row" id="achievementsRow" aria-label="Unlocked learning milestones"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <span style="font-size:.73rem;color:var(--text-500)"><i class="fas fa-lock"></i> Saved privately in this browser — zero fake stats, no login required.</span>
           <button type="button" class="recent-clear" id="resetProgressBtn">Reset local data</button>
         </div>
       </div>
 
-      <!-- Explore by Category -->
+      <!-- Category Explorer -->
       <div class="cat-explore-grid" aria-label="Explore tools by category">
-        <button type="button" class="cat-explore-card cat-mathematics" data-jump-cat="mathematics">
-          <div class="cat-explore-ico"><i class="fas fa-square-root-variable" aria-hidden="true"></i></div>
-          <h3>Mathematics</h3><span>7 interactive tools</span>
+        <button type="button" class="cat-explore-card cat-mathematics" data-jump-cat="mathematics" data-tilt>
+          <div class="cat-explore-ico"><i class="fas fa-square-root-variable"></i></div>
+          <h3>Mathematics</h3><span>7 interactive labs</span>
         </button>
-        <button type="button" class="cat-explore-card cat-calculators" data-jump-cat="calculators">
-          <div class="cat-explore-ico"><i class="fas fa-calculator" aria-hidden="true"></i></div>
+        <button type="button" class="cat-explore-card cat-calculators" data-jump-cat="calculators" data-tilt>
+          <div class="cat-explore-ico"><i class="fas fa-calculator"></i></div>
           <h3>Calculators</h3><span>4 everyday tools</span>
         </button>
-        <button type="button" class="cat-explore-card cat-science" data-jump-cat="science">
-          <div class="cat-explore-ico"><i class="fas fa-flask" aria-hidden="true"></i></div>
-          <h3>Science</h3><span>4 physics &amp; CS tools</span>
+        <button type="button" class="cat-explore-card cat-science" data-jump-cat="science" data-tilt>
+          <div class="cat-explore-ico"><i class="fas fa-flask"></i></div>
+          <h3>Science</h3><span>4 physics &amp; CS labs</span>
         </button>
-        <button type="button" class="cat-explore-card cat-finance" data-jump-cat="finance">
-          <div class="cat-explore-ico"><i class="fas fa-indian-rupee-sign" aria-hidden="true"></i></div>
-          <h3>Finance</h3><span>2 GST &amp; growth tools</span>
+        <button type="button" class="cat-explore-card cat-finance" data-jump-cat="finance" data-tilt>
+          <div class="cat-explore-ico"><i class="fas fa-indian-rupee-sign"></i></div>
+          <h3>Finance</h3><span>2 GST &amp; growth labs</span>
         </button>
-        <button type="button" class="cat-explore-card cat-study" data-jump-cat="study">
-          <div class="cat-explore-ico"><i class="fas fa-book-open" aria-hidden="true"></i></div>
+        <button type="button" class="cat-explore-card cat-study" data-jump-cat="study" data-tilt>
+          <div class="cat-explore-ico"><i class="fas fa-book-open"></i></div>
           <h3>Study Resources</h3><span>4 CBSE exam tools</span>
         </button>
       </div>
     </div>
   </section>
 
-  <!-- ======================== SECTION E: DETAILED GUIDES ======================== -->
+<!-- ======================== SECTION E: DETAILED GUIDES ======================== -->
   <section id="guides" class="section-block" aria-labelledby="guides-heading">
     <div class="container">
       <div class="section-head">
@@ -2940,7 +2405,7 @@ footer{
     </div>
   </section>
 
-  <!-- ======================== SECTION F: EDUCATIONAL CONTENT & FAQ ======================== -->
+<!-- ======================== SECTION F: EDUCATIONAL CONTENT & FAQ ======================== -->
   <section id="learn" class="section-block" aria-labelledby="learn-heading">
     <div class="container">
       <div class="section-head">
@@ -3136,13 +2601,12 @@ footer{
 
 </main>
 
-<!-- ======================== FOOTER ======================== -->
 <footer>
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-brand-head"><img src="favicon.png" alt="MathHub Pro logo" class="brand-mark" width="32" height="32"> MathHub Pro</div>
-        <p>A free mathematics and education platform built in India for students, educators, and professionals across India and beyond.</p>
+        <p>A free, WebGL-powered interactive mathematics and education platform built in India for students, educators, and curious minds everywhere.</p>
       </div>
       <div class="footer-col">
         <h4>Calculators</h4>
@@ -3203,7 +2667,8 @@ footer{
   </div>
 </footer>
 
-<!-- ======================== INTERACTION SCRIPTS ======================== -->
+<script src="assets/mh-webgl.js"></script>
+<script src="assets/mh-interactive.js"></script>
 <script>
 (function(){
   'use strict';
@@ -3212,36 +2677,87 @@ footer{
   var sidebar = document.getElementById('mobileSidebar');
   var overlay = document.getElementById('overlay');
   var menuToggle = document.getElementById('menuToggle');
-
-  function openSidebar(){
-    if(!sidebar || !overlay) return;
-    sidebar.classList.add('open');
-    sidebar.setAttribute('aria-hidden', 'false');
-    overlay.classList.add('show');
-    if(menuToggle) menuToggle.setAttribute('aria-expanded', 'true');
+  window.openSidebar = function(){
+    sidebar.classList.add('open'); sidebar.setAttribute('aria-hidden','false');
+    overlay.classList.add('show'); if(menuToggle) menuToggle.setAttribute('aria-expanded','true');
     document.body.style.overflow = 'hidden';
-  }
-
-  function closeSidebar(){
-    if(!sidebar || !overlay) return;
-    sidebar.classList.remove('open');
-    sidebar.setAttribute('aria-hidden', 'true');
-    overlay.classList.remove('show');
-    if(menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+  };
+  window.closeSidebar = function(){
+    sidebar.classList.remove('open'); sidebar.setAttribute('aria-hidden','true');
+    overlay.classList.remove('show'); if(menuToggle) menuToggle.setAttribute('aria-expanded','false');
     document.body.style.overflow = '';
-  }
-
-  window.openSidebar = openSidebar;
-  window.closeSidebar = closeSidebar;
-
+  };
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && sidebar && sidebar.classList.contains('open')){
-      closeSidebar();
-      if(menuToggle) menuToggle.focus();
-    }
+    if(e.key==='Escape' && sidebar.classList.contains('open')){ window.closeSidebar(); if(menuToggle) menuToggle.focus(); }
   });
 
-  /* --- Live Search & Category Filters --- */
+  /* --- Kinetic Hero Word Cycle --- */
+  var words = ['interactive.','visual.','alive.','playful.','yours.'];
+  var wIdx = 0, kw = document.getElementById('kineticWord');
+  var reduceM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(kw && !reduceM){
+    setInterval(function(){
+      kw.classList.add('swap');
+      setTimeout(function(){
+        wIdx = (wIdx + 1) % words.length;
+        kw.textContent = words[wIdx];
+        kw.classList.remove('swap');
+      }, 260);
+    }, 3400);
+  }
+
+  /* --- WebGL 2 Morphing Hero Universe --- */
+  var heroCtrl = null;
+  if(window.MHWebGL){
+    heroCtrl = window.MHWebGL.createMorphHero(document.getElementById('heroWebGL'), {
+      offsetDesktop: 0.44,
+      onShapeChange: function(idx, name, supported){
+        var st = document.getElementById('morphStatus');
+        if(st) st.textContent = supported ? ('Drag to orbit · 3D ' + name) : 'Interactive Math Lab';
+        document.querySelectorAll('.morph-pill').forEach(function(p){
+          p.classList.toggle('active', Number(p.dataset.shape) === idx);
+        });
+      }
+    });
+  }
+  document.querySelectorAll('.morph-pill').forEach(function(pill){
+    pill.addEventListener('click', function(){ if(heroCtrl) heroCtrl.setShape(Number(pill.dataset.shape)); });
+  });
+
+  /* --- WebGL 2 3D Surface Lab (Playground) --- */
+  var surfCtrl = null;
+  var EQ_TEXT = {
+    ripple: function(a,f){ return 'z = ' + a + ' · sin(' + f + 'r) / (' + f + 'r)'; },
+    saddle: function(a){ return 'z = ' + a + ' · 0.34·(x² − y²)'; },
+    wave:   function(a,f){ return 'z = ' + a + ' · sin(' + f + 'x)·cos(' + f + 'y)'; },
+    bowl:   function(a){ return 'z = ' + a + ' · 0.24·(x² + y²) − 0.55'; },
+    diag:   function(a,f){ return 'z = ' + a + ' · sin(' + f + 'x + ' + (f*0.8).toFixed(1) + 'y)'; }
+  };
+  var curSurf = 'ripple';
+  function initSurf(){
+    if(surfCtrl || !window.MHWebGL) return;
+    surfCtrl = window.MHWebGL.createSurfaceLab(document.getElementById('homeSurfaceCanvas'), { preset:'ripple', amp:1.0, freq:1.8 });
+  }
+  function syncSurf(){
+    var a = parseFloat(document.getElementById('surfAmp').value);
+    var f = parseFloat(document.getElementById('surfFreq').value);
+    document.getElementById('surfAmpLbl').textContent = a.toFixed(2);
+    document.getElementById('surfFreqLbl').textContent = f.toFixed(1);
+    document.getElementById('surfEq').textContent = EQ_TEXT[curSurf](a.toFixed(2), f.toFixed(1));
+    if(surfCtrl) surfCtrl.update({ preset: curSurf, amp: a, freq: f });
+  }
+  initSurf();
+  document.querySelectorAll('[data-surf]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      curSurf = btn.dataset.surf;
+      document.querySelectorAll('[data-surf]').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      syncSurf();
+    });
+  });
+  document.getElementById('surfAmp').addEventListener('input', syncSurf);
+  document.getElementById('surfFreq').addEventListener('input', syncSurf);
+
+  /* --- Search + Category + Saved Filters --- */
   var searchInput = document.getElementById('toolSearch');
   var clearBtn = document.getElementById('clearSearchBtn');
   var resetBtn = document.getElementById('resetFiltersBtn');
@@ -3250,169 +2766,218 @@ footer{
   var resultsCount = document.getElementById('resultsCount');
   var emptyState = document.getElementById('emptyState');
   var emptyStateText = document.getElementById('emptyStateText');
-
   var activeCategory = 'all';
-  var totalTools = toolCards.length;
 
   function applyFilters(){
-    var rawQuery = searchInput ? searchInput.value.trim() : '';
-    var query = rawQuery.toLowerCase();
-    var terms = query ? query.split(/\s+/).filter(Boolean) : [];
-    var visible = 0;
-
-    if(clearBtn){
-      clearBtn.classList.toggle('visible', rawQuery.length > 0);
-    }
-    if(searchInput && searchInput.parentElement){
-      searchInput.parentElement.classList.toggle('has-query', rawQuery.length > 0);
-    }
-
+    var raw = searchInput.value.trim();
+    var terms = raw ? raw.toLowerCase().split(/\s+/).filter(Boolean) : [];
+    var vis = 0;
+    clearBtn.classList.toggle('visible', raw.length > 0);
+    searchInput.parentElement.classList.toggle('has-query', raw.length > 0);
     toolCards.forEach(function(card){
       var cat = card.getAttribute('data-category') || '';
-      var haystack = card.getAttribute('data-search') || '';
-      var catMatch = (activeCategory === 'all') || (activeCategory === 'saved' ? (window.MathHub && MathHub.isFavorite(card.getAttribute('data-tool-id'))) : (cat === activeCategory));
-      var queryMatch = terms.length === 0 || terms.every(function(term){
-        return haystack.indexOf(term) !== -1;
-      });
-      var show = catMatch && queryMatch;
+      var hay = card.getAttribute('data-search') || '';
+      var catOk = activeCategory === 'all' || (activeCategory === 'saved' ? MathHub.isFavorite(card.getAttribute('data-tool-id')) : cat === activeCategory);
+      var qOk = terms.length === 0 || terms.every(function(t){ return hay.indexOf(t) !== -1; });
+      var show = catOk && qOk;
       card.classList.toggle('is-hidden', !show);
-      if(show) visible += 1;
+      if(show) vis++;
     });
-
-    if(resultsCount){
-      if(visible === totalTools && activeCategory === 'all' && !query){
-        resultsCount.textContent = totalTools + ' tools';
-      } else if(visible === 1){
-        resultsCount.textContent = '1 of ' + totalTools + ' tools';
-      } else {
-        resultsCount.textContent = visible + ' of ' + totalTools + ' tools';
-      }
-    }
-
-    if(emptyState){
-      emptyState.classList.toggle('visible', visible === 0);
-      if(visible === 0 && emptyStateText){
-        var activeBtn = document.querySelector('.cat-chip.active span');
-        var catName = activeBtn ? activeBtn.textContent : 'All tools';
-        emptyStateText.textContent = rawQuery
-          ? 'No tools in "' + catName + '" matched "' + rawQuery + '". Try clearing your search or switching categories.'
-          : 'No tools found in "' + catName + '". Switch back to all tools.';
-      }
-    }
+    resultsCount.textContent = activeCategory === 'saved' ? (vis + ' saved') : (vis === 21 && activeCategory === 'all' && !raw ? '21 tools' : (vis + ' of 21 tools'));
+    emptyState.classList.toggle('visible', vis === 0);
+    if(vis === 0) emptyStateText.textContent = activeCategory === 'saved' ? 'No saved favorites yet. Tap the heart icon on any tool card!' : 'Try another search term or switch back to all tools.';
   }
-
-  if(searchInput){
-    searchInput.addEventListener('input', applyFilters);
-    searchInput.addEventListener('keydown', function(e){
-      if(e.key === 'Escape' && searchInput.value){
-        searchInput.value = '';
-        applyFilters();
-      }
-    });
-  }
-
-  if(clearBtn){
-    clearBtn.addEventListener('click', function(){
-      if(searchInput){
-        searchInput.value = '';
-        searchInput.focus();
-      }
-      applyFilters();
-    });
-  }
-
+  searchInput.addEventListener('input', applyFilters);
+  clearBtn.addEventListener('click', function(){ searchInput.value=''; applyFilters(); searchInput.focus(); });
   catButtons.forEach(function(btn){
     btn.addEventListener('click', function(){
-      activeCategory = btn.getAttribute('data-cat') || 'all';
-      catButtons.forEach(function(b){
-        var isActive = (b === btn);
-        b.classList.toggle('active', isActive);
-        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      });
+      activeCategory = btn.dataset.cat;
+      catButtons.forEach(function(b){ var a=b===btn; b.classList.toggle('active',a); b.setAttribute('aria-pressed',a?'true':'false'); });
       applyFilters();
     });
   });
+  resetBtn.addEventListener('click', function(){
+    activeCategory='all'; searchInput.value='';
+    catButtons.forEach(function(b){ var a=b.dataset.cat==='all'; b.classList.toggle('active',a); b.setAttribute('aria-pressed',a?'true':'false'); });
+    applyFilters();
+  });
 
-  if(resetBtn){
-    resetBtn.addEventListener('click', function(){
-      activeCategory = 'all';
-      if(searchInput) searchInput.value = '';
-      catButtons.forEach(function(b){
-        var isAll = (b.getAttribute('data-cat') === 'all');
-        b.classList.toggle('active', isAll);
-        b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
-      });
-      applyFilters();
-      if(searchInput) searchInput.focus();
+  /* --- Favorites, Recent, Local Progress & Achievements --- */
+  function syncLocalUI(){
+    var favs = MathHub.getFavorites();
+    document.getElementById('savedChipCount').textContent = favs.length;
+    document.querySelectorAll('.card-fav-btn').forEach(function(btn){
+      var isFav = favs.indexOf(btn.dataset.favId) !== -1;
+      btn.classList.toggle('is-fav', isFav);
+      btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+      btn.querySelector('i').className = isFav ? 'fas fa-heart' : 'far fa-heart';
     });
+    var recent = MathHub.getRecent();
+    var strip = document.getElementById('recentStrip'), items = document.getElementById('recentItems');
+    if(recent.length){
+      strip.classList.add('visible');
+      items.innerHTML = recent.slice(0,5).map(function(id){
+        var t = MathHub.BY_ID[id]; if(!t) return '';
+        return '<a href="' + t.href + '" class="recent-link"><i class="' + t.icon + '"></i> ' + MathHub.escapeHtml(t.name) + '</a>';
+      }).join('');
+    } else { strip.classList.remove('visible'); items.innerHTML = ''; }
+    var act = MathHub.getActivity();
+    document.getElementById('progExplored').textContent = act.explored.length + ' / 21';
+    document.getElementById('progSaved').textContent = favs.length;
+    document.getElementById('progChallenges').textContent = act.challenges.length;
+    var st = MathHub.getStreakDays();
+    document.getElementById('progStreak').textContent = st + (st === 1 ? ' day' : ' days');
+    document.getElementById('achievementsRow').innerHTML = MathHub.getAchievements().map(function(b){
+      return '<span class="ach-badge ' + (b.unlocked?'unlocked':'') + '" title="' + MathHub.escapeHtml(b.desc) + '"><i class="fas ' + b.icon + '"></i> ' + MathHub.escapeHtml(b.label) + '</span>';
+    }).join('');
   }
-
-  /* --- Detailed Guides Expand / Collapse All --- */
-  var expandAllBtn = document.getElementById('expandAllGuides');
-  var collapseAllBtn = document.getElementById('collapseAllGuides');
-  var guideItems = Array.prototype.slice.call(document.querySelectorAll('#guidesList .guide-item'));
-
-  if(expandAllBtn){
-    expandAllBtn.addEventListener('click', function(){
-      guideItems.forEach(function(d){ d.open = true; });
+  document.querySelectorAll('.card-fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      MathHub.toggleFavorite(btn.dataset.favId);
+      syncLocalUI();
+      if(activeCategory === 'saved') applyFilters();
     });
-  }
-  if(collapseAllBtn){
-    collapseAllBtn.addEventListener('click', function(){
-      guideItems.forEach(function(d){ d.open = false; });
-    });
-  }
-
-  /* --- Accessible FAQ Accordion --- */
-  var faqButtons = Array.prototype.slice.call(document.querySelectorAll('.faq-question'));
-  faqButtons.forEach(function(btn){
+  });
+  document.querySelectorAll('#toolsGrid .tool-card').forEach(function(c){
+    c.addEventListener('click', function(){ MathHub.recordVisit(c.getAttribute('data-tool-id')); });
+  });
+  document.getElementById('clearRecentBtn').addEventListener('click', function(){ MathHub.clearRecent(); syncLocalUI(); });
+  document.getElementById('resetProgressBtn').addEventListener('click', function(){ MathHub.resetAllLocalData(); syncLocalUI(); applyFilters(); });
+  document.getElementById('heroRandomBtn').addEventListener('click', function(){ MathHub.openRandomTool(); });
+  document.getElementById('hero3DBtn').addEventListener('click', function(){
+    document.querySelector('.play-tab[data-play="surface3d"]').click();
+    document.getElementById('playground').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){ if(surfCtrl) surfCtrl.resize(); }, 350);
+  });
+  document.querySelectorAll('[data-jump-cat]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var item = btn.closest('.faq-item');
-      if(!item) return;
-      var willOpen = !item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(function(other){
-        other.classList.remove('open');
-        var ob = other.querySelector('.faq-question');
-        if(ob) ob.setAttribute('aria-expanded', 'false');
-      });
-      if(willOpen){
-        item.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-      }
+      var chip = document.querySelector('.cat-chip[data-cat="' + btn.dataset.jumpCat + '"]');
+      if(chip) chip.click();
+      document.getElementById('tools').scrollIntoView({behavior:'smooth'});
     });
   });
 
-  /* --- Lightweight Reveal Animations (fails gracefully) --- */
-  try {
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-    if(!reduceMotion && 'IntersectionObserver' in window){
-      document.documentElement.classList.add('reveal-ready');
-      var observer = new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          if(entry.isIntersecting){
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
-      revealEls.forEach(function(el){ observer.observe(el); });
-      var revealVisible = function(){
-        var h = window.innerHeight || 900;
-        revealEls.forEach(function(el){
-          if(!el.classList.contains('active') && el.getBoundingClientRect().top < h + 80){
-            el.classList.add('active');
-            observer.unobserve(el);
-          }
-        });
-      };
-      window.addEventListener('hashchange', function(){ setTimeout(revealVisible, 50); });
-      window.addEventListener('scroll', revealVisible, { passive: true });
-      revealVisible();
-    }
-  } catch (_err) {
-    document.documentElement.classList.remove('reveal-ready');
+  /* --- Playground Tabs --- */
+  document.querySelectorAll('.play-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var target = tab.dataset.play;
+      document.querySelectorAll('.play-tab').forEach(function(t){ t.classList.toggle('active', t === tab); });
+      document.querySelectorAll('.play-pane').forEach(function(p){ p.classList.toggle('active', p.id === 'pane-' + target); });
+      if(target === 'surface3d' && surfCtrl) setTimeout(function(){ surfCtrl.resize(); }, 30);
+    });
+  });
+
+  /* --- Daily Challenge & Quiz --- */
+  var QS = [
+    {id:'q1',topic:'Algebra',q:'If 2x + 5 = 19, what is x?',opts:['5','7','12','6'],ans:1,exp:'2x = 14 → x = 7.'},
+    {id:'q2',topic:'Finance',q:'₹1,000 item with 18% GST totals:',opts:['₹1,090','₹1,180','₹1,200','₹1,018'],ans:1,exp:'18% of ₹1,000 = ₹180 → ₹1,180.'},
+    {id:'q3',topic:'Trig',q:'What is sin(30°) + cos(60°)?',opts:['0','0.5','1','√3'],ans:2,exp:'0.5 + 0.5 = 1.'},
+    {id:'q4',topic:'Calculus',q:'Derivative of f(x) = 3x² − 4x + 7?',opts:['6x − 4','3x − 4','6x + 7','x³ − 2x²'],ans:0,exp:'Power rule: 6x − 4.'},
+    {id:'q5',topic:'Binary',q:'Decimal value of binary 10110?',opts:['18','20','22','26'],ans:2,exp:'16 + 4 + 2 = 22.'},
+    {id:'q6',topic:'Probability',q:'P(even) on a fair 6-sided die?',opts:['1/6','1/3','1/2','2/3'],ans:2,exp:'(2, 4, 6) → 3/6 = 1/2.'},
+    {id:'q7',topic:'Physics',q:'12V across 6Ω gives what current?',opts:['0.5 A','2 A','6 A','72 A'],ans:1,exp:'I = V/R = 12/6 = 2 A.'},
+    {id:'q8',topic:'Quadratic',q:'Discriminant Δ of x² − 4x + 4 = 0?',opts:['−8','0','4','16'],ans:1,exp:'(−4)² − 4(1)(4) = 0.'},
+    {id:'q9',topic:'Speed',q:'180 km in 3 hours equals:',opts:['45 km/h','50 km/h','60 km/h','90 km/h'],ans:2,exp:'180 ÷ 3 = 60 km/h.'},
+    {id:'q10',topic:'Percent',q:'420 out of 500 marks is:',opts:['80%','82%','84%','86%'],ans:2,exp:'(420/500)×100 = 84%.'}
+  ];
+  var dNow = new Date(), dayOfYear = Math.floor((dNow - new Date(dNow.getFullYear(),0,0))/86400000);
+  var dcIdx = dayOfYear % QS.length;
+  function renderDC(idx, practice){
+    var it = QS[idx % QS.length];
+    document.getElementById('dcMeta').textContent = (practice?'Practice · ':'Today · ') + it.topic;
+    document.getElementById('dcQuestion').textContent = it.q;
+    var el = document.getElementById('dcOptions'), fb = document.getElementById('dcFeedback');
+    fb.style.display='none';
+    el.innerHTML = it.opts.map(function(o,i){ return '<button type="button" class="quiz-opt" data-i="'+i+'">'+MathHub.escapeHtml(o)+'</button>'; }).join('');
+    el.querySelectorAll('.quiz-opt').forEach(function(b){
+      b.addEventListener('click', function(){
+        var p = Number(b.dataset.i), ok = p === it.ans;
+        el.querySelectorAll('.quiz-opt').forEach(function(x,j){ x.disabled=true; if(j===it.ans) x.classList.add('correct'); else if(j===p) x.classList.add('wrong'); });
+        fb.style.display='block'; fb.style.background = ok?'var(--green-soft)':'var(--red-soft)';
+        fb.style.color = ok?'#065f46':'#9f1239';
+        fb.textContent = (ok?'Correct! ':'Not quite — ') + it.exp;
+        if(ok){ MathHub.recordActivity('challenge:'+it.id); syncLocalUI(); }
+      });
+    });
   }
+  renderDC(dcIdx, false);
+  document.getElementById('dcNextBtn').addEventListener('click', function(){ dcIdx=(dcIdx+1)%QS.length; renderDC(dcIdx,true); });
+
+  /* --- Quick Calc --- */
+  var qcExpr = '', qcExprEl = document.getElementById('qcExpr'), qcValEl = document.getElementById('qcVal');
+  function safeEval(ex){
+    var c = ex.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/%/g,'/100');
+    if(/[^0-9+\-*/().\s]/.test(c)) throw new Error('Invalid');
+    return Function('"use strict";return ('+c+')')();
+  }
+  document.getElementById('qcKeys').addEventListener('click', function(e){
+    var btn = e.target.closest('.qcalc-key'); if(!btn) return;
+    var k = btn.dataset.k;
+    if(k==='C'){ qcExpr=''; qcExprEl.textContent='\u00a0'; qcValEl.textContent='0'; return; }
+    if(k==='BS'){ qcExpr=qcExpr.slice(0,-1); qcValEl.textContent=qcExpr||'0'; return; }
+    if(k==='SQ'){ try{ var v=qcExpr?safeEval(qcExpr):parseFloat(qcValEl.textContent)||0; qcExprEl.textContent='('+v+')²'; qcExpr=String(Number((v*v).toFixed(8))); qcValEl.textContent=qcExpr; }catch(_e){qcValEl.textContent='Error';} return; }
+    if(k==='SQRT'){ try{ var v2=qcExpr?safeEval(qcExpr):parseFloat(qcValEl.textContent)||0; qcExprEl.textContent='√('+v2+')'; qcExpr=v2<0?'':String(Number(Math.sqrt(v2).toFixed(8))); qcValEl.textContent=qcExpr||'Error'; }catch(_e){qcValEl.textContent='Error';} return; }
+    if(k==='='){ try{ if(!qcExpr) return; qcExprEl.textContent=qcExpr+' ='; var r=safeEval(qcExpr); if(!Number.isFinite(r)) throw new Error(); qcExpr=String(Number(r.toFixed(8))); qcValEl.textContent=qcExpr; }catch(_e){ qcValEl.textContent='Error'; qcExpr=''; } return; }
+    qcExpr+=k; qcValEl.textContent=qcExpr;
+  });
+  document.getElementById('qcCopyBtn').addEventListener('click', function(){ MathHub.copyText(qcValEl.textContent, 'Result copied!'); });
+
+  /* --- 3-Question Quiz --- */
+  var qzSet=[], qzPos=0, qzScore=0;
+  function startQuiz(){ qzSet=QS.slice().sort(function(){return Math.random()-0.5;}).slice(0,3); qzPos=0; qzScore=0; renderQZ(); }
+  function renderQZ(){
+    var fb=document.getElementById('qzFeedback'), nb=document.getElementById('qzNextBtn'), op=document.getElementById('qzOptions');
+    document.getElementById('qzScoreBadge').textContent='Score: '+qzScore; fb.style.display='none'; nb.style.display='none';
+    if(qzPos>=qzSet.length){ document.getElementById('qzProgress').textContent='Complete!'; document.getElementById('qzQuestion').textContent='You scored '+qzScore+' / '+qzSet.length+'!'; op.innerHTML=''; return; }
+    var it=qzSet[qzPos];
+    document.getElementById('qzProgress').textContent='Question '+(qzPos+1)+' of '+qzSet.length+' · '+it.topic;
+    document.getElementById('qzQuestion').textContent=it.q;
+    op.innerHTML=it.opts.map(function(o,i){return '<button type="button" class="quiz-opt" data-qi="'+i+'">'+MathHub.escapeHtml(o)+'</button>';}).join('');
+    op.querySelectorAll('.quiz-opt').forEach(function(b){
+      b.addEventListener('click', function(){
+        var p=Number(b.dataset.qi), ok=p===it.ans; if(ok) qzScore++;
+        op.querySelectorAll('.quiz-opt').forEach(function(x,j){ x.disabled=true; if(j===it.ans) x.classList.add('correct'); else if(j===p) x.classList.add('wrong'); });
+        document.getElementById('qzScoreBadge').textContent='Score: '+qzScore;
+        fb.style.display='block'; fb.style.background=ok?'var(--green-soft)':'var(--red-soft)'; fb.textContent=(ok?'Correct! ':'Oops — ')+it.exp; nb.style.display='inline-flex';
+      });
+    });
+  }
+  document.getElementById('qzNextBtn').addEventListener('click', function(){ qzPos++; renderQZ(); });
+  document.getElementById('qzRestartBtn').addEventListener('click', startQuiz);
+  startQuiz();
+
+  /* --- Facts --- */
+  var FACTS = [
+    {tag:'Number Magic',text:"6174 is Kaprekar's constant: sort digits of almost any 4-digit number high−low and repeat — you always hit 6174 within 7 steps!"},
+    {tag:'Indian Mathematics',text:'1729 is the Ramanujan–Hardy number: the smallest number expressible as the sum of two positive cubes in two ways (1³+12³ and 9³+10³).'},
+    {tag:'Algebra & Beauty',text:"Euler's identity e^(iπ) + 1 = 0 unites five fundamental constants: 0, 1, e, i, and π."},
+    {tag:'Probability',text:'In a group of just 23 people, there is over a 50% chance two share the same birthday (the Birthday Paradox).'},
+    {tag:'Nature',text:'Sunflower seed spirals often follow Fibonacci numbers (13, 21, 34, 55...), approximating the golden ratio φ ≈ 1.618.'},
+    {tag:'Finance',text:'The Rule of 72 estimates doubling time: divide 72 by the annual compound interest rate.'}
+  ];
+  var fi = dayOfYear % FACTS.length;
+  function showFact(){ document.getElementById('factTag').textContent=FACTS[fi].tag; document.getElementById('factText').textContent=FACTS[fi].text; }
+  document.getElementById('factPrevBtn').addEventListener('click', function(){ fi=(fi-1+FACTS.length)%FACTS.length; showFact(); });
+  document.getElementById('factNextBtn').addEventListener('click', function(){ fi=(fi+1)%FACTS.length; showFact(); });
+  document.getElementById('factRandBtn').addEventListener('click', function(){ fi=Math.floor(Math.random()*FACTS.length); showFact(); });
+  showFact();
+
+  /* --- Guides Expand / Collapse & FAQ --- */
+  var guides = Array.prototype.slice.call(document.querySelectorAll('#guidesList .guide-item'));
+  var exB = document.getElementById('expandAllGuides'), coB = document.getElementById('collapseAllGuides');
+  if(exB) exB.addEventListener('click', function(){ guides.forEach(function(d){ d.open=true; }); });
+  if(coB) coB.addEventListener('click', function(){ guides.forEach(function(d){ d.open=false; }); });
+  document.querySelectorAll('.faq-question').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item'), will = !item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(o){ o.classList.remove('open'); var ob=o.querySelector('.faq-question'); if(ob) ob.setAttribute('aria-expanded','false'); });
+      if(will){ item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+    });
+  });
+
+  syncLocalUI();
+  if(window.MathHub) MathHub.initTiltCards();
 })();
 </script>
 
@@ -3473,390 +3038,6 @@ window.logout = () => {
     window.location.reload();
   }).catch((e) => console.error("Logout Error:", e));
 };
-</script>
-
-<script>(function(){var y=new Date().getFullYear();document.querySelectorAll(".current-year").forEach(function(el){el.textContent=y;});})();</script>
-
-<script src="assets/mh-interactive.js"></script>
-<script>
-(function(){
-  'use strict';
-
-  /* --- 1. Lightweight Animated Hero Particle Constellation --- */
-  try {
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var canvas = document.getElementById('heroCanvas');
-    if (canvas && !reduceMotion && canvas.getContext) {
-      var ctx = canvas.getContext('2d');
-      var w = 0, h = 0, active = true, raf = null;
-      var nodes = Array.from({length: 18}, function() {
-        return {
-          x: Math.random(), y: Math.random(),
-          vx: (Math.random() - 0.5) * 0.0005,
-          vy: (Math.random() - 0.5) * 0.0005,
-          r: 1.6 + Math.random() * 1.8
-        };
-      });
-      function sizeHero() {
-        var rect = canvas.parentElement.getBoundingClientRect();
-        w = canvas.width = Math.max(300, Math.round(rect.width));
-        h = canvas.height = Math.max(150, Math.round(rect.height));
-      }
-      function tick() {
-        if (!active) return;
-        ctx.clearRect(0, 0, w, h);
-        for (var i = 0; i < nodes.length; i++) {
-          var n = nodes[i];
-          n.x += n.vx; n.y += n.vy;
-          if (n.x < 0 || n.x > 1) n.vx *= -1;
-          if (n.y < 0 || n.y > 1) n.vy *= -1;
-          ctx.fillStyle = 'rgba(255,255,255,0.5)';
-          ctx.beginPath(); ctx.arc(n.x * w, n.y * h, n.r, 0, Math.PI * 2); ctx.fill();
-          for (var j = i + 1; j < nodes.length; j++) {
-            var m = nodes[j];
-            var dx = (n.x - m.x) * w, dy = (n.y - m.y) * h;
-            var d = Math.sqrt(dx * dx + dy * dy);
-            if (d < 130) {
-              ctx.strokeStyle = 'rgba(255,255,255,' + ((1 - d / 130) * 0.18).toFixed(3) + ')';
-              ctx.lineWidth = 1;
-              ctx.beginPath(); ctx.moveTo(n.x * w, n.y * h); ctx.lineTo(m.x * w, m.y * h); ctx.stroke();
-            }
-          }
-        }
-        raf = requestAnimationFrame(tick);
-      }
-      sizeHero(); tick();
-      window.addEventListener('resize', sizeHero, { passive: true });
-      document.addEventListener('visibilitychange', function() {
-        active = !document.hidden;
-        if (active) tick(); else if (raf) cancelAnimationFrame(raf);
-      });
-    }
-  } catch (_e) {}
-
-  /* --- 2. Wire Favorites, Saved Filter, Recently Used & Progress --- */
-  function syncFavAndRecentUI() {
-    var favs = MathHub.getFavorites();
-    var savedCountEl = document.getElementById('savedChipCount');
-    if (savedCountEl) savedCountEl.textContent = favs.length;
-
-    document.querySelectorAll('.card-fav-btn').forEach(function(btn) {
-      var id = btn.getAttribute('data-fav-id');
-      var isFav = favs.indexOf(id) !== -1;
-      btn.classList.toggle('is-fav', isFav);
-      btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
-      var ico = btn.querySelector('i');
-      if (ico) ico.className = isFav ? 'fas fa-heart' : 'far fa-heart';
-    });
-
-    // Recently used strip
-    var recent = MathHub.getRecent();
-    var strip = document.getElementById('recentStrip');
-    var items = document.getElementById('recentItems');
-    if (strip && items) {
-      if (recent.length > 0) {
-        strip.classList.add('visible');
-        items.innerHTML = recent.slice(0, 5).map(function(id) {
-          var t = MathHub.BY_ID[id];
-          if (!t) return '';
-          return '<a href="' + t.href + '" class="recent-link"><i class="' + t.icon + '" aria-hidden="true"></i> ' + MathHub.escapeHtml(t.name) + '</a>';
-        }).join('');
-      } else {
-        strip.classList.remove('visible');
-        items.innerHTML = '';
-      }
-    }
-
-    // Progress strip
-    var act = MathHub.getActivity();
-    var pe = document.getElementById('progExplored');
-    var ps = document.getElementById('progSaved');
-    var pc = document.getElementById('progChallenges');
-    var pst = document.getElementById('progStreak');
-    if (pe) pe.textContent = act.explored.length + ' / 21';
-    if (ps) ps.textContent = favs.length;
-    if (pc) pc.textContent = act.challenges.length;
-    var streak = MathHub.getStreakDays();
-    if (pst) pst.textContent = streak + (streak === 1 ? ' day' : ' days');
-  }
-
-  document.querySelectorAll('.card-fav-btn').forEach(function(btn) {
-    btn.addEventListener('click', function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      MathHub.toggleFavorite(btn.getAttribute('data-fav-id'));
-      syncFavAndRecentUI();
-      // If currently filtering Saved, re-apply filter
-      var activeSaved = document.querySelector('.cat-chip.active[data-cat="saved"]');
-      if (activeSaved) activeSaved.click();
-    });
-  });
-
-  // Saved chip special filter support
-  var savedChip = document.querySelector('.cat-chip[data-cat="saved"]');
-  if (savedChip) {
-    savedChip.addEventListener('click', function() {
-      var favs = MathHub.getFavorites();
-      var cards = document.querySelectorAll('#toolsGrid .tool-card');
-      var vis = 0;
-      cards.forEach(function(card) {
-        var show = favs.indexOf(card.getAttribute('data-tool-id')) !== -1;
-        card.classList.toggle('is-hidden', !show);
-        if (show) vis++;
-      });
-      var rc = document.getElementById('resultsCount');
-      if (rc) rc.textContent = vis + ' saved';
-      var es = document.getElementById('emptyState');
-      var et = document.getElementById('emptyStateText');
-      if (es) {
-        es.classList.toggle('visible', vis === 0);
-        if (vis === 0 && et) et.textContent = 'No saved favorites yet. Tap the heart icon on any tool card to bookmark it!';
-      }
-    });
-  }
-
-  var clearRecentBtn = document.getElementById('clearRecentBtn');
-  if (clearRecentBtn) clearRecentBtn.addEventListener('click', function() {
-    MathHub.clearRecent(); syncFavAndRecentUI();
-  });
-
-  var resetProgBtn = document.getElementById('resetProgressBtn');
-  if (resetProgBtn) resetProgBtn.addEventListener('click', function() {
-    MathHub.resetAllLocalData(); syncFavAndRecentUI();
-  });
-
-  var heroRandBtn = document.getElementById('heroRandomBtn');
-  if (heroRandBtn) heroRandBtn.addEventListener('click', function() { MathHub.openRandomTool(); });
-
-  var heroQCBtn = document.getElementById('heroQuickCalcBtn');
-  if (heroQCBtn) heroQCBtn.addEventListener('click', function() {
-    var tab = document.querySelector('.play-tab[data-play="calc"]');
-    if (tab) tab.click();
-    var pg = document.getElementById('playground');
-    if (pg) pg.scrollIntoView({ behavior: 'smooth' });
-  });
-
-  // Record clicks from tool cards into Recent
-  document.querySelectorAll('#toolsGrid .tool-card').forEach(function(card) {
-    card.addEventListener('click', function() {
-      var id = card.getAttribute('data-tool-id');
-      if (id) MathHub.recordVisit(id);
-    });
-  });
-
-  // Category explorer cards jump to filtered directory
-  document.querySelectorAll('[data-jump-cat]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var cat = btn.getAttribute('data-jump-cat');
-      var chip = document.querySelector('.cat-chip[data-cat="' + cat + '"]');
-      if (chip) chip.click();
-      var sec = document.getElementById('tools');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
-    });
-  });
-
-  /* --- 3. Playground Tabs --- */
-  var playTabs = document.querySelectorAll('.play-tab');
-  playTabs.forEach(function(tab) {
-    tab.addEventListener('click', function() {
-      var target = tab.getAttribute('data-play');
-      playTabs.forEach(function(t) { t.classList.toggle('active', t === tab); });
-      document.querySelectorAll('.play-pane').forEach(function(p) {
-        p.classList.toggle('active', p.id === 'pane-' + target);
-      });
-    });
-  });
-
-  /* --- 4. Question Bank (Daily Challenge + 3-Question Quiz) --- */
-  var QUESTIONS = [
-    { id:'q1', topic:'Algebra', q:'If 2x + 5 = 19, what is the value of x?', opts:['5','7','12','6'], ans:1, exp:'Subtract 5 from both sides: 2x = 14. Divide by 2: x = 7.' },
-    { id:'q2', topic:'GST & Finance', q:'An item costs ₹1,000 before 18% GST. What is the final price?', opts:['₹1,090','₹1,180','₹1,200','₹1,018'], ans:1, exp:'18% of ₹1,000 = ₹180 (₹90 CGST + ₹90 SGST). Total = ₹1,180.' },
-    { id:'q3', topic:'Trigonometry', q:'What is the exact value of sin(30°) + cos(60°)?', opts:['0','0.5','1','√3'], ans:2, exp:'sin(30°) = 1/2 and cos(60°) = 1/2, so 1/2 + 1/2 = 1.' },
-    { id:'q4', topic:'Calculus', q:'What is the derivative of f(x) = 3x² − 4x + 7?', opts:['6x − 4','3x − 4','6x + 7','x³ − 2x²'], ans:0, exp:'By the power rule: d/dx(3x²) = 6x, d/dx(−4x) = −4, d/dx(7) = 0.' },
-    { id:'q5', topic:'Binary / CS', q:'What is the decimal value of the binary number 10110?', opts:['18','20','22','26'], ans:2, exp:'16 + 0 + 4 + 2 + 0 = 22.' },
-    { id:'q6', topic:'Probability', q:'A fair 6-sided die is rolled. What is the probability of rolling an even number?', opts:['1/6','1/3','1/2','2/3'], ans:2, exp:'Even faces are {2, 4, 6} = 3 favourable out of 6 total → 3/6 = 1/2.' },
-    { id:'q7', topic:'Physics', q:"By Ohm's Law, what current flows through a 6Ω resistor connected to 12V?", opts:['0.5 A','2 A','6 A','72 A'], ans:1, exp:'I = V / R = 12 / 6 = 2 A.' },
-    { id:'q8', topic:'Quadratic', q:'For x² − 4x + 4 = 0, what is the discriminant Δ = b² − 4ac?', opts:['−8','0','4','16'], ans:1, exp:'Δ = (−4)² − 4(1)(4) = 16 − 16 = 0 → one repeated root x = 2.' },
-    { id:'q9', topic:'Speed', q:'A car travels 180 km in 3 hours. What is its average speed?', opts:['45 km/h','50 km/h','60 km/h','90 km/h'], ans:2, exp:'Speed = Distance / Time = 180 / 3 = 60 km/h.' },
-    { id:'q10', topic:'Percentages', q:'A student scores 420 out of 500 marks. What is the percentage?', opts:['80%','82%','84%','86%'], ans:2, exp:'(420 / 500) × 100 = 84%.' }
-  ];
-
-  // Deterministic daily index
-  var dNow = new Date();
-  var dayOfYear = Math.floor((dNow - new Date(dNow.getFullYear(), 0, 0)) / 86400000);
-  var dcIdx = dayOfYear % QUESTIONS.length;
-
-  function renderDC(idx, isPractice) {
-    var item = QUESTIONS[idx % QUESTIONS.length];
-    document.getElementById('dcMeta').textContent = (isPractice ? 'Practice Challenge · ' : "Today's Challenge · ") + item.topic;
-    document.getElementById('dcQuestion').textContent = item.q;
-    var optsEl = document.getElementById('dcOptions');
-    var fb = document.getElementById('dcFeedback');
-    fb.style.display = 'none';
-    optsEl.innerHTML = item.opts.map(function(o, i) {
-      return '<button type="button" class="quiz-opt" data-i="' + i + '">' + MathHub.escapeHtml(o) + '</button>';
-    }).join('');
-    optsEl.querySelectorAll('.quiz-opt').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var pick = Number(btn.getAttribute('data-i'));
-        optsEl.querySelectorAll('.quiz-opt').forEach(function(b, j) {
-          b.disabled = true;
-          if (j === item.ans) b.classList.add('correct');
-          else if (j === pick) b.classList.add('wrong');
-        });
-        var ok = pick === item.ans;
-        fb.style.display = 'block';
-        fb.style.background = ok ? '#ecfdf5' : '#fef2f2';
-        fb.style.border = ok ? '1px solid #a7f3d0' : '1px solid #fecaca';
-        fb.style.color = ok ? '#065f46' : '#991b1b';
-        fb.innerHTML = '<strong>' + (ok ? 'Correct! ' : 'Not quite. ') + '</strong>' + MathHub.escapeHtml(item.exp);
-        if (ok) { MathHub.recordActivity('challenge:' + item.id); syncFavAndRecentUI(); }
-      });
-    });
-  }
-  renderDC(dcIdx, false);
-  document.getElementById('dcNextBtn').addEventListener('click', function() {
-    dcIdx = (dcIdx + 1) % QUESTIONS.length;
-    renderDC(dcIdx, true);
-  });
-
-  /* --- 5. Quick Calculator (safe evaluation, no eval) --- */
-  var qcExpr = '';
-  var qcExprEl = document.getElementById('qcExpr');
-  var qcValEl = document.getElementById('qcVal');
-
-  function safeEvalCalc(expr) {
-    var clean = expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/%/g,'/100');
-    if (/[^0-9+\-*/().\s]/.test(clean)) throw new Error('Invalid');
-    return Function('"use strict"; return (' + clean + ')')();
-  }
-
-  function pressKey(k) {
-    if (k === 'C') { qcExpr = ''; qcExprEl.textContent = ' '; qcValEl.textContent = '0'; return; }
-    if (k === 'BS') { qcExpr = qcExpr.slice(0, -1); qcValEl.textContent = qcExpr || '0'; return; }
-    if (k === 'SQ') {
-      try {
-        var v = qcExpr ? safeEvalCalc(qcExpr) : parseFloat(qcValEl.textContent) || 0;
-        qcExprEl.textContent = '(' + v + ')²';
-        qcExpr = String(Number((v * v).toFixed(8)));
-        qcValEl.textContent = qcExpr;
-      } catch (_e) { qcValEl.textContent = 'Error'; }
-      return;
-    }
-    if (k === 'SQRT') {
-      try {
-        var v2 = qcExpr ? safeEvalCalc(qcExpr) : parseFloat(qcValEl.textContent) || 0;
-        qcExprEl.textContent = '√(' + v2 + ')';
-        qcExpr = v2 < 0 ? 'NaN' : String(Number(Math.sqrt(v2).toFixed(8)));
-        qcValEl.textContent = qcExpr === 'NaN' ? 'Error' : qcExpr;
-        if (qcExpr === 'NaN') qcExpr = '';
-      } catch (_e) { qcValEl.textContent = 'Error'; }
-      return;
-    }
-    if (k === '=') {
-      if (!qcExpr) return;
-      try {
-        qcExprEl.textContent = qcExpr + ' =';
-        var res = safeEvalCalc(qcExpr);
-        if (!Number.isFinite(res)) throw new Error('Math error');
-        qcExpr = String(Number(res.toFixed(8)));
-        qcValEl.textContent = qcExpr;
-      } catch (_e) {
-        qcValEl.textContent = 'Error';
-        qcExpr = '';
-      }
-      return;
-    }
-    qcExpr += k;
-    qcValEl.textContent = qcExpr;
-  }
-
-  document.getElementById('qcKeys').addEventListener('click', function(e) {
-    var btn = e.target.closest('.qcalc-key');
-    if (btn) pressKey(btn.getAttribute('data-k'));
-  });
-  document.getElementById('qcCopyBtn').addEventListener('click', function() {
-    MathHub.copyText(qcValEl.textContent, 'Result copied!');
-  });
-
-  /* --- 6. 3-Question Mini Quiz --- */
-  var qzSet = [], qzPos = 0, qzScore = 0;
-  function startQuiz() {
-    qzSet = QUESTIONS.slice().sort(function() { return Math.random() - 0.5; }).slice(0, 3);
-    qzPos = 0; qzScore = 0;
-    renderQuizQ();
-  }
-  function renderQuizQ() {
-    var prog = document.getElementById('qzProgress');
-    var sc = document.getElementById('qzScoreBadge');
-    var nextBtn = document.getElementById('qzNextBtn');
-    var fb = document.getElementById('qzFeedback');
-    var opts = document.getElementById('qzOptions');
-    sc.textContent = 'Score: ' + qzScore;
-    fb.style.display = 'none';
-    nextBtn.style.display = 'none';
-    if (qzPos >= qzSet.length) {
-      prog.textContent = 'Quiz Complete!';
-      document.getElementById('qzQuestion').textContent = 'You scored ' + qzScore + ' out of ' + qzSet.length + '!';
-      opts.innerHTML = '';
-      fb.style.display = 'block';
-      fb.style.background = '#eff6ff'; fb.style.border = '1px solid #bfdbfe'; fb.style.color = '#1e3a8a';
-      fb.textContent = qzScore === 3 ? 'Perfect score! Try a fresh quiz or jump into one of the tools above.' : 'Nice effort! Tap "New Quiz" to practice another random set.';
-      return;
-    }
-    var item = qzSet[qzPos];
-    prog.textContent = 'Question ' + (qzPos + 1) + ' of ' + qzSet.length + ' · ' + item.topic;
-    document.getElementById('qzQuestion').textContent = item.q;
-    opts.innerHTML = item.opts.map(function(o, i) {
-      return '<button type="button" class="quiz-opt" data-qi="' + i + '">' + MathHub.escapeHtml(o) + '</button>';
-    }).join('');
-    opts.querySelectorAll('.quiz-opt').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var pick = Number(btn.getAttribute('data-qi'));
-        opts.querySelectorAll('.quiz-opt').forEach(function(b, j) {
-          b.disabled = true;
-          if (j === item.ans) b.classList.add('correct');
-          else if (j === pick) b.classList.add('wrong');
-        });
-        var ok = pick === item.ans;
-        if (ok) qzScore++;
-        sc.textContent = 'Score: ' + qzScore;
-        fb.style.display = 'block';
-        fb.style.background = ok ? '#ecfdf5' : '#fef2f2';
-        fb.style.border = ok ? '1px solid #a7f3d0' : '1px solid #fecaca';
-        fb.style.color = ok ? '#065f46' : '#991b1b';
-        fb.textContent = (ok ? 'Correct! ' : 'Oops — ') + item.exp;
-        nextBtn.style.display = 'inline-flex';
-      });
-    });
-  }
-  document.getElementById('qzNextBtn').addEventListener('click', function() { qzPos++; renderQuizQ(); });
-  document.getElementById('qzRestartBtn').addEventListener('click', startQuiz);
-  startQuiz();
-
-  /* --- 7. Rotating Math Fun Facts --- */
-  var FACTS = [
-    { tag:'Number Magic', text:"6174 is Kaprekar's constant: take almost any 4-digit number, arrange digits descending minus ascending, and repeat — you always reach 6174 in at most 7 steps!" },
-    { tag:'Indian Mathematics', text:'1729 is the Ramanujan–Hardy number: the smallest positive integer expressible as the sum of two positive cubes in two different ways (1³ + 12³ and 9³ + 10³).' },
-    { tag:'Geometry', text:'Zero is the only number that cannot be represented in Roman numerals — India formalized zero as a true number with arithmetic rules.' },
-    { tag:'Prime Numbers', text:'There are infinitely many prime numbers, proved over 2,300 years ago by Euclid, and every integer greater than 1 factors uniquely into primes.' },
-    { tag:'Calculus & Art', text:"Euler's identity e^(iπ) + 1 = 0 elegantly unites five of mathematics' most fundamental constants: 0, 1, e, i, and π." },
-    { tag:'Nature', text:'Many sunflowers, pinecones, and nautilus shells follow Fibonacci spiral counts (1, 1, 2, 3, 5, 8, 13, 21...), approximating the golden ratio φ ≈ 1.618.' },
-    { tag:'Probability', text:'In a group of just 23 people, there is over a 50% chance that two of them share the exact same birthday — known as the Birthday Paradox.' },
-    { tag:'Mental Shortcut', text:'The Rule of 72 estimates doubling time: divide 72 by your annual compound interest rate. At 9%, money doubles in about 8 years!' }
-  ];
-  var factIdx = dayOfYear % FACTS.length;
-  function showFact() {
-    document.getElementById('factTag').textContent = FACTS[factIdx].tag;
-    document.getElementById('factText').textContent = FACTS[factIdx].text;
-  }
-  document.getElementById('factPrevBtn').addEventListener('click', function() { factIdx = (factIdx - 1 + FACTS.length) % FACTS.length; showFact(); });
-  document.getElementById('factNextBtn').addEventListener('click', function() { factIdx = (factIdx + 1) % FACTS.length; showFact(); });
-  document.getElementById('factRandBtn').addEventListener('click', function() { factIdx = Math.floor(Math.random() * FACTS.length); showFact(); });
-  showFact();
-
-  syncFavAndRecentUI();
-})();
 </script>
 
 </body>

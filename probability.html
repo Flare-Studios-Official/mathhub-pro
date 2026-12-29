@@ -43,9 +43,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/mh-interactive.css">
+<script>try{if(localStorage.getItem("mh_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(_e){}</script>
 
 <style>
 
@@ -173,6 +174,21 @@
       </div>
     </div>
 
+    <div class="mh-divider"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <div>
+        <h2 style="font-size:1.05rem;font-weight:700">Live Die Distribution Histogram (Actual Trials)</h2>
+        <p style="font-size:.82rem;color:var(--text-500)">Roll 50 or 100 times and watch empirical frequencies approach the theoretical 16.7% line.</p>
+      </div>
+      <div class="mh-btn-row">
+        <button type="button" class="mh-btn mh-btn-primary mh-btn-sm" id="histRoll50">Roll 50×</button>
+        <button type="button" class="mh-btn mh-btn-ghost mh-btn-sm" id="histReset">Clear</button>
+      </div>
+    </div>
+    <div class="mh-visual-box" style="padding:10px">
+      <svg id="histSvg" viewBox="0 0 380 160" width="380" height="160" aria-label="Actual dice roll distribution histogram"></svg>
+      <div id="histMeta" style="font-size:.78rem;color:var(--text-500);margin-top:4px">Total rolls in histogram: 0 (no fabricated data!)</div>
+    </div>
   </section>
 
   <div class="ad-unit">
@@ -265,6 +281,7 @@
   </div>
 </footer>
 
+<script src="assets/mh-webgl.js"></script>
 <script src="assets/mh-interactive.js"></script>
 <script>
 MathHub.initToolPage('probability');
@@ -333,6 +350,36 @@ MathHub.initToolPage('probability');
   calcProb();
 })();
 
+</script>
+<script>
+(function(){
+  const counts = [0,0,0,0,0,0];
+  const svg = document.getElementById('histSvg');
+  function draw(){
+    const tot = counts.reduce((a,b)=>a+b,0);
+    const maxPct = Math.max(25, ...counts.map(c => tot? c/tot*100 : 0));
+    const W=380, H=160, pL=24, pB=24, pT=16, pR=16, cw=W-pL-pR, ch=H-pT-pB;
+    const thY = pT + ch - (16.667/maxPct)*ch;
+    let bars = '';
+    for(let i=0;i<6;i++){
+      const pct = tot ? (counts[i]/tot*100) : 0;
+      const bw = cw/6 - 10, x = pL + i*(cw/6) + 5, bh = (pct/maxPct)*ch;
+      bars += `<rect x="${x.toFixed(1)}" y="${(pT+ch-bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="#4f46e5" opacity="0.88"/>`;
+      bars += `<text x="${(x+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-800)">${i+1}</text>`;
+      if(tot) bars += `<text x="${(x+bw/2).toFixed(1)}" y="${(pT+ch-bh-4).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="var(--text-600)">${pct.toFixed(0)}%</text>`;
+    }
+    svg.innerHTML = `<rect width="${W}" height="${H}" rx="12" fill="var(--surface)"/>` +
+      `<line x1="${pL}" y1="${thY.toFixed(1)}" x2="${W-pR}" y2="${thY.toFixed(1)}" stroke="#059669" stroke-dasharray="5 3" stroke-width="1.5"/>` +
+      `<text x="${W-pR}" y="${(thY-4).toFixed(1)}" text-anchor="end" font-size="9" font-weight="700" fill="#059669">Theory 16.7%</text>` +
+      bars;
+    document.getElementById('histMeta').textContent = `Actual rolls recorded: ${tot}`;
+  }
+  document.getElementById('histRoll50').addEventListener('click', ()=>{
+    for(let i=0;i<50;i++) counts[Math.floor(Math.random()*6)]++; draw();
+  });
+  document.getElementById('histReset').addEventListener('click', ()=>{ counts.fill(0); draw(); });
+  draw();
+})();
 </script>
 </body>
 </html>

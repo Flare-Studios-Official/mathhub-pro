@@ -40,9 +40,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/mh-interactive.css">
+<script>try{if(localStorage.getItem("mh_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(_e){}</script>
 
 <style>
 
@@ -161,6 +162,16 @@
       </div>
     </div>
 
+    <div class="mh-divider"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span class="mh-label">Focus Ring Mood</span>
+      <div class="mh-chips" id="moodChips">
+        <button type="button" class="mh-chip active" data-mood="#e11d48">Coral Focus</button>
+        <button type="button" class="mh-chip" data-mood="#4f46e5">Aurora Indigo</button>
+        <button type="button" class="mh-chip" data-mood="#059669">Forest Calm</button>
+        <button type="button" class="mh-chip" data-mood="#0891b2">Ocean Deep</button>
+      </div>
+    </div>
   </section>
 
   <div class="ad-unit">
@@ -257,6 +268,7 @@
   </div>
 </footer>
 
+<script src="assets/mh-webgl.js"></script>
 <script src="assets/mh-interactive.js"></script>
 <script>
 MathHub.initToolPage('timetable');
@@ -292,7 +304,7 @@ MathHub.initToolPage('timetable');
     disp.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
     const ratio = totalSec > 0 ? leftSec / totalSec : 1;
     ring.setAttribute('stroke-dashoffset', (CIRC * (1 - ratio)).toFixed(2));
-    ring.setAttribute('stroke', mode === 'study' ? '#d97706' : (mode === 'short' ? '#059669' : '#2563eb'));
+    ring.setAttribute('stroke', window.__mhTimerColor || (mode === 'study' ? '#e11d48' : (mode === 'short' ? '#059669' : '#4f46e5')));
     document.getElementById('timerModeLbl').textContent = mode === 'study' ? 'Focus Session' : (mode === 'short' ? 'Short Break' : 'Long Break');
   }
 
@@ -394,6 +406,14 @@ MathHub.initToolPage('timetable');
   renderLog(); renderTasks(); updateDisplay();
 })();
 
+</script>
+<script>
+(function(){
+  document.querySelectorAll('[data-mood]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-mood]').forEach(b=>b.classList.toggle('active', b===btn));
+    window.__mhTimerColor = btn.dataset.mood; document.getElementById('timerRing').setAttribute('stroke', btn.dataset.mood);
+  }));
+})();
 </script>
 </body>
 </html>

@@ -40,9 +40,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/mh-interactive.css">
+<script>try{if(localStorage.getItem("mh_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(_e){}</script>
 
 <style>
 
@@ -153,6 +154,44 @@
       </div>
     </div>
 
+    <div class="mh-divider"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+      <div>
+        <h2 style="font-size:1.05rem;font-weight:700">Riemann Sum Area &amp; WebGL 3D Multivariable Lab</h2>
+        <p style="font-size:.82rem;color:var(--text-500)">Adjust slice count N to watch rectangles approximate the definite integral of f(x) = 0.25x² + 1 on [0, 4], or orbit a live 3D surface.</p>
+      </div>
+      <div class="mh-chips">
+        <button type="button" class="mh-chip active" id="calLabRiemBtn">Riemann Sum (2D)</button>
+        <button type="button" class="mh-chip" id="calLab3DBtn">3D Surface (WebGL)</button>
+      </div>
+    </div>
+
+    <div id="calRiemWrap">
+      <div class="mh-field" style="max-width:420px;margin-bottom:10px">
+        <div class="mh-label-row"><label class="mh-label" for="riemN">Number of Rectangles (N)</label><span class="mh-value-badge" id="riemNBadge">N = 8</span></div>
+        <input type="range" id="riemN" class="mh-slider" min="2" max="40" value="8">
+      </div>
+      <div class="mh-grid-2" style="align-items:center">
+        <div class="mh-visual-box" style="padding:10px">
+          <svg id="riemSvg" viewBox="0 0 360 190" width="360" height="190" aria-label="Riemann sum area approximation"></svg>
+        </div>
+        <div class="mh-result-panel">
+          <div class="mh-stat-lbl">∫₀⁴ (0.25x² + 1) dx</div>
+          <div class="mh-grid-2" style="gap:8px;margin-top:8px">
+            <div class="mh-stat-tile"><div class="mh-stat-lbl">Midpoint Sum</div><div class="mh-stat-val" id="riemApprox">—</div></div>
+            <div class="mh-stat-tile"><div class="mh-stat-lbl">Exact Area</div><div class="mh-stat-val" style="color:#059669">9.3333</div></div>
+          </div>
+          <div id="riemErr" style="font-size:.82rem;color:var(--text-600);margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cal3DWrap" style="display:none">
+      <div class="mh-3d-stage" style="height:290px">
+        <canvas id="calSurfaceCanvas" aria-label="Interactive 3D calculus surface"></canvas>
+        <span class="mh-3d-hint">Drag / touch to orbit 3D surface z = sin(x)cos(y)</span>
+      </div>
+    </div>
   </section>
 
   <div class="ad-unit">
@@ -246,6 +285,7 @@
   </div>
 </footer>
 
+<script src="assets/mh-webgl.js"></script>
 <script src="assets/mh-interactive.js"></script>
 <script>
 MathHub.initToolPage('calculus');
@@ -381,6 +421,52 @@ ${document.getElementById('calcResLabel').textContent} = ${document.getElementBy
   update();
 })();
 
+</script>
+<script>
+(function(){
+  const nEl = document.getElementById('riemN'), svg = document.getElementById('riemSvg');
+  const f = x => 0.25*x*x + 1;
+  const exact = 28/3;
+
+  function drawRiemann() {
+    const N = parseInt(nEl.value, 10) || 8;
+    document.getElementById('riemNBadge').textContent = 'N = ' + N;
+    const W = 360, H = 190, pL = 26, pB = 22, pT = 14, pR = 14;
+    const cw = W - pL - pR, ch = H - pT - pB;
+    const mx = x => pL + (x/4)*cw, my = y => pT + ch - (y/5.5)*ch;
+    const dx = 4 / N;
+    let sum = 0, rects = '';
+    for (let i = 0; i < N; i++) {
+      const x0 = i * dx, mid = x0 + dx/2, h = f(mid);
+      sum += h * dx;
+      rects += `<rect x="${mx(x0).toFixed(1)}" y="${my(h).toFixed(1)}" width="${(mx(x0+dx)-mx(x0)).toFixed(1)}" height="${(my(0)-my(h)).toFixed(1)}" fill="rgba(79,70,229,0.28)" stroke="#4f46e5" stroke-width="0.9"/>`;
+    }
+    const curve = Array.from({length:61}, (_,i) => { const x = 4*i/60; return (i===0?'M':'L')+mx(x).toFixed(1)+','+my(f(x)).toFixed(1); }).join(' ');
+    svg.innerHTML = `<rect width="${W}" height="${H}" rx="12" fill="var(--surface)"/>` +
+      rects +
+      `<path d="${curve}" fill="none" stroke="#059669" stroke-width="2.6"/>` +
+      `<line x1="${pL}" y1="${my(0)}" x2="${W-pR}" y2="${my(0)}" stroke="var(--text-500)" stroke-width="1.3"/>` +
+      `<line x1="${pL}" y1="${pT}" x2="${pL}" y2="${my(0)}" stroke="var(--text-500)" stroke-width="1.3"/>` +
+      `<text x="${pL}" y="${H-5}" font-size="10" fill="var(--text-500)">0</text>` +
+      `<text x="${W-pR-6}" y="${H-5}" font-size="10" fill="var(--text-500)">4</text>`;
+    document.getElementById('riemApprox').textContent = sum.toFixed(4);
+    document.getElementById('riemErr').textContent = `Approximation error: ${Math.abs(sum - exact).toFixed(5)} (${N >= 24 ? 'Very close!' : 'Drag N higher to converge!'})`;
+  }
+  nEl.addEventListener('input', drawRiemann);
+  drawRiemann();
+
+  let surf = null;
+  document.getElementById('calLabRiemBtn').addEventListener('click', (e) => {
+    e.currentTarget.classList.add('active'); document.getElementById('calLab3DBtn').classList.remove('active');
+    document.getElementById('calRiemWrap').style.display='block'; document.getElementById('cal3DWrap').style.display='none';
+  });
+  document.getElementById('calLab3DBtn').addEventListener('click', (e) => {
+    e.currentTarget.classList.add('active'); document.getElementById('calLabRiemBtn').classList.remove('active');
+    document.getElementById('calRiemWrap').style.display='none'; document.getElementById('cal3DWrap').style.display='block';
+    if (!surf && window.MHWebGL) surf = window.MHWebGL.createSurfaceLab(document.getElementById('calSurfaceCanvas'), { preset:'wave', amp:1.05, freq:1.9 });
+    else if (surf) surf.resize();
+  });
+})();
 </script>
 </body>
 </html>

@@ -43,9 +43,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/mh-interactive.css">
+<script>try{if(localStorage.getItem("mh_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(_e){}</script>
 
 <style>
 
@@ -157,6 +158,16 @@
       </div>
     </div>
 
+    <div class="mh-divider"></div>
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center">
+      <svg width="110" height="110" viewBox="0 0 110 110" aria-label="Percentage ring visual">
+        <circle cx="55" cy="55" r="42" fill="none" stroke="var(--border)" stroke-width="14"></circle>
+        <circle id="pctRing" cx="55" cy="55" r="42" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"
+          stroke-dasharray="263.89" stroke-dashoffset="224" transform="rotate(-90 55 55)" style="transition:stroke-dashoffset .35s ease"></circle>
+        <text id="pctRingTxt" x="55" y="60" text-anchor="middle" font-size="15" font-weight="800" fill="var(--text-900)">15%</text>
+      </svg>
+      <p style="font-size:.86rem;color:var(--text-600);max-width:420px">Visual ring mirrors the active percentage magnitude above (0%–100%). Try switching modes or presets to see instant visual updates!</p>
+    </div>
   </section>
 
   <div class="ad-unit">
@@ -247,6 +258,7 @@
   </div>
 </footer>
 
+<script src="assets/mh-webgl.js"></script>
 <script src="assets/mh-interactive.js"></script>
 <script>
 MathHub.initToolPage('percentage');
@@ -361,6 +373,20 @@ MathHub.initToolPage('percentage');
   update(false);
 })();
 
+</script>
+<script>
+(function(){
+  const C = 263.89;
+  function syncRing(){
+    const lbl = document.getElementById('pBarLabel').textContent || '0%';
+    const v = Math.min(100, Math.max(0, parseFloat(lbl)||0));
+    document.getElementById('pctRing').setAttribute('stroke-dashoffset', (C*(1-v/100)).toFixed(2));
+    document.getElementById('pctRingTxt').textContent = Math.round(v) + '%';
+  }
+  ['pValA','pValB'].forEach(id=>document.getElementById(id).addEventListener('input',()=>setTimeout(syncRing,10)));
+  document.querySelectorAll('[data-pmode],[data-ex],[data-rev],#resetPctBtn').forEach(el=>el.addEventListener('click',()=>setTimeout(syncRing,15)));
+  syncRing();
+})();
 </script>
 </body>
 </html>

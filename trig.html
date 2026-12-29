@@ -40,9 +40,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/mh-interactive.css">
+<script>try{if(localStorage.getItem("mh_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(_e){}</script>
 
 <style>
 
@@ -171,6 +172,22 @@
       </div>
     </div>
 
+    <div class="mh-divider"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+      <div>
+        <h2 style="font-size:1.05rem;font-weight:700">Live Synchronized Sine &amp; Cosine Wave Oscilloscope</h2>
+        <p style="font-size:.82rem;color:var(--text-500)">Watch your angle θ sweep smoothly across 0°–360° and trace both waves in real time.</p>
+      </div>
+      <button type="button" class="mh-btn mh-btn-primary mh-btn-sm" id="trigSweepBtn"><i class="fas fa-play"></i> Auto-Sweep Angle</button>
+    </div>
+    <div class="mh-visual-box" style="padding:10px">
+      <svg id="trigWaveSvg" viewBox="0 0 640 160" width="640" height="160" aria-label="Live sine and cosine wave graph"></svg>
+      <div style="display:flex;gap:14px;margin-top:6px;font-size:.75rem;font-weight:600">
+        <span style="color:#059669">— sin(θ)</span>
+        <span style="color:#0891b2">— cos(θ)</span>
+        <span style="color:#4f46e5">● Current Angle θ</span>
+      </div>
+    </div>
   </section>
 
   <div class="ad-unit">
@@ -261,6 +278,7 @@
   </div>
 </footer>
 
+<script src="assets/mh-webgl.js"></script>
 <script src="assets/mh-interactive.js"></script>
 <script>
 MathHub.initToolPage('trig');
@@ -360,6 +378,63 @@ cosec=${document.getElementById('resCsc').textContent}, sec=${document.getElemen
   calculateTrig();
 })();
 
+</script>
+<script>
+(function(){
+  const svg = document.getElementById('trigWaveSvg');
+  const rng = document.getElementById('angleRange');
+  const inp = document.getElementById('angleInput');
+  const unit = document.getElementById('angleUnit');
+  const btn = document.getElementById('trigSweepBtn');
+  let raf = null, sweeping = false;
+
+  function drawWave() {
+    const W = 640, H = 160, mid = H/2, amp = 56;
+    const deg = unit.value === 'deg' ? (parseFloat(inp.value)||0) : ((parseFloat(inp.value)||0)*180/Math.PI);
+    const norm = ((deg % 360) + 360) % 360;
+    const sinPts = [], cosPts = [];
+    for (let d = 0; d <= 360; d += 4) {
+      const x = 24 + (d/360)*(W-48);
+      const r = d*Math.PI/180;
+      sinPts.push((d===0?'M':'L') + x.toFixed(1) + ',' + (mid - Math.sin(r)*amp).toFixed(1));
+      cosPts.push((d===0?'M':'L') + x.toFixed(1) + ',' + (mid - Math.cos(r)*amp).toFixed(1));
+    }
+    const cx = 24 + (norm/360)*(W-48);
+    const sy = mid - Math.sin(norm*Math.PI/180)*amp;
+    const cy = mid - Math.cos(norm*Math.PI/180)*amp;
+    svg.innerHTML =
+      `<rect width="${W}" height="${H}" rx="12" fill="var(--surface)"/>` +
+      `<line x1="24" y1="${mid}" x2="${W-24}" y2="${mid}" stroke="var(--border-strong)" stroke-width="1.2"/>` +
+      `<line x1="${cx.toFixed(1)}" y1="14" x2="${cx.toFixed(1)}" y2="${H-14}" stroke="#4f46e5" stroke-dasharray="4 3" stroke-width="1.5"/>` +
+      `<path d="${sinPts.join(' ')}" fill="none" stroke="#059669" stroke-width="2.5"/>` +
+      `<path d="${cosPts.join(' ')}" fill="none" stroke="#0891b2" stroke-width="2.2" stroke-dasharray="6 3"/>` +
+      `<circle cx="${cx.toFixed(1)}" cy="${sy.toFixed(1)}" r="6" fill="#059669" stroke="#fff" stroke-width="2"/>` +
+      `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="#0891b2" stroke="#fff" stroke-width="2"/>` +
+      `<text x="24" y="${H-5}" font-size="10" fill="var(--text-500)">0°</text>` +
+      `<text x="${W/2-8}" y="${H-5}" font-size="10" fill="var(--text-500)">180°</text>` +
+      `<text x="${W-48}" y="${H-5}" font-size="10" fill="var(--text-500)">360°</text>`;
+  }
+
+  function step() {
+    if (!sweeping) return;
+    const next = (Math.round(parseFloat(rng.value)||0) + 1) % 361;
+    rng.value = next;
+    inp.value = unit.value === 'deg' ? next : (next*Math.PI/180).toFixed(4);
+    if (window.calculateTrig) window.calculateTrig();
+    drawWave();
+    raf = requestAnimationFrame(step);
+  }
+
+  btn.addEventListener('click', () => {
+    sweeping = !sweeping;
+    btn.innerHTML = sweeping ? '<i class="fas fa-pause"></i> Pause Sweep' : '<i class="fas fa-play"></i> Auto-Sweep Angle';
+    if (sweeping) raf = requestAnimationFrame(step);
+    else if (raf) cancelAnimationFrame(raf);
+  });
+  [rng, inp, unit].forEach(el => el.addEventListener(el.tagName==='SELECT'?'change':'input', drawWave));
+  document.querySelectorAll('[data-ang]').forEach(b => b.addEventListener('click', () => setTimeout(drawWave, 10)));
+  drawWave();
+})();
 </script>
 </body>
 </html>

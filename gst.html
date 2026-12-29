@@ -40,9 +40,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/mh-interactive.css">
+<script>try{if(localStorage.getItem("mh_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(_e){}</script>
 
 <style>
 
@@ -210,6 +211,19 @@
       </div>
     </div>
 
+    <div class="mh-divider"></div>
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center">
+      <svg width="120" height="120" viewBox="0 0 120 120" aria-label="GST donut breakdown">
+        <circle cx="60" cy="60" r="46" fill="none" stroke="var(--border)" stroke-width="16"></circle>
+        <circle id="gstDonutBase" cx="60" cy="60" r="46" fill="none" stroke="#059669" stroke-width="16" stroke-dasharray="289.03" stroke-dashoffset="0" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .35s ease"></circle>
+        <circle id="gstDonutTax" cx="60" cy="60" r="46" fill="none" stroke="#d97706" stroke-width="16" stroke-dasharray="289.03" stroke-dashoffset="245" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .35s ease"></circle>
+        <text id="gstDonutTxt" x="60" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="var(--text-900)">18%</text>
+      </svg>
+      <div style="max-width:440px">
+        <h2 style="font-size:1.02rem;font-weight:700;margin-bottom:4px">Inclusive vs Exclusive Tax Impact</h2>
+        <p id="gstCompareText" style="font-size:.86rem;color:var(--text-600);line-height:1.6"></p>
+      </div>
+    </div>
   </section>
 
   <div class="ad-unit">
@@ -309,6 +323,7 @@
   </div>
 </footer>
 
+<script src="assets/mh-webgl.js"></script>
 <script src="assets/mh-interactive.js"></script>
 <script>
 MathHub.initToolPage('gst');
@@ -435,6 +450,26 @@ Final Total: ${document.getElementById('resTotal').textContent}`;
   calculateGST(false);
 })();
 
+</script>
+<script>
+(function(){
+  const C = 289.03;
+  function syncDonut(){
+    const raw = Math.max(0, parseFloat(document.getElementById('amount').value)||0);
+    const rate = parseFloat(document.getElementById('rate').value)||0;
+    const exclTot = raw * (1 + rate/100);
+    const inclBase = rate === 0 ? raw : raw / (1 + rate/100);
+    const taxShare = (exclTot > 0) ? (exclTot - raw) / exclTot : 0;
+    document.getElementById('gstDonutTax').setAttribute('stroke-dashoffset', (C * (1 - taxShare)).toFixed(2));
+    document.getElementById('gstDonutTxt').textContent = rate + '%';
+    document.getElementById('gstCompareText').textContent =
+      `On ₹${raw.toLocaleString('en-IN')}: Adding ${rate}% GST gives ₹${exclTot.toLocaleString('en-IN',{maximumFractionDigits:2})}. If ${rate}% GST is already included, the pre-tax price is ₹${inclBase.toLocaleString('en-IN',{maximumFractionDigits:2})}.`;
+  }
+  document.getElementById('amount').addEventListener('input', syncDonut);
+  document.getElementById('rate').addEventListener('change', syncDonut);
+  document.querySelectorAll('[data-rate],.amt-preset,[data-mode]').forEach(el => el.addEventListener('click', () => setTimeout(syncDonut, 15)));
+  syncDonut();
+})();
 </script>
 </body>
 </html>

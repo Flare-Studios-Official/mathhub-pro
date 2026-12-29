@@ -42,9 +42,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/mh-interactive.css">
+<script>try{if(localStorage.getItem("mh_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(_e){}</script>
 
 <style>
 
@@ -141,6 +142,24 @@
       </div>
     </div>
 
+    <div class="mh-divider"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+      <div>
+        <h2 style="font-size:1.05rem;font-weight:700">3D WebGL Surface Grapher Studio</h2>
+        <p style="font-size:.82rem;color:var(--text-500)">Switch seamlessly from 2D curves to interactive 3D surfaces — drag or touch to orbit.</p>
+      </div>
+      <div class="mh-chips" id="g3dPresets">
+        <button type="button" class="mh-chip active" data-gs="ripple">sin(r)/r</button>
+        <button type="button" class="mh-chip" data-gs="saddle">x²−y²</button>
+        <button type="button" class="mh-chip" data-gs="wave">sin(x)cos(y)</button>
+        <button type="button" class="mh-chip" data-gs="bowl">Paraboloid</button>
+        <button type="button" class="mh-chip" data-gs="diag">Wave</button>
+      </div>
+    </div>
+    <div class="mh-3d-stage" style="height:290px">
+      <canvas id="graph3DCanvas" aria-label="Interactive 3D surface graph"></canvas>
+      <span class="mh-3d-hint">Drag / touch to orbit 3D surface</span>
+    </div>
   </section>
 
   <div class="ad-unit">
@@ -233,6 +252,7 @@
   </div>
 </footer>
 
+<script src="assets/mh-webgl.js"></script>
 <script src="assets/mh-interactive.js"></script>
 <script>
 MathHub.initToolPage('graphs');
@@ -384,6 +404,16 @@ MathHub.initToolPage('graphs');
   resizeAndDraw();
 })();
 
+</script>
+<script>
+(function(){
+  if (!window.MHWebGL) return;
+  const surf = window.MHWebGL.createSurfaceLab(document.getElementById('graph3DCanvas'), { preset:'ripple', amp:1.0, freq:1.8 });
+  document.querySelectorAll('[data-gs]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-gs]').forEach(b => b.classList.toggle('active', b === btn));
+    if (surf) surf.update({ preset: btn.dataset.gs });
+  }));
+})();
 </script>
 </body>
 </html>
