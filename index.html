@@ -230,13 +230,13 @@ try{if(localStorage.getItem('mh_theme_v1')==='dark')document.documentElement.set
 /* Compact Single-Row Floating Glass Shape Dock */
 .morph-dock{
   pointer-events:auto;
-  display:inline-flex;align-items:center;gap:3px;
-  padding:4px;border-radius:999px;
-  background:rgba(8,12,28,.58);
+  display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;
+  padding:5px 7px;border-radius:18px;
+  background:rgba(8,12,28,.62);
   border:1px solid rgba(255,255,255,.18);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:0 10px 26px -8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
-  max-width:100%;overflow-x:auto;scrollbar-width:none;
+  max-width:100%;
 }
 .morph-dock::-webkit-scrollbar{display:none}
 .morph-pill{
@@ -311,13 +311,14 @@ try{if(localStorage.getItem('mh_theme_v1')==='dark')document.documentElement.set
 .results-count{font-size:.77rem;font-weight:650;color:var(--text-500);font-family:var(--font-mono);white-space:nowrap}
 
 .recent-strip{
-  display:none;align-items:center;gap:8px;flex-wrap:wrap;
+  display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
   background:var(--surface);border:1px solid var(--border);border-radius:16px;
   padding:9px 13px;margin-bottom:13px;box-shadow:var(--shadow-xs);
 }
 .recent-strip.visible{display:flex}
 .recent-lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-500);display:inline-flex;align-items:center;gap:5px}
-.recent-items{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.recent-items{display:flex;align-items:center;gap:6px;flex-wrap:wrap;order:3;flex-basis:100%;min-width:0}
+@media(min-width:680px){.recent-items{order:0;flex:1;flex-basis:auto}}
 .recent-link{
   display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;
   background:var(--accent-soft);color:var(--accent-dark);font-size:.74rem;font-weight:600;
@@ -676,13 +677,13 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-right">
-      <button type="button" class="mh-icon-btn" data-theme-toggle="1" aria-label="Switch to midnight study mode" title="Midnight Study Mode"><i class="fas fa-moon"></i></button>
+      <button type="button" class="mh-icon-btn" data-theme-toggle="1" aria-label="Switch to midnight study mode" title="Midnight Study Mode"><svg class="mh-svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
       <div id="user-profile" style="display:none;align-items:center;gap:8px;">
         <span id="user-name"></span>
         <img id="user-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23dbeafe'/%3E%3Ccircle cx='20' cy='15' r='6.5' fill='%231d4ed8'/%3E%3Cpath d='M8.5 34c1.6-6.2 6.2-9.5 11.5-9.5s9.9 3.3 11.5 9.5' fill='%231d4ed8'/%3E%3C/svg%3E" alt="Account profile picture — click to sign out" role="button" tabindex="0" onclick="logout()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();logout();}" title="Click to Sign Out">
       </div>
       <a href="auth.html" class="nav-signin" id="nav-auth-link">Sign In</a>
-      <button type="button" id="menuToggle" onclick="openSidebar()" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSidebar"><i class="fas fa-bars"></i></button>
+      <button type="button" id="menuToggle" onclick="openSidebar()" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSidebar"><svg class="mh-svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -706,6 +707,8 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
           <button type="button" class="morph-pill" data-shape="3">Crystal</button>
           <button type="button" class="morph-pill" data-shape="4">Helix</button>
           <button type="button" class="morph-pill" data-shape="5">Wave</button>
+          <button type="button" class="morph-pill" id="heroTwistBtn" aria-pressed="false" title="Toggle helical twist">Twist</button>
+          <button type="button" class="morph-pill" id="heroPulseBtn" title="Trigger energy ripple">Pulse ✦</button>
         </div>
         <div class="search-box" role="search">
           <i class="fas fa-search search-icon" aria-hidden="true"></i>
@@ -1316,6 +1319,7 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
       <div class="play-card">
         <div class="play-tabs" role="tablist" aria-label="Interactive lab tabs">
           <button type="button" class="play-tab active" data-play="surface3d"><i class="fas fa-cubes"></i> 3D Surface Lab</button>
+          <button type="button" class="play-tab" data-play="pattern"><i class="fas fa-gamepad"></i> Pattern Rush</button>
           <button type="button" class="play-tab" data-play="challenge"><i class="fas fa-trophy"></i> Daily Challenge</button>
           <button type="button" class="play-tab" data-play="calc"><i class="fas fa-calculator"></i> Quick Calc</button>
           <button type="button" class="play-tab" data-play="quiz"><i class="fas fa-bolt"></i> Mini Quiz</button>
@@ -1358,6 +1362,16 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
         </div>
 
         <!-- Daily Challenge -->
+        <div class="play-pane" id="pane-pattern">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <span class="section-kicker" style="margin:0" id="prMeta">Find the Next Number · Streak 0</span>
+            <button type="button" class="btn-subtle" id="prResetBtn"><i class="fas fa-rotate-left"></i> New Sequence</button>
+          </div>
+          <div id="prSeq" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0;font-family:var(--font-mono);font-size:1.4rem;font-weight:700"></div>
+          <div class="quiz-opts" id="prOpts"></div>
+          <div id="prFeedback" style="display:none;margin-top:12px;padding:12px 14px;border-radius:11px;font-size:.89rem"></div>
+        </div>
+
         <div class="play-pane" id="pane-challenge">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
             <span class="section-kicker" style="margin:0" id="dcMeta">Today's Challenge</span>
@@ -1434,7 +1448,17 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
           </div>
         </div>
 
-        <!-- Honest Local Progress & Achievements -->
+        <!-- Honest Local XP, Daily Missions & Achievements -->
+        <div style="margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--surface-alt);border:1px solid var(--border)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <strong style="font-size:.88rem;color:var(--text-900)" id="xpRankLbl">Rank: Curious · 0 XP</strong>
+            <span style="font-size:.76rem;color:var(--text-500);font-family:var(--font-mono)" id="xpNextLbl">0 / 60 XP to Tinkerer</span>
+          </div>
+          <div class="mh-xp-bar"><div class="mh-xp-fill" id="xpFillBar" style="width:0%"></div></div>
+          <div class="mh-grid-3" id="dailyMissionsGrid" style="margin-top:12px"></div>
+        </div>
+        <div id="homeDiscoverBar" class="mh-discover-bar" style="margin-top:12px"></div>
+
         <div class="progress-strip" aria-label="Your local browser learning progress">
           <div class="prog-tile"><div class="prog-num" id="progExplored">0 / 21</div><div class="prog-lbl">Tools Explored</div></div>
           <div class="prog-tile"><div class="prog-num" id="progSaved">0</div><div class="prog-lbl">Saved Favorites</div></div>
@@ -2784,12 +2808,25 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
       }
     });
   }
-  document.querySelectorAll('.morph-pill').forEach(function(pill){
+  document.querySelectorAll('.morph-pill[data-shape]').forEach(function(pill){
     pill.addEventListener('click', function(){ if(heroCtrl) heroCtrl.setShape(Number(pill.dataset.shape)); });
   });
+  var twistOn = false, twistBtn = document.getElementById('heroTwistBtn'), pulseBtn = document.getElementById('heroPulseBtn');
+  if(twistBtn){
+    twistBtn.addEventListener('click', function(){
+      twistOn = !twistOn;
+      twistBtn.classList.toggle('active', twistOn);
+      twistBtn.setAttribute('aria-pressed', twistOn ? 'true' : 'false');
+      if(heroCtrl && heroCtrl.setParams) heroCtrl.setParams({ twist: twistOn ? 1.1 : 0.0, wave: twistOn ? 0.55 : 0.15 });
+    });
+  }
+  if(pulseBtn){
+    pulseBtn.addEventListener('click', function(){ if(heroCtrl && heroCtrl.pulse) heroCtrl.pulse(); });
+  }
 
-  /* --- WebGL 2 3D Surface Lab (Playground) --- */
+  /* --- WebGL 2 3D Surface Lab (LAZY LOADED — zero initial double-WebGL lag!) --- */
   var surfCtrl = null;
+  var surfEl = document.getElementById('homeSurfaceCanvas');
   var EQ_TEXT = {
     ripple: function(a,f){ return 'z = ' + a + ' · sin(' + f + 'r) / (' + f + 'r)'; },
     saddle: function(a){ return 'z = ' + a + ' · 0.34·(x² − y²)'; },
@@ -2799,8 +2836,9 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
   };
   var curSurf = 'ripple';
   function initSurf(){
-    if(surfCtrl || !window.MHWebGL) return;
-    surfCtrl = window.MHWebGL.createSurfaceLab(document.getElementById('homeSurfaceCanvas'), { preset:'ripple', amp:1.0, freq:1.8 });
+    if(surfCtrl || !window.MHWebGL || !surfEl) return surfCtrl;
+    surfCtrl = window.MHWebGL.createSurfaceLab(surfEl, { preset:'ripple', amp:1.0, freq:1.8 });
+    return surfCtrl;
   }
   function syncSurf(){
     var a = parseFloat(document.getElementById('surfAmp').value);
@@ -2808,9 +2846,12 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
     document.getElementById('surfAmpLbl').textContent = a.toFixed(2);
     document.getElementById('surfFreqLbl').textContent = f.toFixed(1);
     document.getElementById('surfEq').textContent = EQ_TEXT[curSurf](a.toFixed(2), f.toFixed(1));
-    if(surfCtrl) surfCtrl.update({ preset: curSurf, amp: a, freq: f });
+    var s = initSurf();
+    if(s && s.update) s.update({ preset: curSurf, amp: a, freq: f });
   }
-  initSurf();
+  if(window.MHWebGL && window.MHWebGL.lazyMount && surfEl){
+    window.MHWebGL.lazyMount(surfEl, initSurf, '260px 0px');
+  } else { initSurf(); }
   document.querySelectorAll('[data-surf]').forEach(function(btn){
     btn.addEventListener('click', function(){
       curSurf = btn.dataset.surf;
@@ -2894,6 +2935,31 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
     document.getElementById('achievementsRow').innerHTML = MathHub.getAchievements().map(function(b){
       return '<span class="ach-badge ' + (b.unlocked?'unlocked':'') + '" title="' + MathHub.escapeHtml(b.desc) + '"><i class="fas ' + b.icon + '"></i> ' + MathHub.escapeHtml(b.label) + '</span>';
     }).join('');
+    // XP Bar & Rank
+    var rk = MathHub.getRank();
+    var rLbl = document.getElementById('xpRankLbl'), xLbl = document.getElementById('xpNextLbl'), xBar = document.getElementById('xpFillBar');
+    if(rLbl) rLbl.textContent = 'Rank: ' + rk.title + ' · ' + rk.xp + ' XP';
+    if(xLbl) xLbl.textContent = rk.isMax ? 'Max Rank Reached!' : (rk.xp + ' / ' + rk.nextMin + ' XP');
+    if(xBar) xBar.style.width = rk.pct + '%';
+    // 3 Daily Missions
+    var dm = document.getElementById('dailyMissionsGrid');
+    if(dm){
+      dm.innerHTML = MathHub.getDailyMissions().map(function(m){
+        return '<div class="mh-mission ' + (m.done?'done':'') + '">' +
+          '<span class="mh-mission-chk">' + (m.done?'✓':'') + '</span>' +
+          '<div style="flex:1;min-width:0"><div style="font-weight:650;color:var(--text-900)">' + MathHub.escapeHtml(m.title) + '</div>' +
+          '<div style="font-size:.72rem;color:var(--text-500)">' + m.progress + '/' + m.target + ' · +' + m.xp + ' XP</div></div></div>';
+      }).join('');
+    }
+    // Smart Discover Next
+    var db = document.getElementById('homeDiscoverBar');
+    if(db){
+      var rec = MathHub.getRecommendation(null);
+      if(rec){
+        db.innerHTML = '<div><strong style="font-size:.88rem;color:var(--text-900)">🧭 Discover Next: ' + MathHub.escapeHtml(rec.name) + '</strong><p>' + MathHub.escapeHtml(rec.desc) + '</p></div>' +
+          '<a href="' + rec.href + '" class="mh-btn mh-btn-primary mh-btn-sm">Open Lab →</a>';
+      }
+    }
   }
   document.querySelectorAll('.card-fav-btn').forEach(function(btn){
     btn.addEventListener('click', function(e){
@@ -2922,9 +2988,48 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
       var target = tab.dataset.play;
       document.querySelectorAll('.play-tab').forEach(function(t){ t.classList.toggle('active', t === tab); });
       document.querySelectorAll('.play-pane').forEach(function(p){ p.classList.toggle('active', p.id === 'pane-' + target); });
-      if(target === 'surface3d' && surfCtrl) setTimeout(function(){ surfCtrl.resize(); }, 30);
+      if(target === 'surface3d'){ var s = initSurf(); if(s && s.resize) setTimeout(function(){ s.resize(); }, 30); }
     });
   });
+
+  /* --- Pattern Rush Mini-Game --- */
+  var PATTERNS = [
+    { seq:[2,5,8,11], ans:14, opts:[13,14,15,16], exp:'Arithmetic sequence: add +3 each step.' },
+    { seq:[3,6,12,24], ans:48, opts:[36,42,48,54], exp:'Geometric doubling: multiply by ×2 each step.' },
+    { seq:[1,4,9,16], ans:25, opts:[20,24,25,30], exp:'Perfect squares: 1², 2², 3², 4², 5² = 25.' },
+    { seq:[1,1,2,3,5], ans:8, opts:[7,8,9,10], exp:'Fibonacci sequence: sum of previous two terms (3 + 5 = 8).' },
+    { seq:[2,6,12,20], ans:30, opts:[26,28,30,32], exp:'Add consecutive even numbers: +4, +6, +8, +10.' },
+    { seq:[100,91,82,73], ans:64, opts:[63,64,65,66], exp:'Subtract 9 each step: 73 − 9 = 64.' }
+  ];
+  var prIdx = 0, prStreak = 0;
+  function renderPR(){
+    var p = PATTERNS[prIdx % PATTERNS.length];
+    document.getElementById('prMeta').textContent = 'Find the Next Number · Streak ' + prStreak;
+    document.getElementById('prSeq').innerHTML = p.seq.map(function(n){ return '<span style="padding:8px 14px;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border)">' + n + '</span>'; }).join('') +
+      '<span style="padding:8px 16px;border-radius:12px;background:var(--accent-soft);border:1.5px dashed var(--accent);color:var(--accent-dark)">?</span>';
+    var fb = document.getElementById('prFeedback'), op = document.getElementById('prOpts');
+    fb.style.display = 'none';
+    op.innerHTML = p.opts.map(function(o){ return '<button type="button" class="quiz-opt" data-pv="' + o + '">' + o + '</button>'; }).join('');
+    op.querySelectorAll('.quiz-opt').forEach(function(b){
+      b.addEventListener('click', function(){
+        var pick = +b.dataset.pv, ok = pick === p.ans;
+        op.querySelectorAll('.quiz-opt').forEach(function(x){ x.disabled=true; if(+x.dataset.pv===p.ans) x.classList.add('correct'); else if(x===b) x.classList.add('wrong'); });
+        fb.style.display='block'; fb.style.background = ok?'var(--green-soft)':'var(--red-soft)';
+        fb.style.color = ok?'#065f46':'#9f1239';
+        fb.textContent = (ok?'Awesome! ':'Pattern tip: ') + p.exp;
+        if(ok){
+          prStreak++;
+          MathHub.celebrate(b);
+          MathHub.recordActivity('challenge:pr'+prIdx);
+          MathHub.awardXP('pr:'+prIdx, 20, 'Pattern solved!');
+          syncLocalUI();
+        } else prStreak = 0;
+        document.getElementById('prMeta').textContent = 'Find the Next Number · Streak ' + prStreak;
+      });
+    });
+  }
+  document.getElementById('prResetBtn').addEventListener('click', function(){ prIdx=(prIdx+1)%PATTERNS.length; renderPR(); });
+  renderPR();
 
   /* --- Daily Challenge & Quiz --- */
   var QS = [
@@ -2955,7 +3060,7 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
         fb.style.display='block'; fb.style.background = ok?'var(--green-soft)':'var(--red-soft)';
         fb.style.color = ok?'#065f46':'#9f1239';
         fb.textContent = (ok?'Correct! ':'Not quite — ') + it.exp;
-        if(ok){ MathHub.recordActivity('challenge:'+it.id); syncLocalUI(); }
+        if(ok){ MathHub.celebrate(b); MathHub.recordActivity('challenge:'+it.id); MathHub.awardXP('dc:'+it.id, 25, 'Daily challenge!'); syncLocalUI(); }
       });
     });
   }
