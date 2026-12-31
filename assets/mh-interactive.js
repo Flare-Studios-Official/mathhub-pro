@@ -609,12 +609,30 @@
     initReveals: initReveals, popEl: popEl, escapeHtml: escapeHtml
   };
 
+  function initRipples() {
+    if (window._mhRipplesBound) return;
+    window._mhRipplesBound = true;
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) return;
+    document.addEventListener('pointerdown', function (e) {
+      var btn = e.target.closest('button, .mh-btn, .mh-chip, .mh-tab, .mh-icon-btn, .mh-back-btn, .morph-pill, .cat-chip, .fx-btn, .pal-dot, .quiz-opt, .mh-ch-opt');
+      if (!btn) return;
+      var dot = document.createElement('span');
+      dot.className = 'mh-ripple';
+      dot.style.left = e.clientX + 'px';
+      dot.style.top = e.clientY + 'px';
+      document.body.appendChild(dot);
+      setTimeout(function () { if (dot.parentNode) dot.parentNode.removeChild(dot); }, 580);
+    }, { passive: true });
+  }
+
   function boot() {
     syncYear();
     upgradeNavIcons();
     applyTheme(getTheme());
     initSliders();
     initReveals();
+    initRipples();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

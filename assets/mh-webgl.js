@@ -1,19 +1,21 @@
 /* =====================================================================
-   MathHub Pro — Optimized WebGL 2 & 3D Canvas Engine (v4)
-   Zero external libraries. Built for smooth 60 FPS on mid-range Android.
-   Key optimizations over v3:
-     - ALL GL uniform & attribute locations cached once at compile time
-     - Zero decorative WebGL hero loops (frees GPU context for real labs)
-     - ResizeObserver replaces per-frame getBoundingClientRect() reflows
-     - Adaptive DPR + mesh resolution + live frame-time governor
-     - Proper IntersectionObserver, visibilitychange & listener cleanup
-     - Lazy mounting helper (only initialize WebGL when scrolled near)
-     - Interactive hero parameters (morph, twist, wave, spin, burst pulse)
+   MathHub Pro — Ultra-Crisp Colorful WebGL 2 Engine (v5)
+   Built for razor-sharp high-DPI rendering (up to 2.5x retina DPR),
+   vibrant prismatic palettes, crisp starfields, glowing comet rings,
+   dramatic Twist & Pulse shockwaves, and adaptive FPS protection.
    ===================================================================== */
 (function () {
   'use strict';
 
   var SHAPE_NAMES = ['Orb', 'Torus', 'Knot', 'Crystal', 'Helix', 'Wave'];
+
+  // 4 Vibrant High-Contrast Palettes (Primary A, Primary B, Rim/Accent, BG glow A, BG glow B)
+  var PALETTES = {
+    prism:  { name: 'Prism',  a: [0.22, 0.14, 0.96], b: [0.00, 0.88, 1.00], r: [1.00, 0.24, 0.72], g1: [0.08, 0.72, 1.00], g2: [0.68, 0.18, 0.98] },
+    aurora: { name: 'Aurora', a: [0.04, 0.88, 0.62], b: [0.06, 0.72, 1.00], r: [0.68, 0.36, 1.00], g1: [0.02, 0.86, 0.64], g2: [0.28, 0.32, 0.98] },
+    cyber:  { name: 'Cyber',  a: [1.00, 0.10, 0.56], b: [0.56, 0.16, 1.00], r: [0.00, 0.96, 0.92], g1: [1.00, 0.12, 0.58], g2: [0.00, 0.86, 1.00] },
+    solar:  { name: 'Solar',  a: [1.00, 0.38, 0.08], b: [1.00, 0.82, 0.12], r: [1.00, 0.16, 0.52], g1: [1.00, 0.44, 0.08], g2: [0.88, 0.12, 0.52] }
+  };
 
   function reduceMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,9 +24,9 @@
   function getPerfTier() {
     var cores = navigator.hardwareConcurrency || 4;
     var mem = navigator.deviceMemory || 4;
-    var small = window.innerWidth < 640;
-    if (reduceMotion() || cores <= 2 || mem <= 2) return 'low';
-    if (small || cores <= 4 || mem <= 4) return 'mid';
+    if (reduceMotion()) return 'low';
+    if (cores <= 2 || mem <= 2) return 'low';
+    if (cores <= 4 || mem <= 4) return 'mid';
     return 'high';
   }
 
@@ -60,43 +62,35 @@
 
   function cacheUniforms(gl, prog, names) {
     var map = {};
-    for (var i = 0; i < names.length; i++) {
-      map[names[i]] = gl.getUniformLocation(prog, names[i]);
-    }
+    for (var i = 0; i < names.length; i++) map[names[i]] = gl.getUniformLocation(prog, names[i]);
     return map;
   }
-
   function cacheAttribs(gl, prog, names) {
     var map = {};
-    for (var i = 0; i < names.length; i++) {
-      map[names[i]] = gl.getAttribLocation(prog, names[i]);
-    }
+    for (var i = 0; i < names.length; i++) map[names[i]] = gl.getAttribLocation(prog, names[i]);
     return map;
   }
 
   function getGL(canvas) {
     try {
-      var tier = getPerfTier();
       var opts = {
-        alpha: true,
-        antialias: tier === 'high',
-        powerPreference: tier === 'low' ? 'low-power' : 'default',
+        alpha: false,
+        antialias: true,
+        powerPreference: 'high-performance',
         preserveDrawingBuffer: false,
         desynchronized: true
       };
       return canvas.getContext('webgl2', opts) || canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
-    } catch (_e) {
-      return null;
-    }
+    } catch (_e) { return null; }
   }
 
   function rotMat3(ry, rx, out) {
     var cy = Math.cos(ry), sy = Math.sin(ry);
     var cx = Math.cos(rx), sx = Math.sin(rx);
     var m = out || new Float32Array(9);
-    m[0] = cy;       m[1] = sy * sx;  m[2] = -sy * cx;
-    m[3] = 0;        m[4] = cx;       m[5] = sx;
-    m[6] = sy;       m[7] = -cy * sx; m[8] = cy * cx;
+    m[0] = cy; m[1] = sy * sx;  m[2] = -sy * cx;
+    m[3] = 0;  m[4] = cx;       m[5] = sx;
+    m[6] = sy; m[7] = -cy * sx; m[8] = cy * cx;
     return m;
   }
 
@@ -109,14 +103,11 @@
         io.disconnect();
         if (!instance) instance = factory();
       }
-    }, { rootMargin: rootMargin || '240px 0px' });
+    }, { rootMargin: rootMargin || '260px 0px' });
     io.observe(el);
     return {
       get: function () { return instance; },
-      ensure: function () {
-        if (!instance) { io.disconnect(); instance = factory(); }
-        return instance;
-      }
+      ensure: function () { if (!instance) { io.disconnect(); instance = factory(); } return instance; }
     };
   }
 
@@ -124,18 +115,21 @@
     var TAU = Math.PI * 2;
     var x = 0, y = 0, z = 0;
     if (kind === 0) {
+      // Sculpted Harmonic Glass Orb
       var th = u * TAU, ph = v * Math.PI, sp = Math.sin(ph);
-      var wave = 1.0 + 0.085 * Math.sin(th * 3.0) * sp * sp + 0.065 * Math.cos(th * 2.0 - ph * 2.0) * sp + 0.045 * Math.sin(ph * 3.0);
+      var wave = 1.0 + 0.095 * Math.sin(th * 4.0) * sp * sp + 0.065 * Math.cos(th * 2.0 - ph * 3.0) * sp + 0.04 * Math.sin(ph * 4.0);
       var r0 = 0.96 * wave;
       x = r0 * sp * Math.cos(th); y = r0 * Math.cos(ph); z = r0 * sp * Math.sin(th);
     } else if (kind === 1) {
-      var tu = u * TAU, tv = v * TAU, R = 0.92;
-      var r = 0.36 + 0.04 * Math.sin(tu * 5.0 + tv * 2.0);
+      // Fluted Jewel Torus
+      var tu = u * TAU, tv = v * TAU, R = 0.90;
+      var r = 0.36 + 0.048 * Math.sin(tu * 6.0 + tv * 2.0);
       var bx = (R + r * Math.cos(tv)) * Math.cos(tu);
       var by = (R + r * Math.cos(tv)) * Math.sin(tu);
       var bz = r * Math.sin(tv);
       x = bx; y = by * 0.78 - bz * 0.62; z = by * 0.62 + bz * 0.78;
     } else if (kind === 2) {
+      // Braided Trefoil Knot
       var t = u * TAU, w = v * TAU, s = 0.34;
       var cx = (Math.sin(t) + 2.0 * Math.sin(2.0 * t)) * s;
       var cy = (Math.cos(t) - 2.0 * Math.cos(2.0 * t)) * s;
@@ -150,28 +144,31 @@
       if (nl < 0.01) { nx = 1; ny = 0; nl = 1; }
       nx /= nl; ny /= nl;
       var bx2 = ty * nz - tz * ny, by2 = tz * nx - tx * nz, bz2 = tx * ny - ty * nx;
-      var tr = 0.175 + 0.018 * Math.cos(w * 3.0);
+      var tr = 0.185 + 0.022 * Math.cos(w * 4.0);
       var cw = Math.cos(w) * tr, sw = Math.sin(w) * tr;
       x = cx + nx * cw + bx2 * sw; y = cy + ny * cw + by2 * sw; z = cz + nz * cw + bz2 * sw;
     } else if (kind === 3) {
-      var cu = u * TAU, cv = v * Math.PI - Math.PI * 0.5, e1 = 0.48, e2 = 0.48;
+      // Faceted Prism Crystal
+      var cu = u * TAU, cv = v * Math.PI - Math.PI * 0.5, e1 = 0.44, e2 = 0.44;
       var spow = function (val, e) { return (val < 0 ? -1 : 1) * Math.pow(Math.abs(val), e); };
       var sc = spow(Math.cos(cv), e1);
-      var px = sc * spow(Math.cos(cu), e2) * 1.02;
-      var py = spow(Math.sin(cv), e1) * 1.02;
-      var pz = sc * spow(Math.sin(cu), e2) * 1.02;
-      var tw = py * 0.72, ctw = Math.cos(tw), stw = Math.sin(tw);
+      var px = sc * spow(Math.cos(cu), e2) * 1.04;
+      var py = spow(Math.sin(cv), e1) * 1.04;
+      var pz = sc * spow(Math.sin(cu), e2) * 1.04;
+      var tw = py * 0.85, ctw = Math.cos(tw), stw = Math.sin(tw);
       x = px * ctw - pz * stw; y = py; z = px * stw + pz * ctw;
     } else if (kind === 4) {
+      // Twisted Möbius Infinity Ribbon
       var ru = u * TAU, rv = v * 2.0 - 1.0, rad = 0.88, half = 0.56, twist = ru * 1.5;
       var rx = (rad + rv * half * Math.cos(twist)) * Math.cos(ru);
       var ry = (rad + rv * half * Math.cos(twist)) * Math.sin(ru);
       var rz = rv * half * Math.sin(twist);
       x = rx * 0.96; y = ry * 0.72 - rz * 0.68; z = ry * 0.68 + rz * 0.72;
     } else {
+      // 3D Sinc Ripple Wave
       var gx = (u * 2.0 - 1.0) * 1.38, gz = (v * 2.0 - 1.0) * 1.38;
-      var d = Math.sqrt(gx * gx + gz * gz) * 4.2;
-      var gy = (d < 0.06 ? 1.0 : Math.sin(d) / d) * 0.88 - 0.16 + 0.12 * Math.cos(gx * 3.0 - gz * 2.5);
+      var d = Math.sqrt(gx * gx + gz * gz) * 4.4;
+      var gy = (d < 0.06 ? 1.0 : Math.sin(d) / d) * 0.92 - 0.14 + 0.14 * Math.cos(gx * 3.0 - gz * 2.5);
       x = gx; y = gy * 0.88 - gz * 0.25; z = gy * 0.25 + gz * 0.88;
     }
     return [x, y, z];
@@ -180,7 +177,7 @@
   function buildMeshData(kind, segU, segV) {
     var verts = new Float32Array((segU + 1) * (segV + 1) * 3);
     var norms = new Float32Array((segU + 1) * (segV + 1) * 3);
-    var eps = 0.005, p = 0;
+    var eps = 0.004, p = 0;
     for (var j = 0; j <= segV; j++) {
       var v = j / segV;
       for (var i = 0; i <= segU; i++) {
@@ -225,7 +222,7 @@
       var u = (i * 0.6180339887) % 1;
       var v = (i + 0.5) / count;
       var pt = evalManifold(kind, u, v);
-      var push = 1.14 + 0.30 * (((i * 73) % 100) / 100);
+      var push = 1.16 + 0.36 * (((i * 73) % 100) / 100);
       out[i * 3] = pt[0] * push;
       out[i * 3 + 1] = pt[1] * push;
       out[i * 3 + 2] = pt[2] * push;
@@ -234,130 +231,158 @@
   }
 
   /* -------------------------------------------------------------------
-     1. INTERACTIVE SCULPTURAL MORPHING HERO (Optimized WebGL 2)
+     1. ULTRA-CRISP INTERACTIVE MORPH HERO (Native High-DPI up to 2.5x)
      ------------------------------------------------------------------- */
   function createMorphHero(canvas, options) {
     if (!canvas) return null;
     options = options || {};
     var gl = getGL(canvas);
-    if (!gl) return { supported: false, shapes: SHAPE_NAMES, setShape: function () {}, setParams: function () {}, pulse: function () {}, dispose: function () {} };
+    if (!gl) return { supported: false, shapes: SHAPE_NAMES, setShape: function () {}, setParams: function () {}, setPalette: function () {}, pulse: function () {}, dispose: function () {} };
 
     var tier = getPerfTier();
-    var segU = tier === 'high' ? 48 : (tier === 'mid' ? 34 : 26);
-    var segV = tier === 'high' ? 34 : (tier === 'mid' ? 24 : 18);
-    var ptCount = tier === 'high' ? 140 : (tier === 'mid' ? 75 : 36);
-    var dprCap = tier === 'high' ? 1.5 : (tier === 'mid' ? 1.2 : 1.0);
-    var showParticles = tier !== 'low';
+    // High-resolution smooth sculptural meshes (crisp silhouette even on 4K/QHD OLED phones!)
+    var segU = tier === 'high' ? 68 : (tier === 'mid' ? 52 : 34);
+    var segV = tier === 'high' ? 46 : (tier === 'mid' ? 34 : 24);
+    var ptCount = tier === 'high' ? 220 : (tier === 'mid' ? 130 : 60);
+    // Razor-sharp native DPR cap up to 2.5 (no more blurry 1.0/1.2 upscaling!)
+    var dprCap = tier === 'high' ? 2.5 : (tier === 'mid' ? 2.25 : 1.5);
+    var showParticles = true;
     var showRings = true;
 
-    // 1. Lightweight Nebula Backdrop Shader
+    // 1. Crisp Deep-Space Vivid Nebula + Razor-Sharp Pinpoint Starfield
     var bgVs = 'attribute vec2 aPos; varying vec2 vUv; void main(){ vUv=aPos*0.5+0.5; gl_Position=vec4(aPos,0.0,1.0); }';
     var bgFs = [
-      'precision mediump float;',
+      'precision highp float;',
       'varying vec2 vUv;',
-      'uniform float uTime; uniform vec2 uMouse;',
+      'uniform float uTime; uniform vec2 uMouse; uniform vec3 uG1; uniform vec3 uG2; uniform float uPulse;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }',
       'void main(){',
       '  vec2 uv = vUv;',
-      '  float t = uTime * 0.22;',
-      '  vec3 base = mix(vec3(0.025,0.032,0.095), vec3(0.048,0.068,0.165), uv.y * 0.8 + 0.1);',
-      '  float a1 = exp(-pow(length(uv - vec2(0.76 + sin(t)*0.07 + uMouse.x*0.035, 0.56 + cos(t*0.8)*0.07)), 2.0) * 3.0);',
-      '  float a2 = exp(-pow(length(uv - vec2(0.24 - cos(t*0.7)*0.07, 0.34 + sin(t)*0.05)), 2.0) * 3.2);',
-      '  vec3 col = base + vec3(0.11,0.48,0.78)*a1*0.42 + vec3(0.32,0.18,0.72)*a2*0.40;',
+      '  float t = uTime * 0.25;',
+      '  vec3 base = mix(vec3(0.015,0.020,0.068), vec3(0.036,0.044,0.125), uv.y);',
+      '  float a1 = exp(-pow(length(uv - vec2(0.74 + sin(t)*0.07 + uMouse.x*0.04, 0.56 + cos(t*0.8)*0.07)), 2.0) * 3.8);',
+      '  float a2 = exp(-pow(length(uv - vec2(0.24 - cos(t*0.7)*0.07, 0.34 + sin(t)*0.05)), 2.0) * 4.0);',
+      '  float a3 = exp(-pow(length(uv - vec2(0.50, 0.50)), 2.0) * 5.2) * uPulse * 0.55;',
+      '  vec3 col = base + uG1 * a1 * 0.42 + uG2 * a2 * 0.38 + mix(uG1, uG2, 0.5) * a3;',
+      '  // Razor-sharp crisp pinpoint starfield',
+      '  vec2 sg = floor(uv * vec2(140.0, 90.0));',
+      '  vec2 sf = fract(uv * vec2(140.0, 90.0)) - 0.5;',
+      '  float h = hash(sg);',
+      '  if(h > 0.968){',
+      '    float tw = 0.55 + 0.45 * sin(uTime * 3.2 + h * 180.0);',
+      '    float st = smoothstep(0.18, 0.02, length(sf)) * tw;',
+      '    col += mix(vec3(0.85,0.94,1.0), uG1, 0.35) * st * 0.95;',
+      '  }',
       '  gl_FragColor = vec4(col, 1.0);',
       '}'
     ].join('\n');
 
-    // 2. Sculptural Solid Morphing Manifold with Interactive Twist & Ripple
+    // 2. Razor-Sharp High-Precision Iridescent Solid Morphing Manifold
     var meshVs = [
-      'precision mediump float;',
+      'precision highp float;',
       'attribute vec3 aPosA; attribute vec3 aPosB;',
       'attribute vec3 aNrmA; attribute vec3 aNrmB;',
       'attribute vec2 aUv;',
       'uniform float uMorph; uniform float uTime; uniform mat3 uRot;',
       'uniform float uAspect; uniform float uOffsetX; uniform float uOffsetY; uniform float uScale;',
       'uniform float uTwist; uniform float uWave; uniform float uPulse;',
-      'varying vec3 vNrm; varying vec3 vView; varying vec2 vUv; varying float vDisp;',
+      'varying vec3 vNrm; varying vec3 vView; varying vec2 vUv; varying float vDisp; varying float vPulseWave;',
       'void main(){',
       '  float m = uMorph * uMorph * (3.0 - 2.0 * uMorph);',
       '  vec3 p = mix(aPosA, aPosB, m);',
       '  vec3 n = normalize(mix(aNrmA, aNrmB, m));',
-      '  float swirl = sin(uMorph * 3.14159265) * 0.45 + uTwist * 1.15;',
-      '  float ang = p.y * swirl;',
+      '  // Smooth helical twist (dramatic yet clean, zero self-folding!)',
+      '  float swirl = sin(uMorph * 3.14159265) * 0.45 + uTwist * 1.05;',
+      '  float ang = p.y * swirl + uTwist * sin(uTime * 1.9) * 0.16;',
       '  float ca = cos(ang), sa = sin(ang);',
       '  p = vec3(p.x*ca - p.z*sa, p.y, p.x*sa + p.z*ca);',
       '  n = normalize(vec3(n.x*ca - n.z*sa, n.y, n.x*sa + n.z*ca));',
-      '  float breath = sin(uTime * 1.8 + p.x * 2.8 + p.y * 2.2) * (0.015 + uWave * 0.11);',
-      '  float ripple = sin(length(p.xz) * 7.0 - uTime * 7.0) * uPulse * 0.12;',
+      '  float breath = sin(uTime * 2.0 + p.x * 3.2 + p.y * 2.4) * (0.014 + uWave * 0.12);',
+      '  float pw = sin(length(p.xy) * 9.0 - uTime * 11.0);',
+      '  float ripple = pw * uPulse * 0.15;',
       '  p += n * (breath + ripple);',
-      '  vec3 r = uRot * (p * uScale * (1.0 + uPulse * 0.08));',
-      '  float z = r.z + 4.25;',
-      '  float fov = 1.82;',
+      '  vec3 r = uRot * (p * uScale * (1.0 + uPulse * 0.13));',
+      '  float z = r.z + 4.15;',
+      '  float fov = 1.84;',
       '  vec2 sc = vec2((r.x * fov / z) / max(0.75, uAspect * 0.72), (r.y * fov / z) * 0.94);',
       '  gl_Position = vec4(sc.x + uOffsetX, sc.y + uOffsetY, clamp(-r.z * 0.18, -0.95, 0.95), 1.0);',
       '  vNrm = normalize(uRot * n);',
-      '  vView = normalize(vec3(-r.x, -r.y, 4.25 - r.z));',
+      '  vView = normalize(vec3(-r.x, -r.y, 4.15 - r.z));',
       '  vUv = aUv;',
-      '  vDisp = p.y * 0.5 + 0.5 + uPulse * 0.35;',
+      '  vDisp = p.y * 0.5 + 0.5;',
+      '  vPulseWave = max(0.0, pw) * uPulse;',
       '}'
     ].join('\n');
 
     var meshFs = [
-      'precision mediump float;',
-      'varying vec3 vNrm; varying vec3 vView; varying vec2 vUv; varying float vDisp;',
-      'uniform float uTime; uniform float uPulse;',
+      'precision highp float;',
+      'varying vec3 vNrm; varying vec3 vView; varying vec2 vUv; varying float vDisp; varying float vPulseWave;',
+      'uniform float uTime; uniform float uPulse; uniform float uTwist;',
+      'uniform vec3 uCA; uniform vec3 uCB; uniform vec3 uCR;',
       'void main(){',
       '  vec3 N = normalize(gl_FrontFacing ? vNrm : -vNrm);',
       '  vec3 V = normalize(vView);',
-      '  float d1 = max(dot(N, normalize(vec3(0.65, 0.85, 0.75))), 0.0);',
-      '  float d2 = max(dot(N, normalize(vec3(-0.85, 0.2, 0.45))), 0.0);',
-      '  float sp = pow(max(dot(reflect(-normalize(vec3(0.65, 0.85, 0.75)), N), V), 0.0), 32.0);',
-      '  float fres = pow(1.0 - max(dot(N, V), 0.0), 2.4);',
-      '  vec3 irid = mix(vec3(0.18, 0.14, 0.68), vec3(0.04, 0.62, 0.85), clamp(vDisp + sin(uTime*0.6)*0.1, 0.0, 1.0));',
-      '  irid = mix(irid, vec3(0.76, 0.24, 0.68), fres * 0.55 + uPulse * 0.20);',
-      '  float gu = abs(fract(vUv.x * 16.0) - 0.5);',
-      '  float gv = abs(fract(vUv.y * 10.0) - 0.5);',
-      '  float line = 1.0 - smoothstep(0.015, 0.055, min(gu, gv));',
-      '  vec3 col = vec3(0.04, 0.06, 0.16) + irid * (0.24 + d1 * 0.62 + d2 * 0.22) + vec3(0.86, 0.94, 1.0) * sp * 0.58;',
-      '  col += mix(vec3(0.22, 0.86, 1.0), vec3(0.82, 0.40, 0.92), fres) * (fres * 0.68 + line * 0.16 + uPulse * 0.20);',
-      '  gl_FragColor = vec4(col, 0.95);',
+      '  vec3 L1 = normalize(vec3(0.7, 0.88, 0.78));',
+      '  vec3 L2 = normalize(vec3(-0.9, 0.25, 0.42));',
+      '  vec3 L3 = normalize(vec3(0.0, -0.85, 0.35));',
+      '  float d1 = max(dot(N, L1), 0.0);',
+      '  float d2 = max(dot(N, L2), 0.0);',
+      '  float d3 = max(dot(N, L3), 0.0);',
+      '  float sp1 = pow(max(dot(reflect(-L1, N), V), 0.0), 48.0);',
+      '  float sp2 = pow(max(dot(reflect(-L2, N), V), 0.0), 28.0);',
+      '  float fres = pow(1.0 - max(dot(N, V), 0.0), 2.3);',
+      '  // Rich multi-stop prismatic thin-film interference',
+      '  float band = clamp(vDisp * 0.8 + 0.2 * sin(vUv.x * 12.566 + uTime * 1.1 + uTwist * 4.0), 0.0, 1.0);',
+      '  vec3 irid = band < 0.5 ? mix(uCA, uCB, band * 2.0) : mix(uCB, uCR, (band - 0.5) * 2.0);',
+      '  // Ultra-crisp glowing precision wireframe contour lines',
+      '  float gu = abs(fract(vUv.x * 20.0) - 0.5);',
+      '  float gv = abs(fract(vUv.y * 14.0) - 0.5);',
+      '  float line = 1.0 - smoothstep(0.008, 0.032, min(gu, gv));',
+      '  vec3 col = vec3(0.03, 0.04, 0.12) + irid * (0.28 + d1 * 0.72 + d2 * 0.30 + d3 * 0.18);',
+      '  col += vec3(1.0, 0.98, 1.0) * sp1 * 0.85 + uCB * sp2 * 0.45;',
+      '  col += mix(uCB, uCR, fres) * (fres * 0.92 + line * 0.40);',
+      '  col += mix(vec3(1.0), uCR, 0.4) * (vPulseWave * 0.75 + uPulse * 0.18);',
+      '  gl_FragColor = vec4(col, 1.0);',
       '}'
     ].join('\n');
 
     var ringVs = [
-      'precision mediump float;',
+      'precision highp float;',
       'attribute vec3 aPos; uniform mat3 uRot; uniform float uAspect; uniform float uOffsetX; uniform float uOffsetY; uniform float uScale;',
       'void main(){',
-      '  vec3 r = uRot * (aPos * uScale); float z = r.z + 4.25; float fov = 1.82;',
+      '  vec3 r = uRot * (aPos * uScale); float z = r.z + 4.15; float fov = 1.84;',
       '  vec2 sc = vec2((r.x * fov / z) / max(0.75, uAspect * 0.72), (r.y * fov / z) * 0.94);',
-      '  gl_Position = vec4(sc.x + uOffsetX, sc.y + uOffsetY, 0.2, 1.0);',
+      '  gl_Position = vec4(sc.x + uOffsetX, sc.y + uOffsetY, 0.15, 1.0);',
       '}'
     ].join('\n');
-    var ringFs = 'precision mediump float; uniform vec4 uCol; void main(){ gl_FragColor = uCol; }';
+    var ringFs = 'precision highp float; uniform vec4 uCol; void main(){ gl_FragColor = uCol; }';
 
     var ptVs = [
-      'precision mediump float;',
+      'precision highp float;',
       'attribute vec3 aA; attribute vec3 aB; attribute float aR;',
-      'uniform float uMorph; uniform float uTime; uniform float uPtScale;',
+      'uniform float uMorph; uniform float uTime; uniform float uPtScale; uniform float uPulse;',
       'uniform mat3 uRot; uniform float uAspect; uniform float uOffsetX; uniform float uOffsetY; uniform float uScale;',
       'varying float vA; varying float vR;',
       'void main(){',
       '  float m = uMorph * uMorph * (3.0 - 2.0 * uMorph);',
       '  vec3 p = mix(aA, aB, m);',
-      '  p += vec3(sin(uTime + aR*20.0), cos(uTime*0.8 + aR*14.0), sin(uTime*1.1 + aR*9.0)) * 0.045;',
-      '  vec3 r = uRot * (p * uScale); float z = r.z + 4.25; float fov = 1.82;',
+      '  p *= (1.0 + uPulse * 0.34);',
+      '  p += vec3(sin(uTime*1.3 + aR*20.0), cos(uTime*0.9 + aR*14.0), sin(uTime*1.2 + aR*9.0)) * 0.055;',
+      '  vec3 r = uRot * (p * uScale); float z = r.z + 4.15; float fov = 1.84;',
       '  vec2 sc = vec2((r.x * fov / z) / max(0.75, uAspect * 0.72), (r.y * fov / z) * 0.94);',
       '  gl_Position = vec4(sc.x + uOffsetX, sc.y + uOffsetY, 0.0, 1.0);',
-      '  gl_PointSize = clamp((5.5 + aR * 4.5) * uPtScale / z, 1.5, 11.0);',
-      '  vA = 0.35 + 0.55 * (0.5 + 0.5 * sin(uTime * 2.2 + aR * 18.0)); vR = aR;',
+      '  gl_PointSize = clamp((4.8 + aR * 5.2 + uPulse * 3.5) * uPtScale / z, 1.5, 14.0);',
+      '  vA = 0.45 + 0.55 * (0.5 + 0.5 * sin(uTime * 2.8 + aR * 18.0)); vR = aR;',
       '}'
     ].join('\n');
     var ptFs = [
-      'precision mediump float; varying float vA; varying float vR;',
+      'precision highp float; varying float vA; varying float vR; uniform vec3 uCB; uniform vec3 uCR;',
       'void main(){',
       '  vec2 c = gl_PointCoord - 0.5; float d = dot(c, c); if(d > 0.25) discard;',
-      '  float g = exp(-d * 14.0);',
-      '  vec3 col = mix(vec3(0.32, 0.90, 1.0), vec3(0.78, 0.50, 1.0), vR);',
-      '  gl_FragColor = vec4(col, g * vA);',
+      '  float core = smoothstep(0.06, 0.0, d);',
+      '  float glow = exp(-d * 14.0);',
+      '  vec3 col = mix(uCB, uCR, vR) * glow + vec3(1.0) * core * 0.85;',
+      '  gl_FragColor = vec4(col, (glow * 0.85 + core * 0.4) * vA);',
       '}'
     ].join('\n');
 
@@ -365,21 +390,18 @@
     var pMesh = createProgram(gl, meshVs, meshFs);
     var pRing = createProgram(gl, ringVs, ringFs);
     var pPt = createProgram(gl, ptVs, ptFs);
-    if (!pBg || !pMesh || !pRing || !pPt) return { supported: false, shapes: SHAPE_NAMES, setShape: function () {}, setParams: function () {}, pulse: function () {}, dispose: function () {} };
+    if (!pBg || !pMesh || !pRing || !pPt) return { supported: false, shapes: SHAPE_NAMES, setShape: function () {}, setParams: function () {}, setPalette: function () {}, pulse: function () {}, dispose: function () {} };
 
-    // CACHE ALL UNIFORM & ATTRIBUTE LOCATIONS ONCE
-    var uBg = cacheUniforms(gl, pBg, ['uTime', 'uMouse']);
+    var uBg = cacheUniforms(gl, pBg, ['uTime', 'uMouse', 'uG1', 'uG2', 'uPulse']);
     var aBg = cacheAttribs(gl, pBg, ['aPos']);
-    var uMesh = cacheUniforms(gl, pMesh, ['uMorph', 'uTime', 'uRot', 'uAspect', 'uOffsetX', 'uOffsetY', 'uScale', 'uTwist', 'uWave', 'uPulse']);
+    var uMesh = cacheUniforms(gl, pMesh, ['uMorph', 'uTime', 'uRot', 'uAspect', 'uOffsetX', 'uOffsetY', 'uScale', 'uTwist', 'uWave', 'uPulse', 'uCA', 'uCB', 'uCR']);
     var aMesh = cacheAttribs(gl, pMesh, ['aPosA', 'aPosB', 'aNrmA', 'aNrmB', 'aUv']);
     var uRing = cacheUniforms(gl, pRing, ['uRot', 'uAspect', 'uOffsetX', 'uOffsetY', 'uScale', 'uCol']);
     var aRing = cacheAttribs(gl, pRing, ['aPos']);
-    var uPt = cacheUniforms(gl, pPt, ['uMorph', 'uTime', 'uPtScale', 'uRot', 'uAspect', 'uOffsetX', 'uOffsetY', 'uScale']);
+    var uPt = cacheUniforms(gl, pPt, ['uMorph', 'uTime', 'uPtScale', 'uPulse', 'uRot', 'uAspect', 'uOffsetX', 'uOffsetY', 'uScale', 'uCB', 'uCR']);
     var aPt = cacheAttribs(gl, pPt, ['aA', 'aB', 'aR']);
 
-    // Build manifolds lazily on init once
-    var meshes = [];
-    var pClouds = [];
+    var meshes = [], pClouds = [];
     for (var k = 0; k < 6; k++) {
       meshes.push(buildMeshData(k, segU, segV));
       pClouds.push(sampleAuraParticles(k, ptCount));
@@ -412,8 +434,9 @@
     var bPosB = mkBuf(meshes[0].pos, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
     var bNrmA = mkBuf(meshes[0].nrm, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
     var bNrmB = mkBuf(meshes[0].nrm, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
-    var ring1Buf = mkBuf(buildRingVerts(1.66, 72, 0.35, 0.18));
-    var ring2Buf = mkBuf(buildRingVerts(1.90, 72, -0.45, -0.32));
+    var ring1Buf = mkBuf(buildRingVerts(1.60, 96, 0.35, 0.18));
+    var ring2Buf = mkBuf(buildRingVerts(1.86, 96, -0.45, -0.32));
+    var ring3Buf = mkBuf(buildRingVerts(1.42, 96, 0.85, -0.40));
     var bPtA = mkBuf(pClouds[0], gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
     var bPtB = mkBuf(pClouds[0], gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
     var ptRand = new Float32Array(ptCount);
@@ -428,14 +451,9 @@
     var lastFrame = t0, slowCount = 0;
     var aspect = 1.4, dpr = 1;
     var matTmp = new Float32Array(9), matRing = new Float32Array(9);
+    var pal = PALETTES[options.palette] || PALETTES.prism;
 
-    // Interactive parameters
-    var params = {
-      twist: 0.0,
-      wave: 0.15,
-      spin: 1.0,
-      pulse: 0.0
-    };
+    var params = { twist: 0.0, wave: 0.22, spin: 1.0, pulse: 0.0 };
 
     function bindAt(loc, buf, size) {
       if (loc < 0) return;
@@ -447,8 +465,8 @@
     function resize() {
       var rect = canvas.parentElement.getBoundingClientRect();
       dpr = Math.min(dprCap, window.devicePixelRatio || 1);
-      var w = Math.max(200, Math.round(rect.width * dpr));
-      var h = Math.max(160, Math.round(rect.height * dpr));
+      var w = Math.max(240, Math.round(rect.width * dpr));
+      var h = Math.max(200, Math.round(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w; canvas.height = h;
       }
@@ -458,7 +476,7 @@
 
     function setShape(idx) {
       idx = ((idx % meshes.length) + meshes.length) % meshes.length;
-      if (idx === targetIdx && morphT >= 1.0) { params.pulse = 1.0; return; }
+      if (idx === targetIdx && morphT >= 1.0) { pulse(); return; }
       gl.bindBuffer(gl.ARRAY_BUFFER, bPosA); gl.bufferSubData(gl.ARRAY_BUFFER, 0, meshes[targetIdx].pos);
       gl.bindBuffer(gl.ARRAY_BUFFER, bNrmA); gl.bufferSubData(gl.ARRAY_BUFFER, 0, meshes[targetIdx].nrm);
       gl.bindBuffer(gl.ARRAY_BUFFER, bPtA);  gl.bufferSubData(gl.ARRAY_BUFFER, 0, pClouds[targetIdx]);
@@ -467,9 +485,25 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, bNrmB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, meshes[targetIdx].nrm);
       gl.bindBuffer(gl.ARRAY_BUFFER, bPtB);  gl.bufferSubData(gl.ARRAY_BUFFER, 0, pClouds[targetIdx]);
       morphT = 0.0; morphStart = performance.now(); lastAuto = morphStart;
-      params.pulse = Math.min(1.0, params.pulse + 0.65);
+      params.pulse = Math.min(1.0, params.pulse + 0.72);
       if (options.onShapeChange) options.onShapeChange(targetIdx, SHAPE_NAMES[targetIdx], true);
       if (reduceMotion()) { morphT = 1.0; params.pulse = 0; renderFrame(performance.now()); }
+      else start();
+    }
+
+    function setPalette(key) {
+      if (PALETTES[key]) {
+        pal = PALETTES[key];
+        params.pulse = Math.min(1.0, params.pulse + 0.55);
+        if (options.onPaletteChange) options.onPaletteChange(key);
+        renderFrame(performance.now());
+      }
+    }
+
+    function pulse() {
+      params.pulse = 1.0;
+      velY += 0.065;
+      if (reduceMotion()) renderFrame(performance.now());
       else start();
     }
 
@@ -479,26 +513,24 @@
       var dt = Math.min(0.05, Math.max(0.008, (now - lastFrame) * 0.001));
       lastFrame = now;
 
-      // Adaptive performance governor: shed particle pass on sluggish devices
-      if (dt > 0.038 && !dragging && !reduceMotion()) {
+      // Adaptive performance guard — only step down if sustained frames lag > 42ms
+      if (dt > 0.042 && !dragging && !reduceMotion()) {
         slowCount++;
-        if (slowCount > 12) { showParticles = false; }
-        if (slowCount > 28) { showRings = false; }
-      } else if (slowCount > 0) {
-        slowCount = Math.max(0, slowCount - 1);
-      }
+        if (slowCount === 18 && dprCap > 1.5) { dprCap = 1.5; resize(); }
+        if (slowCount === 36) showParticles = false;
+      } else if (slowCount > 0) slowCount = Math.max(0, slowCount - 1);
 
       if (morphT < 1.0) {
-        morphT = Math.min(1.0, (now - morphStart) / 1200);
-      } else if (!reduceMotion() && options.autoCycle !== false && now - lastAuto > 6500 && !dragging) {
+        morphT = Math.min(1.0, (now - morphStart) / 1150);
+      } else if (!reduceMotion() && options.autoCycle !== false && now - lastAuto > 7600 && !dragging) {
         setShape((targetIdx + 1) % meshes.length);
       }
 
-      if (params.pulse > 0.005) params.pulse *= Math.pow(0.08, dt);
+      if (params.pulse > 0.004) params.pulse *= Math.pow(0.09, dt);
       else params.pulse = 0;
 
       if (!dragging && !reduceMotion()) {
-        rotY += (0.0045 * params.spin) + velY;
+        rotY += (0.0055 * params.spin) + velY;
         velY *= 0.92;
         rotX += (targetRotX - rotX) * 0.06;
       }
@@ -506,23 +538,26 @@
       var isWide = aspect > 1.28;
       var offX = isWide ? (options.offsetDesktop || 0.40) : 0.0;
       var offY = isWide ? 0.0 : (options.offsetMobile !== undefined ? options.offsetMobile : 0.08);
-      var scale = isWide ? (options.scaleDesktop || 0.90) : (options.scaleMobile || 0.78);
+      var scale = isWide ? (options.scaleDesktop || 0.92) : (options.scaleMobile || 0.80);
       rotMat3(rotY + mouseX * 0.25, rotX + mouseY * 0.14, matTmp);
 
-      gl.clearColor(0.025, 0.032, 0.095, 1.0);
+      gl.clearColor(0.015, 0.020, 0.068, 1.0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-      // Backdrop
+      // 1. Crisp starfield + vivid nebula
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
       gl.useProgram(pBg);
       bindAt(aBg.aPos, quadBuf, 2);
       gl.uniform1f(uBg.uTime, reduceMotion() ? 0.8 : elapsed);
       gl.uniform2f(uBg.uMouse, mouseX, mouseY);
+      gl.uniform3f(uBg.uG1, pal.g1[0], pal.g1[1], pal.g1[2]);
+      gl.uniform3f(uBg.uG2, pal.g2[0], pal.g2[1], pal.g2[2]);
+      gl.uniform1f(uBg.uPulse, params.pulse);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-      // Solid morphing manifold
+      // 2. Ultra-crisp prismatic solid manifold
       gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.disable(gl.BLEND);
       gl.useProgram(pMesh);
       bindAt(aMesh.aPosA, bPosA, 3);
       bindAt(aMesh.aPosB, bPosB, 3);
@@ -540,44 +575,58 @@
       gl.uniform1f(uMesh.uTwist, params.twist);
       gl.uniform1f(uMesh.uWave, params.wave);
       gl.uniform1f(uMesh.uPulse, params.pulse);
+      gl.uniform3f(uMesh.uCA, pal.a[0], pal.a[1], pal.a[2]);
+      gl.uniform3f(uMesh.uCB, pal.b[0], pal.b[1], pal.b[2]);
+      gl.uniform3f(uMesh.uCR, pal.r[0], pal.r[1], pal.r[2]);
       gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
 
-      // Orbital rings
+      // 3. Triple glowing orbital gyroscope rings (expand on pulse!)
       if (showRings) {
-        gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        var rScale = scale * (1.0 + params.pulse * 0.22);
+        gl.enable(gl.BLEND); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
         gl.useProgram(pRing);
-        rotMat3(-elapsed * 0.24 + mouseX * 0.16, 0.25 + Math.sin(elapsed * 0.4) * 0.14, matRing);
-        bindAt(aRing.aPos, ring1Buf, 3);
-        gl.uniformMatrix3fv(uRing.uRot, false, matRing);
         gl.uniform1f(uRing.uAspect, aspect);
         gl.uniform1f(uRing.uOffsetX, offX);
         gl.uniform1f(uRing.uOffsetY, offY);
-        gl.uniform1f(uRing.uScale, scale);
-        gl.uniform4f(uRing.uCol, 0.35, 0.88, 1.0, 0.34);
-        gl.drawArrays(gl.LINE_LOOP, 0, 72);
+        gl.uniform1f(uRing.uScale, rScale);
 
-        rotMat3(elapsed * 0.18 - mouseX * 0.12, -0.35 + Math.cos(elapsed * 0.35) * 0.12, matRing);
+        rotMat3(-elapsed * 0.30 + mouseX * 0.16, 0.25 + Math.sin(elapsed * 0.4) * 0.14, matRing);
+        bindAt(aRing.aPos, ring1Buf, 3);
+        gl.uniformMatrix3fv(uRing.uRot, false, matRing);
+        gl.uniform4f(uRing.uCol, pal.b[0], pal.b[1], pal.b[2], 0.55 + params.pulse * 0.3);
+        gl.drawArrays(gl.LINE_LOOP, 0, 96);
+
+        rotMat3(elapsed * 0.22 - mouseX * 0.12, -0.35 + Math.cos(elapsed * 0.35) * 0.12, matRing);
         bindAt(aRing.aPos, ring2Buf, 3);
         gl.uniformMatrix3fv(uRing.uRot, false, matRing);
-        gl.uniform4f(uRing.uCol, 0.68, 0.48, 1.0, 0.26);
-        gl.drawArrays(gl.LINE_LOOP, 0, 72);
+        gl.uniform4f(uRing.uCol, pal.r[0], pal.r[1], pal.r[2], 0.44 + params.pulse * 0.3);
+        gl.drawArrays(gl.LINE_LOOP, 0, 96);
+
+        rotMat3(elapsed * 0.42, 0.68 + Math.sin(elapsed * 0.55) * 0.2, matRing);
+        bindAt(aRing.aPos, ring3Buf, 3);
+        gl.uniformMatrix3fv(uRing.uRot, false, matRing);
+        gl.uniform4f(uRing.uCol, pal.a[0], pal.a[1], pal.a[2], 0.38 + params.pulse * 0.35);
+        gl.drawArrays(gl.LINE_LOOP, 0, 96);
       }
 
-      // Sparkling particles
+      // 4. Crisp sparkling star-aura particles
       if (showParticles) {
-        gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        gl.enable(gl.BLEND); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
         gl.useProgram(pPt);
         bindAt(aPt.aA, bPtA, 3);
         bindAt(aPt.aB, bPtB, 3);
         bindAt(aPt.aR, bPtR, 1);
         gl.uniform1f(uPt.uMorph, morphT);
         gl.uniform1f(uPt.uTime, reduceMotion() ? 0.0 : elapsed);
-        gl.uniform1f(uPt.uPtScale, dpr * (tier === 'high' ? 1.45 : 1.2));
+        gl.uniform1f(uPt.uPtScale, dpr * 1.15);
+        gl.uniform1f(uPt.uPulse, params.pulse);
         gl.uniformMatrix3fv(uPt.uRot, false, matTmp);
         gl.uniform1f(uPt.uAspect, aspect);
         gl.uniform1f(uPt.uOffsetX, offX);
         gl.uniform1f(uPt.uOffsetY, offY);
         gl.uniform1f(uPt.uScale, scale);
+        gl.uniform3f(uPt.uCB, pal.b[0], pal.b[1], pal.b[2]);
+        gl.uniform3f(uPt.uCR, pal.r[0], pal.r[1], pal.r[2]);
         gl.drawArrays(gl.POINTS, 0, ptCount);
       }
       gl.depthMask(true);
@@ -602,40 +651,42 @@
       mouseY = -(((e.clientY - r.top) / r.height) * 2 - 1);
       if (dragging) {
         var dx = e.clientX - lastPX, dy = e.clientY - lastPY;
-        rotY += dx * 0.011;
-        rotX = Math.max(-1.25, Math.min(1.25, rotX + dy * 0.009));
-        targetRotX = rotX; velY = dx * 0.0018;
+        rotY += dx * 0.012;
+        rotX = Math.max(-1.25, Math.min(1.25, rotX + dy * 0.010));
+        targetRotX = rotX; velY = dx * 0.002;
         lastPX = e.clientX; lastPY = e.clientY;
+        lastAuto = performance.now();
         if (reduceMotion()) renderFrame(performance.now());
       }
     }
     function onPointerDown(e) {
       if (e.target.closest('a,button,input,select,textarea')) return;
       dragging = true; lastPX = e.clientX; lastPY = e.clientY;
-      params.pulse = Math.min(1.0, params.pulse + 0.35);
+      params.pulse = Math.min(1.0, params.pulse + 0.45);
+      lastAuto = performance.now();
     }
     function onPointerUp() { dragging = false; }
+    function onDblClick(e) {
+      if (e.target.closest('a,button,input,select,textarea')) return;
+      setShape((targetIdx + 1) % meshes.length);
+    }
 
     host.addEventListener('pointermove', onPointerMove, { passive: true });
     host.addEventListener('pointerdown', onPointerDown, { passive: true });
+    host.addEventListener('dblclick', onDblClick, { passive: true });
     window.addEventListener('pointerup', onPointerUp, { passive: true });
 
     var ro = null;
     if ('ResizeObserver' in window) {
-      ro = new ResizeObserver(function () { resize(); if (reduceMotion() || !rafId) renderFrame(performance.now()); });
+      ro = new ResizeObserver(function () { resize(); renderFrame(performance.now()); });
       ro.observe(canvas.parentElement);
-    } else {
-      window.addEventListener('resize', resize, { passive: true });
-    }
+    } else window.addEventListener('resize', resize, { passive: true });
     var onVis = function () { visible = !document.hidden; if (visible) start(); };
     document.addEventListener('visibilitychange', onVis);
 
     var io = null;
     if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(function (en) {
-        inView = en[0].isIntersecting;
-        if (inView) start();
-      }, { threshold: 0.02 });
+      io = new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) start(); }, { threshold: 0.02 });
       io.observe(canvas.parentElement);
     }
 
@@ -647,21 +698,19 @@
     return {
       supported: true,
       shapes: SHAPE_NAMES,
+      palettes: Object.keys(PALETTES),
       setShape: setShape,
       nextShape: function () { setShape((targetIdx + 1) % meshes.length); },
+      setPalette: setPalette,
       setParams: function (p) {
         if (!p) return;
         if (p.twist !== undefined) params.twist = p.twist;
         if (p.wave !== undefined) params.wave = p.wave;
         if (p.spin !== undefined) params.spin = p.spin;
-        if (reduceMotion() || !rafId) renderFrame(performance.now());
+        lastAuto = performance.now();
+        renderFrame(performance.now());
       },
-      pulse: function () {
-        params.pulse = 1.0;
-        velY += 0.04;
-        if (reduceMotion()) renderFrame(performance.now());
-        else start();
-      },
+      pulse: pulse,
       dispose: function () {
         disposed = true;
         if (rafId) cancelAnimationFrame(rafId);
@@ -670,20 +719,15 @@
         else window.removeEventListener('resize', resize);
         host.removeEventListener('pointermove', onPointerMove);
         host.removeEventListener('pointerdown', onPointerDown);
+        host.removeEventListener('dblclick', onDblClick);
         window.removeEventListener('pointerup', onPointerUp);
         document.removeEventListener('visibilitychange', onVis);
-        [quadBuf, uvBuf, idxBuf, bPosA, bPosB, bNrmA, bNrmB, ring1Buf, ring2Buf, bPtA, bPtB, bPtR].forEach(function (b) { gl.deleteBuffer(b); });
+        [quadBuf, uvBuf, idxBuf, bPosA, bPosB, bNrmA, bNrmB, ring1Buf, ring2Buf, ring3Buf, bPtA, bPtB, bPtR].forEach(function (b) { gl.deleteBuffer(b); });
         [pBg, pMesh, pRing, pPt].forEach(function (p) { gl.deleteProgram(p); });
       }
     };
   }
 
-  /* -------------------------------------------------------------------
-     2. TOOL HERO STAGE — ZERO-WEBGL LIGHTWEIGHT REPLACEMENT
-        Previously ran a full-screen WebGL 2 fragment loop on ALL 21 tool
-        pages, draining battery and stealing WebGL contexts from real labs.
-        Now we let crisp CSS/SVG layered ambient graphics handle heroes!
-     ------------------------------------------------------------------- */
   function createToolStageCanvas(canvas, toolId, category) {
     if (canvas && canvas.parentElement) {
       canvas.parentElement.setAttribute('data-domain', toolId || category || 'default');
@@ -691,12 +735,10 @@
     }
     return { dispose: function () {} };
   }
-  function createAuroraBanner(canvas, category) {
-    return createToolStageCanvas(canvas, '', category);
-  }
+  function createAuroraBanner(canvas, category) { return createToolStageCanvas(canvas, '', category); }
 
   /* -------------------------------------------------------------------
-     3. OPTIMIZED 3D MATHEMATICAL SURFACE LAB (Cached uniforms + RO)
+     3. ULTRA-CRISP COLORFUL 3D SURFACE LAB (High-DPI up to 2.5x)
      ------------------------------------------------------------------- */
   function createSurfaceLab(canvas, options) {
     if (!canvas) return null;
@@ -705,14 +747,14 @@
     if (!gl) {
       var msg = document.createElement('div');
       msg.style.cssText = 'color:#cbd5e1;text-align:center;padding:30px;font-size:.86rem;';
-      msg.textContent = 'WebGL 3D is not available in this browser. Use the 2D view to keep exploring.';
+      msg.textContent = 'WebGL 3D is not available in this browser.';
       canvas.parentElement.appendChild(msg);
       return { supported: false, update: function () {}, resize: function () {}, dispose: function () {} };
     }
 
     var tier = getPerfTier();
-    var N = tier === 'high' ? 38 : (tier === 'mid' ? 28 : 20);
-    var dprCap = tier === 'high' ? 1.5 : 1.15;
+    var N = tier === 'high' ? 48 : (tier === 'mid' ? 38 : 26);
+    var dprCap = tier === 'high' ? 2.5 : (tier === 'mid' ? 2.0 : 1.5);
     var state = {
       preset: options.preset || 'ripple',
       amp: options.amp !== undefined ? options.amp : 1.0,
@@ -725,12 +767,12 @@
     };
 
     var vs = [
-      'precision mediump float;',
+      'precision highp float;',
       'attribute vec3 aPos; attribute vec3 aNrm;',
       'uniform mat3 uRot; uniform float uAspect;',
       'varying float vH; varying vec3 vN; varying vec2 vXZ;',
       'void main(){',
-      '  vec3 r = uRot * aPos; float z = r.z + 4.35; float fov = 1.72;',
+      '  vec3 r = uRot * aPos; float z = r.z + 4.25; float fov = 1.76;',
       '  gl_Position = vec4((r.x*fov/z)/max(0.82, uAspect*0.74), (r.y*fov/z)*0.96, clamp(-r.z*0.18, -0.95, 0.95), 1.0);',
       '  vH = clamp((aPos.y + 1.15) / 2.3, 0.0, 1.0);',
       '  vN = normalize(uRot * aNrm); vXZ = aPos.xz;',
@@ -738,19 +780,25 @@
     ].join('\n');
 
     var fs = [
-      'precision mediump float;',
+      'precision highp float;',
       'varying float vH; varying vec3 vN; varying vec2 vXZ;',
       'void main(){',
       '  vec3 N = normalize(gl_FrontFacing ? vN : -vN);',
       '  vec3 L = normalize(vec3(0.6, 0.9, 0.7)); vec3 V = vec3(0.0, 0.0, 1.0);',
-      '  float diff = 0.45 + 0.55 * max(dot(N, L), 0.0);',
-      '  float spec = pow(max(dot(reflect(-L, N), V), 0.0), 22.0);',
-      '  vec3 c0 = vec3(0.28, 0.20, 0.85); vec3 c1 = vec3(0.04, 0.74, 0.90);',
-      '  vec3 c2 = vec3(0.10, 0.86, 0.58); vec3 c3 = vec3(0.99, 0.72, 0.20);',
-      '  vec3 base = vH < 0.35 ? mix(c0,c1,vH/0.35) : (vH < 0.72 ? mix(c1,c2,(vH-0.35)/0.37) : mix(c2,c3,(vH-0.72)/0.28));',
+      '  float diff = 0.42 + 0.58 * max(dot(N, L), 0.0);',
+      '  float spec = pow(max(dot(reflect(-L, N), V), 0.0), 32.0);',
+      '  float fres = pow(1.0 - max(dot(N, V), 0.0), 2.5);',
+      '  // Vivid 5-stop rainbow scientific color ramp',
+      '  vec3 c0 = vec3(0.36, 0.14, 0.96);',
+      '  vec3 c1 = vec3(0.00, 0.78, 1.00);',
+      '  vec3 c2 = vec3(0.08, 0.96, 0.58);',
+      '  vec3 c3 = vec3(1.00, 0.80, 0.12);',
+      '  vec3 c4 = vec3(1.00, 0.22, 0.58);',
+      '  vec3 base = vH < 0.25 ? mix(c0,c1,vH/0.25) : (vH < 0.50 ? mix(c1,c2,(vH-0.25)/0.25) : (vH < 0.75 ? mix(c2,c3,(vH-0.50)/0.25) : mix(c3,c4,(vH-0.75)/0.25)));',
       '  float gx = abs(fract(vXZ.x * 3.0) - 0.5); float gz = abs(fract(vXZ.y * 3.0) - 0.5);',
-      '  float grid = 1.0 - smoothstep(0.03, 0.09, min(gx, gz));',
-      '  gl_FragColor = vec4(base * diff + vec3(1.0) * spec * 0.42 + vec3(0.9, 0.97, 1.0) * grid * 0.26, 0.95);',
+      '  float grid = 1.0 - smoothstep(0.015, 0.055, min(gx, gz));',
+      '  vec3 col = base * diff + vec3(1.0) * spec * 0.58 + vec3(0.95, 0.99, 1.0) * grid * 0.34 + vec3(0.6, 0.9, 1.0) * fres * 0.26;',
+      '  gl_FragColor = vec4(col, 1.0);',
       '}'
     ].join('\n');
 
@@ -772,31 +820,29 @@
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(triIdx), gl.STATIC_DRAW);
 
-    var verts = new Float32Array(N * N * 3);
-    var norms = new Float32Array(N * N * 3);
-    var vBuf = gl.createBuffer();
-    var nBuf = gl.createBuffer();
+    var verts = new Float32Array(N * N * 3), norms = new Float32Array(N * N * 3);
+    var vBuf = gl.createBuffer(), nBuf = gl.createBuffer();
     var matTmp = new Float32Array(9);
 
     function evalY(x, z) {
       var rr = Math.sqrt(x * x + z * z), y = 0;
       if (state.preset === 'ripple') {
         var d = rr * state.freq * 2.0;
-        y = (d < 0.04 ? 1 : Math.sin(d) / d) * state.amp * 1.15;
+        y = (d < 0.04 ? 1 : Math.sin(d) / d) * state.amp * 1.18;
       } else if (state.preset === 'saddle') {
         y = (x * x - z * z) * 0.34 * state.amp;
       } else if (state.preset === 'wave') {
-        y = Math.sin(x * state.freq) * Math.cos(z * state.freq) * 0.65 * state.amp;
+        y = Math.sin(x * state.freq) * Math.cos(z * state.freq) * 0.68 * state.amp;
       } else if (state.preset === 'bowl') {
         y = (state.a * x * x + state.b * x * z + state.c * z * z) * 0.24 * state.amp - 0.55;
       } else {
-        y = Math.sin(x * state.freq + z * state.freq * 0.8) * 0.55 * state.amp;
+        y = Math.sin(x * state.freq + z * state.freq * 0.8) * 0.58 * state.amp;
       }
-      return Math.max(-1.4, Math.min(1.4, y));
+      return Math.max(-1.45, Math.min(1.45, y));
     }
 
     function rebuildMesh() {
-      var k = 0, eps = 0.05;
+      var k = 0, eps = 0.045;
       for (var r = 0; r < N; r++) {
         var z = (r / (N - 1) - 0.5) * 3.0;
         for (var c = 0; c < N; c++) {
@@ -810,10 +856,8 @@
           k += 3;
         }
       }
-      gl.bindBuffer(gl.ARRAY_BUFFER, vBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, verts, gl.DYNAMIC_DRAW);
-      gl.bindBuffer(gl.ARRAY_BUFFER, nBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, norms, gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, vBuf); gl.bufferData(gl.ARRAY_BUFFER, verts, gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, nBuf); gl.bufferData(gl.ARRAY_BUFFER, norms, gl.DYNAMIC_DRAW);
     }
 
     var aspect = 1.4, dragging = false, lx = 0, ly = 0, disposed = false, inView = true, raf = null;
@@ -822,8 +866,8 @@
       var rect = canvas.parentElement.getBoundingClientRect();
       if (rect.width < 10 || rect.height < 10) return;
       var dpr = Math.min(dprCap, window.devicePixelRatio || 1);
-      var w = Math.max(200, Math.round(rect.width * dpr));
-      var h = Math.max(160, Math.round(rect.height * dpr));
+      var w = Math.max(240, Math.round(rect.width * dpr));
+      var h = Math.max(180, Math.round(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       aspect = w / h;
       gl.viewport(0, 0, w, h);
@@ -831,17 +875,14 @@
 
     function draw() {
       if (disposed) return;
-      gl.clearColor(0.032, 0.042, 0.105, 1.0);
+      gl.clearColor(0.025, 0.032, 0.095, 1.0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
       gl.useProgram(prog);
       gl.bindBuffer(gl.ARRAY_BUFFER, vBuf);
-      gl.enableVertexAttribArray(aPos);
-      gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, nBuf);
-      gl.enableVertexAttribArray(aNrm);
-      gl.vertexAttribPointer(aNrm, 3, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(aNrm); gl.vertexAttribPointer(aNrm, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
       gl.uniformMatrix3fv(uLoc.uRot, false, rotMat3(state.rotY, state.rotX, matTmp));
       gl.uniform1f(uLoc.uAspect, aspect);
@@ -850,7 +891,7 @@
 
     function loop() {
       if (disposed || !inView || document.hidden || !state.autoSpin) { raf = null; return; }
-      if (!dragging && !reduceMotion()) state.rotY += 0.005;
+      if (!dragging && !reduceMotion()) state.rotY += 0.0055;
       draw();
       raf = requestAnimationFrame(loop);
     }
@@ -870,33 +911,21 @@
     canvas.addEventListener('pointermove', onPM);
 
     var ro = null;
-    if ('ResizeObserver' in window) {
-      ro = new ResizeObserver(function () { resize(); draw(); });
-      ro.observe(canvas.parentElement);
-    } else {
-      window.addEventListener('resize', resize, { passive: true });
-    }
+    if ('ResizeObserver' in window) { ro = new ResizeObserver(function () { resize(); draw(); }); ro.observe(canvas.parentElement); }
+    else window.addEventListener('resize', resize, { passive: true });
     var onVis = function () { if (!document.hidden) start(); };
     document.addEventListener('visibilitychange', onVis);
 
     var io = null;
     if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(function (en) {
-        inView = en[0].isIntersecting;
-        if (inView) { draw(); start(); }
-      }, { threshold: 0.02 });
+      io = new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) { draw(); start(); } }, { threshold: 0.02 });
       io.observe(canvas);
     }
 
     rebuildMesh(); resize(); draw(); start();
-
     return {
       supported: true,
-      update: function (patch) {
-        Object.assign(state, patch || {});
-        rebuildMesh(); draw();
-        if (state.autoSpin) start();
-      },
+      update: function (patch) { Object.assign(state, patch || {}); rebuildMesh(); draw(); if (state.autoSpin) start(); },
       resize: function () { resize(); draw(); },
       dispose: function () {
         disposed = true;
@@ -914,7 +943,7 @@
   }
 
   /* -------------------------------------------------------------------
-     4. ZERO-REFLOW 2D-CANVAS 3D PROJECTION SCENE (Trig, Matrix, Prob, Speed)
+     4. HIGH-DPI ZERO-REFLOW 2D-CANVAS 3D PROJECTION SCENE
      ------------------------------------------------------------------- */
   function createLine3DScene(canvas, drawCallback, opts) {
     if (!canvas) return null;
@@ -924,7 +953,7 @@
     var rotY = opts.rotY !== undefined ? opts.rotY : 0.55;
     var rotX = opts.rotX !== undefined ? opts.rotX : 0.42;
     var autoSpin = opts.autoSpin !== false;
-    var dprCap = getPerfTier() === 'low' ? 1.15 : 1.5;
+    var dprCap = 2.25;
     var dragging = false, lx = 0, ly = 0, raf = null, disposed = false, inView = true;
     var cw = 320, ch = 220;
 
@@ -934,11 +963,9 @@
       var r = parent.getBoundingClientRect();
       if (r.width < 10 || r.height < 10) return;
       var dpr = Math.min(dprCap, window.devicePixelRatio || 1);
-      var w = Math.max(200, Math.round(r.width * dpr));
-      var h = Math.max(150, Math.round(r.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w; canvas.height = h;
-      }
+      var w = Math.max(240, Math.round(r.width * dpr));
+      var h = Math.max(180, Math.round(r.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       cw = w; ch = h;
     }
 
@@ -951,19 +978,14 @@
       return [w * 0.5 + x1 * fov * s, h * 0.5 - y2 * fov * s, z2, s];
     }
 
-    function renderOne(now) {
-      drawCallback(ctx, cw, ch, project, now * 0.001, rotY, rotX);
-    }
-
+    function renderOne(now) { drawCallback(ctx, cw, ch, project, now * 0.001, rotY, rotX); }
     function loop(now) {
       if (disposed || !inView || document.hidden) { raf = null; return; }
-      if (!dragging && autoSpin && !reduceMotion()) rotY += 0.0032;
+      if (!dragging && autoSpin && !reduceMotion()) rotY += 0.0038;
       renderOne(now);
       raf = requestAnimationFrame(loop);
     }
-    function start() {
-      if (!raf && !disposed && inView && !document.hidden) raf = requestAnimationFrame(loop);
-    }
+    function start() { if (!raf && !disposed && inView && !document.hidden) raf = requestAnimationFrame(loop); }
 
     function onPD(e) { dragging = true; lx = e.clientX; ly = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (_e) {} }
     function onPU() { dragging = false; }
@@ -979,28 +1001,18 @@
     canvas.addEventListener('pointermove', onPM);
 
     var ro = null;
-    if ('ResizeObserver' in window && canvas.parentElement) {
-      ro = new ResizeObserver(function () { resize(); renderOne(performance.now()); });
-      ro.observe(canvas.parentElement);
-    } else {
-      window.addEventListener('resize', resize, { passive: true });
-    }
+    if ('ResizeObserver' in window && canvas.parentElement) { ro = new ResizeObserver(function () { resize(); renderOne(performance.now()); }); ro.observe(canvas.parentElement); }
+    else window.addEventListener('resize', resize, { passive: true });
     var onVis = function () { if (!document.hidden) start(); };
     document.addEventListener('visibilitychange', onVis);
 
     var io = null;
     if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(function (en) {
-        inView = en[0].isIntersecting;
-        if (inView) { resize(); renderOne(performance.now()); start(); }
-      }, { threshold: 0.02 });
+      io = new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) { resize(); renderOne(performance.now()); start(); } }, { threshold: 0.02 });
       io.observe(canvas);
     }
 
-    resize();
-    renderOne(performance.now());
-    start();
-
+    resize(); renderOne(performance.now()); start();
     return {
       redraw: function () { renderOne(performance.now()); },
       setAutoSpin: function (v) { autoSpin = !!v; if (v) start(); },
@@ -1020,6 +1032,7 @@
 
   window.MHWebGL = {
     SHAPE_NAMES: SHAPE_NAMES,
+    PALETTES: PALETTES,
     getPerfTier: getPerfTier,
     lazyMount: lazyMount,
     createMorphHero: createMorphHero,

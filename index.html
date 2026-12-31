@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="assets/mh-interactive.css">
+<link rel="stylesheet" href="assets/mh-interactive.css?v=5">
 <script>
 try{if(localStorage.getItem('mh_theme_v1')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(_e){}
 </script>
@@ -258,16 +258,17 @@ try{if(localStorage.getItem('mh_theme_v1')==='dark')document.documentElement.set
   .hero-inner{
     display:grid;
     grid-template-columns:1.06fr .94fr;
-    grid-template-rows:1fr auto auto 1fr;
+    grid-template-rows:1fr auto auto auto 1fr;
     grid-template-areas:
       ". ."
       "title ."
       "search dock"
+      ". fx"
       ". .";
     align-items:center;
     column-gap:24px;
-    row-gap:22px;
-    min-height:348px;
+    row-gap:12px;
+    min-height:368px;
   }
   .hero-headline{grid-area:title;text-align:left}
   .hero h1 br{display:inline}
@@ -275,6 +276,7 @@ try{if(localStorage.getItem('mh_theme_v1')==='dark')document.documentElement.set
   .hero-controls{display:contents}
   .search-box{grid-area:search;margin:0;max-width:460px;pointer-events:auto;justify-self:start}
   .morph-dock{grid-area:dock;justify-self:end;align-self:end;padding:5px;gap:4px}
+  .hero-fx-bar{grid-area:fx;justify-self:end;align-self:start;margin-top:0}
   .morph-pill{height:30px;padding:0 12px;font-size:.74rem}
 }
 
@@ -707,8 +709,14 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
           <button type="button" class="morph-pill" data-shape="3">Crystal</button>
           <button type="button" class="morph-pill" data-shape="4">Helix</button>
           <button type="button" class="morph-pill" data-shape="5">Wave</button>
-          <button type="button" class="morph-pill" id="heroTwistBtn" aria-pressed="false" title="Toggle helical twist">Twist</button>
-          <button type="button" class="morph-pill" id="heroPulseBtn" title="Trigger energy ripple">Pulse ✦</button>
+        </div>
+        <div class="hero-fx-bar" role="group" aria-label="3D sculpture effects and colors">
+          <button type="button" class="fx-btn" id="heroTwistBtn" aria-pressed="false" title="Toggle helical twist">🌀 Twist</button>
+          <button type="button" class="fx-btn fx-pulse" id="heroPulseBtn" title="Trigger shockwave ripple">⚡ Pulse</button>
+          <button type="button" class="pal-dot active" data-pal="prism" aria-label="Prism colors" title="Prism" style="background:linear-gradient(135deg,#3b24f5,#00e0ff,#ff3db8)"></button>
+          <button type="button" class="pal-dot" data-pal="aurora" aria-label="Aurora colors" title="Aurora" style="background:linear-gradient(135deg,#0ae09e,#0fb8ff,#ad5cff)"></button>
+          <button type="button" class="pal-dot" data-pal="cyber" aria-label="Cyber colors" title="Cyber" style="background:linear-gradient(135deg,#ff1a8f,#8f29ff,#00f5eb)"></button>
+          <button type="button" class="pal-dot" data-pal="solar" aria-label="Solar colors" title="Solar" style="background:linear-gradient(135deg,#ff6114,#ffd11f,#ff2985)"></button>
         </div>
         <div class="search-box" role="search">
           <i class="fas fa-search search-icon" aria-hidden="true"></i>
@@ -1319,6 +1327,8 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
       <div class="play-card">
         <div class="play-tabs" role="tablist" aria-label="Interactive lab tabs">
           <button type="button" class="play-tab active" data-play="surface3d"><i class="fas fa-cubes"></i> 3D Surface Lab</button>
+          <button type="button" class="play-tab" data-play="sandbox"><i class="fas fa-wand-magic-sparkles"></i> Physics Sandbox</button>
+          <button type="button" class="play-tab" data-play="sprint"><i class="fas fa-stopwatch"></i> Speed Math</button>
           <button type="button" class="play-tab" data-play="pattern"><i class="fas fa-gamepad"></i> Pattern Rush</button>
           <button type="button" class="play-tab" data-play="challenge"><i class="fas fa-trophy"></i> Daily Challenge</button>
           <button type="button" class="play-tab" data-play="calc"><i class="fas fa-calculator"></i> Quick Calc</button>
@@ -1359,6 +1369,33 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Interactive Physics Gravity Orbs Sandbox -->
+        <div class="play-pane" id="pane-sandbox">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <span class="section-kicker" style="margin:0">Tap &amp; Drag to Attract / Spawn Orbs!</span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn-subtle" id="sbModeBtn">Mode: Attract</button>
+              <button type="button" class="btn-subtle" id="sbClearBtn">Reset Orbs</button>
+            </div>
+          </div>
+          <canvas id="homeSandboxCvs" class="mh-play-canvas" style="height:260px"></canvas>
+        </div>
+
+        <!-- Speed Math Sprint (Easy / Medium / Hard) -->
+        <div class="play-pane" id="pane-sprint">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <div style="display:flex;gap:6px" id="spDiffChips">
+              <button type="button" class="mh-chip active" data-spdiff="easy">Easy</button>
+              <button type="button" class="mh-chip" data-spdiff="medium">Medium</button>
+              <button type="button" class="mh-chip" data-spdiff="hard">Hard</button>
+            </div>
+            <span class="section-kicker" style="margin:0" id="spMeta">Streak: 0 · Score: 0</span>
+          </div>
+          <div id="spEq" style="text-align:center;font-family:var(--font-display);font-size:clamp(1.6rem,5vw,2.3rem);font-weight:700;padding:18px;border-radius:16px;background:var(--surface-alt);border:1px solid var(--border);margin-bottom:12px"></div>
+          <div class="quiz-opts" id="spOpts"></div>
+          <div id="spFb" style="display:none;margin-top:10px;padding:10px 14px;border-radius:11px;font-size:.88rem;font-weight:600"></div>
         </div>
 
         <!-- Daily Challenge -->
@@ -2752,8 +2789,8 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
   </div>
 </footer>
 
-<script src="assets/mh-webgl.js"></script>
-<script src="assets/mh-interactive.js"></script>
+<script src="assets/mh-webgl.js?v=5"></script>
+<script src="assets/mh-interactive.js?v=5"></script>
 <script>
 (function(){
   'use strict';
@@ -2817,12 +2854,109 @@ footer{background:linear-gradient(180deg,#080c1a 0%,#050711 100%);color:#cbd5e1;
       twistOn = !twistOn;
       twistBtn.classList.toggle('active', twistOn);
       twistBtn.setAttribute('aria-pressed', twistOn ? 'true' : 'false');
-      if(heroCtrl && heroCtrl.setParams) heroCtrl.setParams({ twist: twistOn ? 1.1 : 0.0, wave: twistOn ? 0.55 : 0.15 });
+      twistBtn.textContent = twistOn ? '🌀 Twist: ON' : '🌀 Twist';
+      if(heroCtrl && heroCtrl.setParams) heroCtrl.setParams({ twist: twistOn ? 1.25 : 0.0, wave: twistOn ? 0.65 : 0.22, spin: twistOn ? 1.45 : 1.0 });
+      if(window.MathHub) MathHub.toast(twistOn ? 'Helical twist ON!' : 'Twist reset');
     });
   }
   if(pulseBtn){
-    pulseBtn.addEventListener('click', function(){ if(heroCtrl && heroCtrl.pulse) heroCtrl.pulse(); });
+    pulseBtn.addEventListener('click', function(){
+      if(heroCtrl && heroCtrl.pulse) heroCtrl.pulse();
+      if(window.MathHub) MathHub.celebrate(pulseBtn);
+    });
   }
+  document.querySelectorAll('.pal-dot').forEach(function(dot){
+    dot.addEventListener('click', function(){
+      var key = dot.dataset.pal;
+      document.querySelectorAll('.pal-dot').forEach(function(d){ d.classList.toggle('active', d === dot); });
+      if(heroCtrl && heroCtrl.setPalette) heroCtrl.setPalette(key);
+    });
+  });
+
+  /* --- Interactive Physics Gravity Orbs Sandbox --- */
+  var sbCvs = document.getElementById('homeSandboxCvs'), sbInit = false, sbMode = 1;
+  function initSandbox(){
+    if(sbInit || !sbCvs) return;
+    sbInit = true;
+    var ctx = sbCvs.getContext('2d'), w = 360, h = 260, dpr = Math.min(2, window.devicePixelRatio || 1);
+    function rsz(){
+      var r = sbCvs.getBoundingClientRect();
+      w = Math.max(240, Math.round(r.width || 360)); h = 260;
+      sbCvs.width = w * dpr; sbCvs.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    var orbs = [];
+    var cols = ['#22d3ee','#ec4899','#a78bfa','#34d399','#fbbf24','#38bdf8'];
+    function resetOrbs(){
+      orbs = Array.from({length: 26}, function(_, i){
+        return { x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*2.4, vy: (Math.random()-0.5)*2.4, r: 4 + Math.random()*7, c: cols[i % cols.length] };
+      });
+    }
+    var ptr = { active:false, x:w/2, y:h/2 };
+    function setPtr(e){ var r = sbCvs.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; }
+    sbCvs.addEventListener('pointerdown', function(e){
+      ptr.active = true; setPtr(e);
+      if(orbs.length < 60) orbs.push({ x:ptr.x, y:ptr.y, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4, r:6+Math.random()*6, c:cols[orbs.length%cols.length] });
+    });
+    sbCvs.addEventListener('pointermove', function(e){ if(ptr.active || e.pointerType==='mouse') setPtr(e); });
+    window.addEventListener('pointerup', function(){ ptr.active = false; });
+    var mb = document.getElementById('sbModeBtn'), cb = document.getElementById('sbClearBtn');
+    if(mb) mb.addEventListener('click', function(){ sbMode *= -1; mb.textContent = sbMode > 0 ? 'Mode: Attract' : 'Mode: Repel'; });
+    if(cb) cb.addEventListener('click', resetOrbs);
+    rsz(); resetOrbs();
+    function step(){
+      if(!document.getElementById('pane-sandbox').classList.contains('active') || document.hidden){ requestAnimationFrame(step); return; }
+      ctx.fillStyle = 'rgba(6,9,24,0.28)'; ctx.fillRect(0, 0, w, h);
+      orbs.forEach(function(o){
+        if(ptr.active){
+          var dx = ptr.x - o.x, dy = ptr.y - o.y, d = Math.max(22, Math.hypot(dx, dy));
+          o.vx += (dx / d) * sbMode * 0.42; o.vy += (dy / d) * sbMode * 0.42;
+        }
+        o.vx *= 0.988; o.vy *= 0.988; o.x += o.vx; o.y += o.vy;
+        if(o.x < o.r || o.x > w - o.r){ o.vx *= -0.9; o.x = Math.max(o.r, Math.min(w-o.r, o.x)); }
+        if(o.y < o.r || o.y > h - o.r){ o.vy *= -0.9; o.y = Math.max(o.r, Math.min(h-o.r, o.y)); }
+        ctx.shadowColor = o.c; ctx.shadowBlur = 12; ctx.fillStyle = o.c;
+        ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, 6.28); ctx.fill();
+      });
+      ctx.shadowBlur = 0;
+      if(ptr.active){ ctx.strokeStyle='rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.arc(ptr.x, ptr.y, 18, 0, 6.28); ctx.stroke(); }
+      requestAnimationFrame(step);
+    }
+    if(window.ResizeObserver) new ResizeObserver(rsz).observe(sbCvs);
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll('[data-play="sandbox"]').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(initSandbox, 30); }); });
+
+  /* --- Speed Math Sprint Game (Easy / Medium / Hard) --- */
+  var spDiff = 'easy', spStreak = 0, spScore = 0;
+  function genSprint(){
+    var a, b, op, ans;
+    if(spDiff === 'easy'){ a = 2 + Math.floor(Math.random()*12); b = 2 + Math.floor(Math.random()*12); op = Math.random() < 0.5 ? '+' : '×'; ans = op === '+' ? a + b : a * b; }
+    else if(spDiff === 'medium'){ a = 12 + Math.floor(Math.random()*25); b = 4 + Math.floor(Math.random()*12); op = Math.random() < 0.5 ? '×' : '−'; ans = op === '×' ? a * b : (a + 20) - b; if(op === '−') a += 20; }
+    else { a = 8 + Math.floor(Math.random()*16); b = 2 + Math.floor(Math.random()*6); op = 'sq'; ans = a * a + b; }
+    document.getElementById('spEq').textContent = op === 'sq' ? (a + '² + ' + b + ' = ?') : (a + ' ' + op + ' ' + b + ' = ?');
+    var opts = [ans];
+    while(opts.length < 4){ var d = ans + (Math.floor(Math.random()*9) - 4) * (spDiff === 'easy' ? 2 : 5); if(d !== ans && opts.indexOf(d) === -1 && d > 0) opts.push(d); }
+    opts.sort(function(){ return Math.random() - 0.5; });
+    var fb = document.getElementById('spFb'), box = document.getElementById('spOpts');
+    fb.style.display = 'none';
+    box.innerHTML = opts.map(function(v){ return '<button type="button" class="quiz-opt" data-sv="'+v+'">'+v+'</button>'; }).join('');
+    box.querySelectorAll('.quiz-opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var ok = +btn.dataset.sv === ans;
+        if(ok){ spStreak++; spScore += spDiff === 'hard' ? 20 : (spDiff === 'medium' ? 12 : 8); MathHub.celebrate(btn); MathHub.awardXP('sp:'+spScore, 10, 'Speed Math!'); }
+        else spStreak = 0;
+        document.getElementById('spMeta').textContent = 'Streak: ' + spStreak + ' · Score: ' + spScore;
+        fb.style.display = 'block'; fb.style.background = ok ? 'var(--green-soft)' : 'var(--red-soft)';
+        fb.style.color = ok ? '#065f46' : '#9f1239'; fb.textContent = ok ? '⚡ Nice! Next one coming...' : ('Answer was ' + ans + ' — try next!');
+        setTimeout(genSprint, 650);
+      });
+    });
+  }
+  document.querySelectorAll('[data-spdiff]').forEach(function(c){
+    c.addEventListener('click', function(){ spDiff = c.dataset.spdiff; document.querySelectorAll('[data-spdiff]').forEach(function(x){ x.classList.toggle('active', x === c); }); genSprint(); });
+  });
+  genSprint();
 
   /* --- WebGL 2 3D Surface Lab (LAZY LOADED — zero initial double-WebGL lag!) --- */
   var surfCtrl = null;

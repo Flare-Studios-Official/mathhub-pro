@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="assets/mh-interactive.css">
+<link rel="stylesheet" href="assets/mh-interactive.css?v=5">
 <script>try{if(localStorage.getItem("mh_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(_e){}</script>
 <style>
 
@@ -130,6 +130,12 @@
       <div id="imagePreviewContainer" style="display:none;position:relative;max-width:340px">
         <img id="imagePreview" src="" alt="Uploaded math problem preview" style="border-radius:12px;border:1px solid var(--border);max-height:220px">
         <button type="button" class="mh-btn mh-btn-ghost mh-btn-sm" id="removeImgBtn" style="margin-top:8px"><i class="fas fa-trash"></i> Remove Image</button>
+      </div>
+
+      <div class="mh-chips" style="margin-bottom:4px" role="group" aria-label="Solver speed mode">
+        <button type="button" class="mh-chip active" data-smode="fast" id="modeFastBtn">⚡ Fast Solve (Instant)</button>
+        <button type="button" class="mh-chip" data-smode="deep" id="modeDeepBtn">🧠 Deep Check (Hard Proofs)</button>
+        <span id="imgSizeBadge" style="font-size:.74rem;color:var(--text-500);font-family:var(--font-mono)"></span>
       </div>
 
       <div class="mh-btn-row">
@@ -279,9 +285,9 @@
   </div>
 </footer>
 
-<script src="assets/mh-webgl.js"></script>
-<script src="assets/mh-interactive.js"></script>
-<script src="assets/mh-tool-labs.js"></script>
+<script src="assets/mh-webgl.js?v=5"></script>
+<script src="assets/mh-interactive.js?v=5"></script>
+<script src="assets/mh-tool-labs.js?v=5"></script>
 <script>
 MathHub.initToolPage('solver');
 
@@ -301,13 +307,45 @@ MathHub.initToolPage('solver');
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') executeAISolve();
   });
 
+  let solveMode = 'fast';
+  document.querySelectorAll('[data-smode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      solveMode = btn.dataset.smode;
+      document.querySelectorAll('[data-smode]').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
   function loadFile(file) {
     if (!file || !file.type.startsWith('image/')) { MathHub.toast('Please choose a valid image file'); return; }
+    const origKB = Math.round(file.size / 1024);
+    const badge = document.getElementById('imgSizeBadge');
     const reader = new FileReader();
     reader.onload = (e) => {
-      currentImageBase64 = e.target.result;
-      document.getElementById('imagePreview').src = currentImageBase64;
-      document.getElementById('imagePreviewContainer').style.display = 'block';
+      const img = new Image();
+      img.onload = () => {
+        const MAX = 1280;
+        let w = img.naturalWidth, h = img.naturalHeight;
+        if (Math.max(w, h) > MAX) {
+          const s = MAX / Math.max(w, h);
+          w = Math.round(w * s); h = Math.round(h * s);
+        }
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        currentImageBase64 = c.toDataURL('image/jpeg', 0.78);
+        const newKB = Math.round((currentImageBase64.length * 0.75) / 1024);
+        if (badge) badge.textContent = `Compressed: ${origKB}KB → ${newKB}KB`;
+        document.getElementById('imagePreview').src = currentImageBase64;
+        document.getElementById('imagePreviewContainer').style.display = 'block';
+      };
+      img.onerror = () => {
+        currentImageBase64 = e.target.result;
+        document.getElementById('imagePreview').src = currentImageBase64;
+        document.getElementById('imagePreviewContainer').style.display = 'block';
+      };
+      img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   }
@@ -322,6 +360,8 @@ MathHub.initToolPage('solver');
   function removeImage() {
     currentImageBase64 = null;
     imgInput.value = '';
+    const badge = document.getElementById('imgSizeBadge');
+    if (badge) badge.textContent = '';
     document.getElementById('imagePreviewContainer').style.display = 'none';
   }
   document.getElementById('removeImgBtn').addEventListener('click', removeImage);
@@ -348,9 +388,9 @@ MathHub.initToolPage('solver');
 
   function formatText(text) {
     return MathHub.escapeHtml(text)
-      .replace(/### (.*?)\n/g, '<h3>$1</h3>')
+      .replace(/### (.*?)(?:\n|$)/g, '<h3>$1</h3>')
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\* (.*?)\n/g, '<li>$1</li>')
+      .replace(/^\* (.*?)$/gm, '<li>$1</li>')
       .replace(/\n/g, '<br>');
   }
 
@@ -374,24 +414,71 @@ MathHub.initToolPage('solver');
     copyBtn.style.display = 'none';
     loadingArea.classList.add('active');
     stepsContainer.innerHTML = '';
-    loadingText.textContent = currentImageBase64 ? 'Scanning uploaded image & preparing solution...' : 'Analyzing problem & building step-by-step trace...';
+    const t0 = performance.now();
+    const baseMsg = solveMode === 'deep' ? 'Deep checking steps' : 'Solving fast';
+    loadingText.textContent = `${baseMsg}... 0.0s`;
+    const timer = setInterval(() => {
+      loadingText.textContent = `${baseMsg}... ${((performance.now() - t0) / 1000).toFixed(1)}s`;
+    }, 100);
 
     try {
       const response = await fetch('/api/solve', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rawInput, currentImageBase64 })
+        body: JSON.stringify({ rawInput, currentImageBase64, mode: solveMode, stream: true })
       });
-      const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.error || 'Failed to connect to the MathHub backend server.');
 
-      lastRawSolution = data.result;
-      stepsContainer.innerHTML = `<div class="step-card"><span class="step-number">MathHub Pro AI Engine Trace</span><div class="step-output-text">${formatText(data.result)}</div></div>`;
-      copyBtn.style.display = 'inline-flex';
-      if (window.MathJax) MathJax.typesetPromise([stepsContainer]).catch(() => {});
+      const cType = (response.headers.get('content-type') || '').toLowerCase();
+      if (response.ok && cType.includes('text/event-stream') && response.body) {
+        clearInterval(timer);
+        loadingArea.classList.remove('active');
+        solArea.classList.add('active');
+        stepsContainer.innerHTML = `<div class="step-card"><span class="step-number" id="solMeta">MathHub Pro Fast AI · Streaming...</span><div class="step-output-text" id="solStreamOut"></div></div>`;
+        const outEl = document.getElementById('solStreamOut');
+        const metaEl = document.getElementById('solMeta');
+        const reader = response.body.getReader();
+        const dec = new TextDecoder();
+        let acc = '', buf = '', modelUsed = '';
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          const lines = buf.split('\n');
+          buf = lines.pop() || '';
+          for (const line of lines) {
+            if (!line.startsWith('data:')) continue;
+            const raw = line.slice(5).trim();
+            if (!raw || raw === '[DONE]') continue;
+            try {
+              const p = JSON.parse(raw);
+              if (p.error) throw new Error(p.error);
+              if (p.m) modelUsed = p.m;
+              if (p.t) {
+                acc += p.t;
+                outEl.innerHTML = formatText(acc);
+              }
+            } catch (err) {
+              if (err && err.message && !err.message.includes('JSON')) throw err;
+            }
+          }
+        }
+        lastRawSolution = acc;
+        if (metaEl) metaEl.textContent = `Solved in ${((performance.now() - t0) / 1000).toFixed(2)}s${modelUsed ? ' · ' + modelUsed : ''}`;
+        copyBtn.style.display = 'inline-flex';
+        if (window.MathJax) MathJax.typesetPromise([stepsContainer]).catch(() => {});
+        if (window.MathHub) MathHub.awardXP('ai_solve', 15, 'Problem solved!');
+      } else {
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.error || 'Failed to connect to the MathHub backend server.');
+        lastRawSolution = data.result;
+        stepsContainer.innerHTML = `<div class="step-card"><span class="step-number">Solved in ${((performance.now() - t0) / 1000).toFixed(2)}s${data.model ? ' · ' + data.model : ''}</span><div class="step-output-text">${formatText(data.result)}</div></div>`;
+        copyBtn.style.display = 'inline-flex';
+        if (window.MathJax) MathJax.typesetPromise([stepsContainer]).catch(() => {});
+      }
     } catch (error) {
-      stepsContainer.innerHTML = `<div class="mh-alert mh-alert-err"><i class="fas fa-circle-exclamation"></i><div><strong>Solver Connection Error:</strong> ${MathHub.escapeHtml(error.message)}<div style="font-size:.8rem;margin-top:4px">Try again in a moment, or use our instant offline tools like Quadratic Solver, Calculus Hub, or Matrix Engine.</div></div></div>`;
+      stepsContainer.innerHTML = `<div class="mh-alert mh-alert-err"><i class="fas fa-circle-exclamation"></i><div><strong>Solver Connection Error:</strong> ${MathHub.escapeHtml(error.message)}<div style="font-size:.8rem;margin-top:4px">Try again in a moment, or explore the live Equation Playground &amp; instant offline calculators below.</div></div></div>`;
     } finally {
+      clearInterval(timer);
       loadingArea.classList.remove('active');
       solArea.classList.add('active');
       submitBtn.disabled = false;

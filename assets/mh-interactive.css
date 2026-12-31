@@ -773,3 +773,84 @@ img{max-width:100%;display:block}
   }
   .mh-reveal-ready .mh-reveal{opacity:1;transform:none}
 }
+
+/* ===== V5 TACTILE CLICK RIPPLES, VIVID COLOR & MORPH ANIMATIONS ===== */
+.mh-ripple{
+  position:fixed;width:16px;height:16px;border-radius:50%;pointer-events:none;z-index:5000;
+  background:radial-gradient(circle, rgba(255,255,255,.72) 0%, color-mix(in srgb,var(--accent,#6366f1) 65%,transparent) 55%, transparent 100%);
+  transform:translate(-50%,-50%) scale(0);
+  animation:mhRippleOut 560ms cubic-bezier(.16,.84,.44,1) forwards;
+}
+@keyframes mhRippleOut{
+  to{transform:translate(-50%,-50%) scale(8.5);opacity:0}
+}
+
+.mh-btn,.mh-chip,.mh-tab,.mh-icon-btn,.mh-back-btn,.morph-pill,.cat-chip,.quiz-opt,.mh-ch-opt{
+  position:relative;overflow:hidden;
+}
+.mh-btn-primary,.mh-tab.active,.mh-chip.active{
+  background-size:180% 180%;
+  animation:mhGradShift 5s ease infinite;
+}
+@keyframes mhGradShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Vivid colorful floating FX bar for index.html hero */
+.hero-fx-bar{
+  pointer-events:auto;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+  margin-top:8px;max-width:100%;
+}
+.fx-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  height:32px;padding:0 13px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(10,14,34,.72);color:#f8fafc;
+  font-size:.74rem;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 16px -6px rgba(0,0,0,.55);
+  transition:transform .18s var(--spring),background .2s ease,box-shadow .2s ease,border-color .2s ease;
+  white-space:nowrap;
+}
+.fx-btn:hover{transform:translateY(-2px) scale(1.04);border-color:rgba(255,255,255,.55)}
+.fx-btn:active{transform:scale(.92)}
+.fx-btn.active{
+  background:linear-gradient(120deg,#ec4899,#6366f1,#06b6d4);
+  background-size:200% 200%;animation:mhGradShift 3s ease infinite;
+  border-color:transparent;color:#fff;
+  box-shadow:0 0 18px rgba(236,72,153,.55);
+}
+.fx-btn.fx-pulse{
+  background:linear-gradient(120deg,#f59e0b,#ec4899);
+  border-color:transparent;color:#fff;
+  box-shadow:0 0 16px rgba(245,158,11,.45);
+}
+.pal-dot{
+  width:24px;height:24px;border-radius:50%;cursor:pointer;
+  border:2px solid rgba(255,255,255,.35);padding:0;
+  transition:transform .18s var(--spring),box-shadow .2s ease,border-color .2s ease;
+}
+.pal-dot:hover,.pal-dot.active{transform:scale(1.18);border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.7)}
+
+/* Interactive Draggable Canvas Lab Box */
+.mh-play-canvas{
+  width:100%;height:240px;display:block;border-radius:18px;
+  background:radial-gradient(circle at 50% 30%, #151e45 0%, #060918 100%);
+  border:1.5px solid rgba(129,140,248,.32);
+  box-shadow:inset 0 0 28px rgba(99,102,241,.16),0 10px 24px -10px rgba(6,9,20,.45);
+  touch-action:none;cursor:grab;
+}
+.mh-play-canvas:active{cursor:grabbing}
+.mh-play-hint{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  font-size:.77rem;color:var(--text-500);margin-top:8px;
+}
+.mh-lab-card{
+  animation:mhFadeUp .38s var(--spring) both;
+  background:linear-gradient(155deg,var(--surface) 0%,var(--cat-tint) 60%,color-mix(in srgb,var(--accent-2,#06b6d4) 8%,var(--surface)) 100%);
+}
+.mh-challenge-card{
+  animation:mhFadeUp .45s var(--spring) both;
+}
